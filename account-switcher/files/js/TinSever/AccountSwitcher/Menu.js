@@ -213,8 +213,8 @@ define(["require", "exports", "tslib", "WoltLabSuite/Core/Ajax/Backend", "WoltLa
                     .post()
                     .fetchAsJson();
 
-                // A request that is already running may still report the old counts.
-                await this.loading;
+                // A request that is already running may fail or still report the old counts.
+                await this.loading?.catch(() => {});
                 await this.load();
             }
             finally {
