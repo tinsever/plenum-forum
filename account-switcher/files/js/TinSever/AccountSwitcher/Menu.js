@@ -19,6 +19,7 @@ define(["require", "exports", "tslib", "WoltLabSuite/Core/Ajax/Backend", "WoltLa
         content;
         search;
         searchInput;
+        markAsReadButton;
         focusTrap;
         options;
         provider;
@@ -32,6 +33,8 @@ define(["require", "exports", "tslib", "WoltLabSuite/Core/Ajax/Backend", "WoltLa
             this.content = this.element.querySelector(".userMenuContent");
             this.search = this.element.querySelector(".accountSwitcherMenu__search");
             this.searchInput = this.search.querySelector("input");
+
+            this.markAsReadButton = this.buildMarkAsReadButton();
 
             this.focusTrap = (0, focus_trap_1.createFocusTrap)(this.element, {
                 allowOutsideClick: true,
@@ -91,6 +94,7 @@ define(["require", "exports", "tslib", "WoltLabSuite/Core/Ajax/Backend", "WoltLa
                     this.content.innerHTML = response.template;
                     this.lastLoad = Date.now();
                     this.provider.setUnreadCount(response.unreadCount);
+                    this.toggleMarkAsReadButton(response.hasUnreadNotifications);
 
                     const hasAccounts = this.getItems().length > 0;
                     this.search.hidden = !this.options.enableSearch || !hasAccounts;
@@ -200,6 +204,45 @@ define(["require", "exports", "tslib", "WoltLabSuite/Core/Ajax/Backend", "WoltLa
 
                 throw error;
             }
+        }
+
+        async markAsRead() {
+            this.markAsReadButton.disabled = true;
+            try {
+                await (0, Backend_1.prepareRequest)(`${window.WSC_RPC_API_URL}account-switcher/notifications/mark-all-as-read`)
+                    .post()
+                    .fetchAsJson();
+
+                // A request that is already running may still report the old counts.
+                await this.loading;
+                await this.load();
+            }
+            finally {
+                this.markAsReadButton.disabled = false;
+            }
+        }
+
+        toggleMarkAsReadButton(isVisible) {
+            if (isVisible) {
+                this.element.querySelector(".userMenuButtons").prepend(this.markAsReadButton);
+            }
+            else {
+                if (document.activeElement === this.markAsReadButton) {
+                    this.element.focus();
+                }
+                this.markAsReadButton.remove();
+            }
+        }
+
+        buildMarkAsReadButton() {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.classList.add("userMenuButton", "jsTooltip");
+            button.title = Language.get("wcf.global.button.markAllAsRead");
+            button.innerHTML = '<fa-icon size="24" name="check"></fa-icon>';
+            button.addEventListener("click", () => void this.markAsRead());
+
+            return button;
         }
 
         buildElement() {

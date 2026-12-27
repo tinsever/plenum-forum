@@ -13,6 +13,7 @@ return static function (): void {
         \wcf\event\endpoint\ControllerCollecting::class,
         static function (\wcf\event\endpoint\ControllerCollecting $event) {
             $event->register(new \wcf\system\endpoint\controller\accountSwitcher\GetAccountSwitcher());
+            $event->register(new \wcf\system\endpoint\controller\accountSwitcher\MarkNotificationsAsRead());
             $event->register(new \wcf\system\endpoint\controller\accountSwitcher\SwitchAccount());
             $event->register(new \wcf\system\endpoint\controller\accountSwitcher\UnlinkAccount());
         }

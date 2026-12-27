@@ -13,6 +13,7 @@ use wcf\system\event\EventHandler;
 use wcf\system\exception\NamedUserException;
 use wcf\system\request\LinkHandler;
 use wcf\system\SingletonFactory;
+use wcf\system\user\storage\UserStorageHandler;
 use wcf\system\WCF;
 use wcf\util\HtmlString;
 
@@ -403,6 +404,41 @@ final class LinkedAccountHandler extends SingletonFactory
         }
 
         return $total;
+    }
+
+    /**
+     * Marks the notifications of all accounts linked with the given user as
+     * read, excluding the user themselves.
+     */
+    public function markLinkedNotificationsAsRead(int $userID): void
+    {
+        $userIDs = \array_values(\array_diff($this->getGroupUserIDs($userID), [$userID]));
+        if ($userIDs === []) {
+            return;
+        }
+
+        // Find the ids first and update by primary key, just like the core does,
+        // to avoid deadlocks with new notifications.
+        $conditions = new PreparedStatementConditionBuilder();
+        $conditions->add('userID IN (?)', [$userIDs]);
+        $conditions->add('confirmTime = ?', [0]);
+        $sql = "SELECT  notificationID
+                FROM    wcf1_user_notification
+                {$conditions}";
+        $statement = WCF::getDB()->prepare($sql);
+        $statement->execute($conditions->getParameters());
+
+        foreach (\array_chunk($statement->fetchAll(\PDO::FETCH_COLUMN), 1000) as $notificationIDs) {
+            $conditions = new PreparedStatementConditionBuilder();
+            $conditions->add('notificationID IN (?)', [$notificationIDs]);
+            $sql = "UPDATE  wcf1_user_notification
+                    SET     confirmTime = ?
+                    {$conditions}";
+            $statement = WCF::getDB()->prepare($sql);
+            $statement->execute([TIME_NOW, ...$conditions->getParameters()]);
+        }
+
+        UserStorageHandler::getInstance()->reset($userIDs, 'userNotificationCount');
     }
 
     private function hasConversations(): bool
