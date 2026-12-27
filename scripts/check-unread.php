@@ -69,7 +69,7 @@ function prepareUnreadChecks(): void
     (new LanguageCache())->rebuild();
 
     // The overlap test commits its changes. All other cases run first.
-    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'overlap', 'after'] as $case) {
+    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'overlap', 'after'] as $case) {
         runRequest($case);
     }
 }
@@ -124,6 +124,10 @@ function runUnreadChecks(string $scenario): void
             case 'notifications':
                 require __DIR__ . '/tests/unread-notifications.php';
                 checkReadNotifications();
+                break;
+            case 'linked':
+                require __DIR__ . '/tests/linked-notifications.php';
+                checkLinkedNotifications();
                 break;
             default:
                 throw new RuntimeException("Unknown scenario: $scenario");

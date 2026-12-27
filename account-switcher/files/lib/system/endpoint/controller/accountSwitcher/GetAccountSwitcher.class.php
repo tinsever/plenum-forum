@@ -45,6 +45,7 @@ final class GetAccountSwitcher implements IController
                 'unreadCounts' => $unreadCounts,
             ]),
             'unreadCount' => $unreadCount,
+            'hasUnreadNotifications' => \array_sum(\array_column($unreadCounts, 'notifications')) > 0,
         ]);
     }
 }

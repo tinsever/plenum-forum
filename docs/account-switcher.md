@@ -5,7 +5,8 @@ works with or without the forum.
 
 Users link their accounts and switch between them from the user panel without
 logging in again. Links are transitive: linking A with B and B with C lets A
-reach C. Accounts with multi-factor authentication ask for it before the switch.
+reach C. Accounts with multi-factor authentication ask for it before the switch. The check mark in the menu marks
+the notifications of all other linked accounts as read.
 
 - Settings: Configuration > Options > Users > Account Switcher
 - Permission: "Can switch between linked accounts" in the user group options
