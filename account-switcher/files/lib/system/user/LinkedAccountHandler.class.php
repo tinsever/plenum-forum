@@ -176,17 +176,19 @@ final class LinkedAccountHandler extends SingletonFactory
      */
     public function link(User $user, User $target): void
     {
-        $error = $this->getLinkError($user, $target);
-        if ($error !== null) {
-            throw new NamedUserException(HtmlString::fromSafeHtml(
-                WCF::getLanguage()->getDynamicVariable('wcf.accountSwitcher.link.error.' . $error, [
-                    'limit' => ACCOUNT_SWITCHER_MAX_ACCOUNTS,
-                ])
-            ));
-        }
-
         WCF::getDB()->beginTransaction();
         try {
+            $this->lockGroups();
+
+            $error = $this->getLinkError($user, $target);
+            if ($error !== null) {
+                throw new NamedUserException(HtmlString::fromSafeHtml(
+                    WCF::getLanguage()->getDynamicVariable('wcf.accountSwitcher.link.error.' . $error, [
+                        'limit' => ACCOUNT_SWITCHER_MAX_ACCOUNTS,
+                    ])
+                ));
+            }
+
             $groupIDs = $this->getGroupIDs([$user->userID, $target->userID]);
             $groupID = $groupIDs[$user->userID] ?? $groupIDs[$target->userID] ?? null;
             if ($groupID === null) {
@@ -235,9 +237,10 @@ final class LinkedAccountHandler extends SingletonFactory
      */
     public function unlink(int $userID): void
     {
+        WCF::getDB()->beginTransaction();
+        $this->lockGroups();
         $groupUserIDs = $this->getGroupUserIDs($userID);
 
-        WCF::getDB()->beginTransaction();
         $sql = "DELETE FROM wcf1_account_switcher_member
                 WHERE       userID = ?";
         $statement = WCF::getDB()->prepare($sql);
@@ -446,6 +449,26 @@ final class LinkedAccountHandler extends SingletonFactory
         return \defined('MODULE_CONVERSATION')
             && MODULE_CONVERSATION
             && \class_exists(ConversationHandler::class);
+    }
+
+    /**
+     * Serializes all changes to groups until the end of the transaction and
+     * discards the members read before. Accounts without a link have no row of
+     * their own to lock, therefore the row of this package is used.
+     *
+     * Must be the first query of the transaction, later reads would otherwise
+     * use a snapshot that is older than the lock.
+     */
+    private function lockGroups(): void
+    {
+        $sql = "SELECT  packageID
+                FROM    wcf1_package
+                WHERE   package = ?
+                FOR UPDATE";
+        $statement = WCF::getDB()->prepare($sql);
+        $statement->execute(['com.tinsever.wcf.accountSwitcher']);
+
+        $this->groupMembers = [];
     }
 
     /**
