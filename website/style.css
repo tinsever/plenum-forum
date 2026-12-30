@@ -40,6 +40,9 @@ nav a:not(.btn):hover{text-decoration:underline}
 #sitze rect{transition:fill .7s}
 .pult{position:absolute;left:50%;bottom:7%;width:56%;transform:translateX(-50%);text-align:center}
 h1{font-size:clamp(38px,4.9vw,62px);line-height:1.02;font-weight:800;letter-spacing:-.032em}
+.pult h1{font-size:clamp(36px,3.7vw,48px)}
+.pult h1 span{white-space:nowrap}
+@media(min-width:861px){.pult h1{white-space:pre-line}}
 .pult p{font-size:clamp(17px,1.5vw,19px);max-width:33em;margin-inline:auto}
 .pult .hinweis{font-size:15px;max-width:none;margin-top:.7em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:1.5em}
