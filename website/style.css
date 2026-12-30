@@ -41,6 +41,7 @@ nav a:not(.btn):hover{text-decoration:underline}
 .pult{position:absolute;left:50%;bottom:7%;width:56%;transform:translateX(-50%);text-align:center}
 h1{font-size:clamp(38px,4.9vw,62px);line-height:1.02;font-weight:800;letter-spacing:-.032em}
 .pult p{font-size:clamp(17px,1.5vw,19px);max-width:33em;margin-inline:auto}
+.pult .hinweis{font-size:15px;max-width:none;margin-top:.7em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:1.5em}
 
 .shot{margin:0;border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px light-dark(#0f2a2018,#ffffff1c),0 24px 48px -20px #0a241a66}
@@ -132,12 +133,14 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-top:1px
 thead th{border-top:0}
 .doku figure{margin-top:1.5em}
 
+/* Mehr Höhe, damit der Text unter den Sitzen bleibt. */
+@media(max-width:1240px){.saal{padding-bottom:calc((1240px - 100vw)*.42)}}
 @media(max-width:860px){
   .doku{grid-template-columns:minmax(0,1fr);gap:28px}
   .kapitel{position:static;flex-direction:row;flex-wrap:wrap;gap:4px 6px;font-size:15px}
   body{font-size:16px}
   .hero{background:linear-gradient(var(--saal) calc(100% - 120px),var(--bg) 0)}
-  .saal{display:flow-root}
+  .saal{display:flow-root;padding-bottom:0}
   /* Das Halbrund wird zum Bogen über der Überschrift. */
   #sitze{position:relative;left:50%;width:max(250vw,900px);max-width:none;margin-left:calc(max(250vw,900px)/-2);margin-bottom:calc(max(250vw,900px)*-.245)}
   .saal{overflow:clip}
