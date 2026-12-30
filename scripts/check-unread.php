@@ -25,6 +25,9 @@ $_SERVER['REMOTE_ADDR'] = '127.0.0.1';
 if (($argv[2] ?? '') === 'merge') {
     define('FORUM_POST_MERGE_DOUBLE_POSTS', 10);
 }
+if (str_starts_with($argv[2] ?? '', 'link-')) {
+    define('ACCOUNT_SWITCHER_MAX_ACCOUNTS', 3);
+}
 require $core . '/global.php';
 require __DIR__ . '/tests/unread-state.php';
 
@@ -68,8 +71,8 @@ function prepareUnreadChecks(): void
     $db->prepare('UPDATE wcf1_language SET hasContent = 1')->execute();
     (new LanguageCache())->rebuild();
 
-    // The overlap test commits its changes. All other cases run first.
-    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'overlap', 'after'] as $case) {
+    // The overlap and link-limit tests commit their changes. All other cases run first.
+    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'actions', 'quick-reply', 'rss', 'overlap', 'after', 'link-limit'] as $case) {
         runRequest($case);
     }
 }
@@ -80,6 +83,11 @@ function runUnreadChecks(string $scenario): void
     if (in_array($scenario, ['overlap', 'mark-all', 'after'], true)) {
         signIn('alice');
         checkOverlappingRequests($scenario);
+        return;
+    }
+    if (str_starts_with($scenario, 'link-')) {
+        require __DIR__ . '/tests/link-limit.php';
+        checkLinkLimit($scenario);
         return;
     }
 
@@ -128,6 +136,18 @@ function runUnreadChecks(string $scenario): void
             case 'linked':
                 require __DIR__ . '/tests/linked-notifications.php';
                 checkLinkedNotifications();
+                break;
+            case 'actions':
+                require __DIR__ . '/tests/post-actions.php';
+                checkActionAuthorization();
+                break;
+            case 'quick-reply':
+                require __DIR__ . '/tests/post-actions.php';
+                checkQuickReplyParameters();
+                break;
+            case 'rss':
+                require __DIR__ . '/tests/rss-limits.php';
+                checkRssLimits();
                 break;
             default:
                 throw new RuntimeException("Unknown scenario: $scenario");
