@@ -415,17 +415,20 @@
 	}
 }
 
+/* The columns are shared by all rows, their widths depend on the widest row. */
 .forumThreadList {
-	display: flex;
-	flex-direction: column;
+	column-gap: 15px;
+	display: grid;
+	grid-template-columns: auto 48px minmax(0, 1fr) auto 70px 200px auto;
 }
 
 .forumThreadList__item {
 	align-items: center;
 	column-gap: 15px;
 	display: grid;
+	grid-column: 1 / -1;
 	grid-template-areas: "select avatar main status stats lastPost interactions";
-	grid-template-columns: auto 48px minmax(0, 1fr) auto 70px 200px auto;
+	grid-template-columns: subgrid;
 	padding: 15px 0;
 	position: relative;
 
@@ -610,6 +613,7 @@
 }
 
 .forumThreadList__ad {
+	grid-column: 1 / -1;
 	padding: 15px 0;
 
 	&:not(:last-child) {
@@ -618,6 +622,11 @@
 }
 
 @include screen-md-down {
+	.forumThreadList {
+		display: flex;
+		flex-direction: column;
+	}
+
 	.forumThreadList__item {
 		grid-template-areas:
 			"select avatar main interactions"
