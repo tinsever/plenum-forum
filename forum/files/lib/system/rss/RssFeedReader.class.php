@@ -17,6 +17,15 @@ final class RssFeedReader
 {
     private const MAX_SIZE = 5 * 1024 * 1024;
 
+    /**
+     * Upper bound for the elements of a document, they need far more memory than their markup.
+     */
+    private const MAX_TAGS = 200_000;
+
+    private const MAX_ITEMS = 1000;
+
+    private const MAX_CATEGORIES = 25;
+
     private const NS_ATOM = 'http://www.w3.org/2005/Atom';
 
     private const NS_CONTENT = 'http://purl.org/rss/1.0/modules/content/';
@@ -64,6 +73,10 @@ final class RssFeedReader
      */
     public function parse(string $xml): array
     {
+        if (\substr_count($xml, '<') > self::MAX_TAGS) {
+            throw new SystemException('The feed contains too many elements.');
+        }
+
         $document = new \DOMDocument();
         $useErrors = \libxml_use_internal_errors(true);
         try {
@@ -75,6 +88,11 @@ final class RssFeedReader
 
         if (!$loaded || $document->documentElement === null) {
             throw new SystemException('The feed is not a valid XML document.');
+        }
+
+        // Reading the text of nested entities could expand to any size.
+        if ($document->doctype !== null && $document->doctype->entities->length > 0) {
+            throw new SystemException('The feed must not declare entities.');
         }
 
         $root = $document->documentElement;
@@ -101,7 +119,7 @@ final class RssFeedReader
         }
 
         $items = [];
-        foreach ($this->children($channel, 'item') as $item) {
+        foreach ($this->children($channel, 'item', limit: self::MAX_ITEMS) as $item) {
             $guid = $this->text($this->child($item, 'guid'));
             $link = $this->text($this->child($item, 'link'));
             if ($link === '' && \str_starts_with($guid, 'http')) {
@@ -109,7 +127,7 @@ final class RssFeedReader
             }
 
             $categories = [];
-            foreach ($this->children($item, 'category') as $category) {
+            foreach ($this->children($item, 'category', limit: self::MAX_CATEGORIES) as $category) {
                 $categories[] = $this->text($category);
             }
 
@@ -138,10 +156,10 @@ final class RssFeedReader
     private function parseRdf(\DOMElement $root): array
     {
         $items = [];
-        foreach ($this->children($root, 'item', self::NS_RSS1) as $item) {
+        foreach ($this->children($root, 'item', self::NS_RSS1, self::MAX_ITEMS) as $item) {
             $link = $this->text($this->child($item, 'link', self::NS_RSS1));
             $categories = [];
-            foreach ($this->children($item, 'subject', self::NS_DC) as $subject) {
+            foreach ($this->children($item, 'subject', self::NS_DC, self::MAX_CATEGORIES) as $subject) {
                 $categories[] = $this->text($subject);
             }
 
@@ -165,7 +183,7 @@ final class RssFeedReader
     private function parseAtom(\DOMElement $root): array
     {
         $items = [];
-        foreach ($this->children($root, 'entry', self::NS_ATOM) as $entry) {
+        foreach ($this->children($root, 'entry', self::NS_ATOM, self::MAX_ITEMS) as $entry) {
             $link = '';
             foreach ($this->children($entry, 'link', self::NS_ATOM) as $element) {
                 $rel = $element->getAttribute('rel') ?: 'alternate';
@@ -175,7 +193,7 @@ final class RssFeedReader
             }
 
             $categories = [];
-            foreach ($this->children($entry, 'category', self::NS_ATOM) as $category) {
+            foreach ($this->children($entry, 'category', self::NS_ATOM, self::MAX_CATEGORIES) as $category) {
                 $categories[] = $category->getAttribute('label') ?: $category->getAttribute('term');
             }
 
@@ -217,13 +235,17 @@ final class RssFeedReader
     }
 
     /**
-     * Yields the direct children with the given local name. Elements without a
-     * namespace match if no namespace is requested.
+     * Yields up to `$limit` direct children with the given local name. Elements
+     * without a namespace match if no namespace is requested.
      *
      * @return \Generator<\DOMElement>
      */
-    private function children(\DOMElement $parent, string $name, ?string $namespace = null): \Generator
-    {
+    private function children(
+        \DOMElement $parent,
+        string $name,
+        ?string $namespace = null,
+        int $limit = \PHP_INT_MAX,
+    ): \Generator {
         foreach ($parent->childNodes as $node) {
             if (!($node instanceof \DOMElement) || $node->localName !== $name) {
                 continue;
@@ -231,6 +253,10 @@ final class RssFeedReader
 
             if ($namespace === null ? ($node->namespaceURI === null || $node->namespaceURI === '') : $node->namespaceURI === $namespace) {
                 yield $node;
+
+                if (--$limit === 0) {
+                    return;
+                }
             }
         }
     }

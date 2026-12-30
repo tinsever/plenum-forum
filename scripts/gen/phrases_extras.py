@@ -29,8 +29,8 @@ PHRASES = {
     'forum.acp.rssFeed.import.settings': ('Import', 'Import'),
     'forum.acp.rssFeed.maxResults': ('Maximum Entries per Check', 'Maximale Einträge pro Abruf'),
     'forum.acp.rssFeed.maxResults.description': (
-        'Limits the number of threads that are created per check, <kbd>0</kbd> disables the limit.',
-        'Begrenzt die Anzahl der pro Abruf erstellten Themen, <kbd>0</kbd> deaktiviert die Begrenzung.',
+        'Limits the number of threads that are created per check, <kbd>0</kbd> uses the maximum of 100.',
+        'Begrenzt die Anzahl der pro Abruf erstellten Themen, <kbd>0</kbd> verwendet das Maximum von 100.',
     ),
     'forum.acp.rssFeed.searchKeywords': ('Keywords', 'Suchbegriffe'),
     'forum.acp.rssFeed.searchKeywords.description': (

@@ -71,7 +71,7 @@
 			<item name="forum.acp.rssFeed.isDisabled"><![CDATA[Disable feed]]></item>
 			<item name="forum.acp.rssFeed.lastRun"><![CDATA[Last Check]]></item>
 			<item name="forum.acp.rssFeed.maxResults"><![CDATA[Maximum Entries per Check]]></item>
-			<item name="forum.acp.rssFeed.maxResults.description"><![CDATA[Limits the number of threads that are created per check, <kbd>0</kbd> disables the limit.]]></item>
+			<item name="forum.acp.rssFeed.maxResults.description"><![CDATA[Limits the number of threads that are created per check, <kbd>0</kbd> uses the maximum of 100.]]></item>
 			<item name="forum.acp.rssFeed.searchKeywords"><![CDATA[Keywords]]></item>
 			<item name="forum.acp.rssFeed.searchKeywords.description"><![CDATA[Only entries containing at least one of these keywords are imported. Enter one keyword per line, leave empty to import all entries.]]></item>
 			<item name="forum.acp.rssFeed.threadTags"><![CDATA[Tags]]></item>

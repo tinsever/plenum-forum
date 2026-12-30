@@ -71,7 +71,7 @@
 			<item name="forum.acp.rssFeed.isDisabled"><![CDATA[Feed deaktivieren]]></item>
 			<item name="forum.acp.rssFeed.lastRun"><![CDATA[Letzter Abruf]]></item>
 			<item name="forum.acp.rssFeed.maxResults"><![CDATA[Maximale Einträge pro Abruf]]></item>
-			<item name="forum.acp.rssFeed.maxResults.description"><![CDATA[Begrenzt die Anzahl der pro Abruf erstellten Themen, <kbd>0</kbd> deaktiviert die Begrenzung.]]></item>
+			<item name="forum.acp.rssFeed.maxResults.description"><![CDATA[Begrenzt die Anzahl der pro Abruf erstellten Themen, <kbd>0</kbd> verwendet das Maximum von 100.]]></item>
 			<item name="forum.acp.rssFeed.searchKeywords"><![CDATA[Suchbegriffe]]></item>
 			<item name="forum.acp.rssFeed.searchKeywords.description"><![CDATA[Nur Einträge, die mindestens einen dieser Begriffe enthalten, werden importiert. Ein Begriff pro Zeile, ohne Angabe werden alle Einträge importiert.]]></item>
 			<item name="forum.acp.rssFeed.threadTags"><![CDATA[Tags]]></item>

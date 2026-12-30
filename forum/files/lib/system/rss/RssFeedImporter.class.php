@@ -18,6 +18,12 @@ use wcf\util\StringUtil;
  */
 final class RssFeedImporter
 {
+    /**
+     * Maximum number of threads per run, even if the feed has no limit of its
+     * own. The remaining entries are imported by the next runs.
+     */
+    public const MAX_RESULTS = 100;
+
     public function __construct(
         private readonly RssFeedReader $reader = new RssFeedReader(),
     ) {}
@@ -36,25 +42,27 @@ final class RssFeedImporter
             return 0;
         }
 
-        try {
-            $items = $this->reader->read($feed->url);
-        } catch (\Throwable $e) {
-            $editor->update(['lastRun' => TIME_NOW, 'lastError' => StringUtil::truncate($e->getMessage(), 1000)]);
+        // A feed that exhausts the memory or time limit must not be retried
+        // before its next cycle, it would block all other feeds.
+        $editor->update(['lastRun' => TIME_NOW]);
 
-            return 0;
-        }
-
-        $items = $this->filterItems($feed, $items);
-
-        // create the oldest entries first to keep the thread order intact
         $count = 0;
-        foreach (\array_reverse($items) as $item) {
-            $this->createThread($feed, $item);
-            $this->log($feed, $item);
-            $count++;
+        try {
+            $items = $this->filterItems($feed, $this->reader->read($feed->url));
+
+            // create the oldest entries first to keep the thread order intact
+            foreach (\array_reverse($items) as $item) {
+                $this->createThread($feed, $item);
+                $this->log($feed, $item);
+                $count++;
+            }
+        } catch (\Throwable $e) {
+            $editor->update(['lastError' => StringUtil::truncate($e->getMessage(), 1000)]);
+
+            return $count;
         }
 
-        $editor->update(['lastRun' => TIME_NOW, 'lastError' => null]);
+        $editor->update(['lastError' => null]);
 
         return $count;
     }
@@ -81,12 +89,15 @@ final class RssFeedImporter
         $statement->execute([$feed->feedID, ...\array_values($hashes)]);
         $knownHashes = \array_flip($statement->fetchAll(\PDO::FETCH_COLUMN));
 
+        $limit = \min($feed->maxResults ?: self::MAX_RESULTS, self::MAX_RESULTS);
         $keywords = \array_map(\mb_strtolower(...), $feed->getSearchKeywords());
         $result = [];
         foreach ($items as $item) {
-            if (isset($knownHashes[$item->getHash()])) {
+            $hash = $item->getHash();
+            if (isset($knownHashes[$hash])) {
                 continue;
             }
+            $knownHashes[$hash] = true;
 
             if ($keywords !== []) {
                 $haystack = \mb_strtolower($item->title . ' ' . \strip_tags($item->content));
@@ -104,7 +115,7 @@ final class RssFeedImporter
             }
 
             $result[] = $item;
-            if ($feed->maxResults && \count($result) >= $feed->maxResults) {
+            if (\count($result) >= $limit) {
                 break;
             }
         }

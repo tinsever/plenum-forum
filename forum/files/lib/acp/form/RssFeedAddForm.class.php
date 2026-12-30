@@ -5,6 +5,7 @@ namespace forum\acp\form;
 use forum\data\board\BoardNodeTree;
 use forum\data\rss\feed\RssFeed;
 use forum\data\rss\feed\RssFeedAction;
+use forum\system\rss\RssFeedImporter;
 use forum\system\rss\RssFeedReader;
 use wcf\data\IStorableObject;
 use wcf\data\user\User;
@@ -108,8 +109,8 @@ class RssFeedAddForm extends AbstractFormBuilderForm
                         ->label('forum.acp.rssFeed.maxResults')
                         ->description('forum.acp.rssFeed.maxResults.description')
                         ->minimum(0)
-                        ->maximum(100)
-                        ->value(0),
+                        ->maximum(RssFeedImporter::MAX_RESULTS)
+                        ->value(20),
                     MultilineTextFormField::create('searchKeywords')
                         ->label('forum.acp.rssFeed.searchKeywords')
                         ->description('forum.acp.rssFeed.searchKeywords.description')
