@@ -12,7 +12,7 @@ the notifications of all other linked accounts as read.
 - Permission: "Can switch between linked accounts" in the user group options
 
 Install `com.tinsever.wcf.accountSwitcher.tar` from the package server or the
-[releases](https://github.com/tinsever/woltlab-forum/releases).
+[releases](https://github.com/tinsever/plenum-forum/releases).
 
 ## Upgrading from Forum 1.0.0 Beta 2 or older
 

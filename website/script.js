@@ -56,7 +56,7 @@
     rechte.textContent = rechte.textContent === text
       ? 'ist die Antwort. Die Frage dazu wird noch berechnet, voraussichtliche Dauer: 7,5 Millionen Jahre.' : text;
   });
-  console.log('%cKeine Panik.', 'font:700 32px sans-serif;color:#7FC3A6', '\nDer Quellcode liegt hier: https://github.com/tinsever/woltlab-forum');
+  console.log('%cKeine Panik.', 'font:700 32px sans-serif;color:#7FC3A6', '\nDer Quellcode liegt hier: https://github.com/tinsever/plenum-forum');
 
   const knopf = document.getElementById('kopieren'), url = document.getElementById('url');
   knopf.addEventListener('click', async () => {

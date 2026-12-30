@@ -10,7 +10,7 @@
 Recommended, because updates then show up in the ACP.
 
 1. In the ACP, go to Configuration > Packages > Package Servers and add
-   `https://woltlab-pkgs.tin.codes/`.
+   `https://plenum-pkgs.tin.codes/`.
 2. Search for "Plenum" under Install Package. Releases up to 1.0.0 Beta 4 are
    listed as "Forum".
 
@@ -21,7 +21,7 @@ packages from other servers. Download it from the release instead.
 ## By upload
 
 1. Download `com.tinsever.forum.tar` from the
-   [releases](https://github.com/tinsever/woltlab-forum/releases), or
+   [releases](https://github.com/tinsever/plenum-forum/releases), or
    [build it yourself](development.md#building).
 2. In the ACP, go to Configuration > Packages > Install Package and upload the
    archive.

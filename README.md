@@ -13,7 +13,7 @@ forums. It is an independent implementation and not affiliated with WoltLab GmbH
 
 ## Installation
 
-In the ACP, add the package server `https://woltlab-pkgs.tin.codes/` under
+In the ACP, add the package server `https://plenum-pkgs.tin.codes/` under
 Configuration > Packages > Package Servers, then install "Plenum". Requires
 WoltLab Suite Core 6.2.x.
 

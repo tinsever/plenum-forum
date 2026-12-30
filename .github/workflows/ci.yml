@@ -97,7 +97,7 @@ jobs:
               echo
             fi
             cat <<'EOF'
-          Install or update through the package server https://woltlab-pkgs.tin.codes/ (ACP: Configuration > Packages > Package Servers), or upload the archives under Configuration > Packages > Install Package.
+          Install or update through the package server https://plenum-pkgs.tin.codes/ (ACP: Configuration > Packages > Package Servers), or upload the archives under Configuration > Packages > Install Package.
 
           - com.tinsever.forum.tar: the forum
           - com.tinsever.wcf.accountSwitcher.tar: the account switcher (separate plugin since Forum 1.0.0 Beta 3)

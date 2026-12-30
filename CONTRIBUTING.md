@@ -4,8 +4,8 @@ Bug reports, translations and pull requests are welcome.
 
 ## Questions and bugs
 
-Ask questions in [Discussions](https://github.com/tinsever/woltlab-forum/discussions).
-Report bugs as an [issue](https://github.com/tinsever/woltlab-forum/issues/new/choose),
+Ask questions in [Discussions](https://github.com/tinsever/plenum-forum/discussions).
+Report bugs as an [issue](https://github.com/tinsever/plenum-forum/issues/new/choose),
 the form asks for the versions and steps to reproduce. Report security issues
 privately, see [SECURITY.md](SECURITY.md).
 
