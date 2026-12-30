@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz – Plenum</title>
+<meta name="description" content="Datenschutzerklärung der Website von Plenum.">
+<meta name="theme-color" content="#1E5A46">
+<link rel="icon" type="image/svg+xml" href="img/plenum-favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header>
+  <nav aria-label="Hauptnavigation">
+    <a class="logo" href="index.html"><img src="img/plenum-logo-dark.svg" alt="Plenum" width="150" height="25"></a>
+    <a class="wide" href="index.html#funktionen">Funktionen</a>
+    <a class="wide" href="index.html#umzug">Umzug</a>
+    <a class="wide" href="docs/">Dokumentation</a>
+    <a class="wide" href="https://github.com/tinsever/woltlab-forum">GitHub</a>
+    <a class="btn small" href="index.html#installation">Installieren</a>
+  </nav>
+</header>
+
+<main class="text" id="inhalt">
+  <h1>Datenschutz</h1>
+  <p>Diese Website bindet keine Dienste anderer Anbieter ein. Nur die <a href="#demo">Demo</a> speichert etwas in Ihrem Browser. Es gibt keine Besucherstatistik, kein Formular und keine Anmeldung. Schrift und Bilder kommen vom selben Server wie die Seite.</p>
+
+  <h2>Verantwortlich</h2>
+  <address>Tin Sever<br>c/o Autorenglück #29344<br>Albert-Einstein-Str. 47<br>02977 Hoyerswerda<br>E-Mail: <a href="mailto:mail@tin-sever.de">mail@tin-sever.de</a></address>
+
+  <h2>Zugriffe auf den Server</h2>
+  <p>Beim Aufruf einer Seite überträgt Ihr Browser technisch notwendige Daten: IP-Adresse, abgerufene Adresse, Browserkennung und gegebenenfalls die Seite, von der Sie kommen. Der Server braucht sie, um die Seite auszuliefern. Ein Zugriffsprotokoll führt er nicht.</p>
+  <p>Nur wenn auf dem Server ein Fehler auftritt, speichert er die betroffene Anfrage mit Zeitpunkt und IP-Adresse, damit sich die Ursache finden lässt. Diese Einträge werden nach rund 14 Tagen automatisch gelöscht.</p>
+  <p>Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Das berechtigte Interesse ist der sichere Betrieb der Website.</p>
+  <p>Der Server steht bei Datalix, Inhaber Florian Kolb, Theodor-Heuss-Str. 1, 97230 Estenfeld.</p>
+
+  <h2 id="demo">Demo im Browser</h2>
+  <p>Die <a href="playground/">Demo</a> läuft vollständig in Ihrem Browser. Was Sie dort schreiben oder hochladen, wird nicht an den Server übertragen. Es ist weg, sobald Sie die Demo zurücksetzen oder den Tab schließen.</p>
+  <p>Solange die Demo läuft, setzt sie das Cookie <code>XSRF-TOKEN</code>. Es schützt Formulare und wird beim Zurücksetzen oder am Ende der Sitzung gelöscht. Außerdem richtet die Demo einen Service Worker ein. Dieses Skript leitet die Seitenaufrufe des Beispielforums an Ihren Browser statt an den Server. Es bleibt gespeichert, bis Sie die Websitedaten löschen. Beides ist nötig, damit die Demo funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+
+  <h2>Paket-Server</h2>
+  <p>Wenn Sie <code>woltlab-pkgs.tin.codes</code> als Paket-Server eintragen, fragt Ihre WoltLab-Installation dort nach neuen Versionen. Dabei gilt dasselbe wie beim Aufruf dieser Website, mit der IP-Adresse Ihres Servers.</p>
+
+  <h2>E-Mails</h2>
+  <p>Wenn Sie eine E-Mail schreiben, werden Ihre Adresse und der Inhalt verarbeitet, um Ihnen zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Die Nachricht wird gelöscht, wenn die Sache erledigt ist und keine gesetzliche Aufbewahrungspflicht besteht.</p>
+
+  <h2>Links zu GitHub</h2>
+  <p>Quellcode, Veröffentlichungen und Fehlermeldungen liegen bei GitHub. Erst wenn Sie einen solchen Link anklicken, werden Daten an GitHub übertragen. Dort gilt die Datenschutzerklärung von GitHub.</p>
+
+  <h2>Ihre Rechte</h2>
+  <p>Sie können Auskunft über Ihre gespeicherten Daten verlangen, sie berichtigen oder löschen lassen und die Verarbeitung einschränken lassen. Außerdem haben Sie das Recht auf Datenübertragbarkeit. Einer Verarbeitung auf Grundlage des berechtigten Interesses können Sie widersprechen. Eine E-Mail genügt.</p>
+  <p>Sie können sich auch bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel an Ihrem Wohnort.</p>
+</main>
+
+<footer>
+  <div>
+    <img src="img/plenum-logo-dark.svg" alt="Plenum" width="190" height="32" loading="lazy">
+    <ul>
+      <li><a href="https://github.com/tinsever/woltlab-forum">GitHub</a></li>
+      <li><a href="docs/">Dokumentation</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/releases">Veröffentlichungen</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/blob/main/LICENSE">Lizenz (LGPL 2.1)</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p>„WoltLab“, „WoltLab Suite“ und „Burning Board“ sind Bezeichnungen der WoltLab GmbH. Plenum ist kein Produkt der WoltLab GmbH.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umzug aus Burning Board – Plenum</title>
+<meta name="description" content="Ein Forum aus Burning Board 4 oder WoltLab Suite Forum 5 und 6 in Plenum importieren.">
+<meta name="theme-color" content="#1E5A46">
+<link rel="icon" type="image/svg+xml" href="../img/plenum-favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header>
+  <nav aria-label="Hauptnavigation">
+    <a class="logo" href="../index.html"><img src="../img/plenum-logo-dark.svg" alt="Plenum" width="150" height="25"></a>
+    <a class="wide" href="../index.html#funktionen">Funktionen</a>
+    <a class="wide" href="../index.html#umzug">Umzug</a>
+    <a class="wide" href="../docs/">Dokumentation</a>
+    <a class="wide" href="https://github.com/tinsever/woltlab-forum">GitHub</a>
+    <a class="btn small" href="../index.html#installation">Installieren</a>
+  </nav>
+</header>
+
+<main class="doku">
+  <nav class="kapitel" aria-label="Dokumentation">
+    <a href="index.html">Überblick</a>
+    <a href="installation.html">Installation und Updates</a>
+    <a href="foren.html">Foren einrichten</a>
+    <a href="rechte.html">Rechte</a>
+    <a href="moderation.html">Moderation</a>
+    <a href="umzug.html" aria-current="page">Umzug aus Burning Board</a>
+    <a href="account-switcher.html">Account Switcher</a>
+  </nav>
+  <article id="inhalt">
+    <h1>Umzug aus Burning Board</h1>
+    <p>Plenum übernimmt Foren aus Burning Board 4 und WoltLab Suite Forum 5 und 6. Dafür gibt es einen angepassten Importer, der jeder Veröffentlichung beiliegt. Sie importieren in eine WoltLab-Installation, in der Plenum bereits läuft. Die alte Installation bleibt bestehen, der Importer liest nur daraus.</p>
+
+    <h2 id="vorher">Bevor Sie anfangen</h2>
+    <p class="achtung">Sichern Sie Datenbank und Dateien beider Systeme. Bricht der Import ab, brauchen Sie die Sicherung des neuen Systems, um von vorn zu beginnen.</p>
+    <p>Sie brauchen die neueste Version von Plenum und WoltLab Suite Core 6.2.7 oder neuer. Core 6.3 wird nicht unterstützt.</p>
+    <p>Vom alten Forum brauchen Sie die Zugangsdaten der Datenbank und die Dateien. Beides muss vom neuen Server aus erreichbar sein. Der Pfad muss auf das Verzeichnis zeigen, in dem <code>lib/core.functions.php</code>, <code>attachments/</code> und <code>images/</code> liegen. Liegt der Core der alten Installation in einem Unterverzeichnis, gehört dieses zum Pfad.</p>
+
+    <h3 id="bilder">Bilder: WebP oder Originalformat</h3>
+    <p>WoltLab Suite 6.2 wandelt JPEG- und PNG-Bilder in WebP um, auch importierte Avatare und Dateianhänge. Das passiert nach dem Import, wenn Sie „Dateien aktualisieren“ starten. Die Bilder bleiben an ihrem Platz in den Beiträgen. GIFs werden nie umgewandelt.</p>
+    <p>Wollen Sie die Originalformate behalten, stellen Sie das vor dem Import um: Konfiguration › Optionen › Allgemein › System, Abschnitt „Grafik“, Option „Dateiformat von hochgeladenen Bildern“, Wert „Keine Änderung“.</p>
+
+    <h2 id="importer">Importer installieren</h2>
+    <ol>
+      <li>Laden Sie <code>com.woltlab.wcf.exporter.tar</code> von der Seite <a href="https://github.com/tinsever/woltlab-forum/releases">Veröffentlichungen auf GitHub</a> herunter.</li>
+      <li>Öffnen Sie Konfiguration › Pakete › Pakete und klicken Sie auf „Paket installieren“.</li>
+      <li>Klicken Sie auf „Paket hochladen“, wählen Sie das Archiv aus und bestätigen Sie mit „Absenden“.</li>
+    </ol>
+    <p>Den Importer gibt es nur zum Hochladen. Über den Paket-Server von Plenum kann er nicht kommen, weil WoltLab Suite Pakete mit dem Namen <code>com.woltlab.*</code> nur von WoltLab annimmt.</p>
+    <p>Nehmen Sie das Archiv von Plenum und nicht den Importer von WoltLab. Die angepasste Fassung behebt Fehler beim Import von Labels, Reaktionen und übersetzten Gruppennamen. Sie übernimmt stille Abonnements und ignorierte Themen. Außerdem behalten Dateianhänge ihre Zuordnung, damit Bilder in Beiträgen weiter auf die richtige Datei zeigen.</p>
+
+    <h2 id="import">Import starten</h2>
+    <ol>
+      <li>Öffnen Sie Verwaltung › Wartung › Datenimport.</li>
+      <li>Wählen Sie als „Datenquelle“ den Eintrag „Burning Board 4.x, WoltLab Suite Forum 5.x / 6.x“ und klicken Sie auf „Absenden“.</li>
+      <li>Wählen Sie unter „Daten“, was Sie übernehmen wollen. Themen und Beiträge gehören immer zu „Foren“.</li>
+      <li>Legen Sie unter „Einstellungen“ fest, wann ein altes und ein vorhandenes Benutzerkonto zusammengelegt werden: bei gleicher E-Mail-Adresse, oder auch schon bei gleichem Namen.</li>
+      <li>Tragen Sie unter „Datenbank-Zugang“ die Daten der alten Datenbank ein. Das „Tabellen-Präfix“ ist das des alten Core, meistens <code>wcf1_</code>.</li>
+      <li>Tragen Sie unter „Pfad zur alten Installation“ das Verzeichnis ein.</li>
+      <li>Starten Sie den Import mit „Absenden“ und lassen Sie das Fenster offen, bis „Import abgeschlossen.“ erscheint.</li>
+    </ol>
+    <p>Zu den Foren können Sie Forenberechtigungen, Dateianhänge, Umfragen, abonnierte Themen, Reaktionen und Labels übernehmen. Abonnements ganzer Foren überträgt der Importer nicht. Rechte, die es in Plenum nicht gibt, lässt er weg.</p>
+    <p>Die Auswahl enthält auch ältere Versionen von Burning Board. Für sie gelten die Korrekturen von Plenum nicht.</p>
+
+    <h2 id="aktualisieren">Anzeigen aktualisieren</h2>
+    <p>Nach dem Import fehlen noch Zähler und Suchindex. Öffnen Sie Verwaltung › Wartung › Anzeigen aktualisieren und starten Sie diese Einträge nacheinander:</p>
+    <ol>
+      <li>Reaktionen aktualisieren</li>
+      <li>Forenbeiträge</li>
+      <li>Forenthemen</li>
+      <li>Foren</li>
+      <li>Forenbeitragszähler der Benutzer</li>
+      <li>Suchindex des Forums</li>
+    </ol>
+    <p>„Alle aktualisieren“ startet sämtliche Einträge der Seite in der richtigen Reihenfolge, auch „Dateien aktualisieren“. WoltLab empfiehlt, die Website währenddessen in den Wartungsmodus zu setzen.</p>
+    <p>Löschen Sie die Dateien des alten Forums erst, wenn „Dateien aktualisieren“ durchgelaufen ist und Sie das Ergebnis geprüft haben.</p>
+
+    <h2 id="pruefen">Vor dem Öffnen prüfen</h2>
+    <ol>
+      <li>Öffnen Sie einige alte Themen mit Bildern, Zitaten und Umfragen.</li>
+      <li>Rufen Sie das Forum als Gast und mit einem gewöhnlichen Benutzerkonto auf. Interne Foren dürfen dort nicht erscheinen.</li>
+      <li>Vergleichen Sie die <a href="rechte.html">Rechte</a> der Foren mit dem alten Forum.</li>
+      <li>Prüfen Sie in den Benutzergruppen unter Allgemeine Rechte › Forum › Dateianhänge die Einstellung „Erlaubte Dateiendungen“.</li>
+    </ol>
+
+    <h2 id="abbruch">Wenn der Import abbricht</h2>
+    <p class="achtung">Starten Sie den Import nicht einfach noch einmal. Plenum erkennt bereits importierte Foren und Beiträge nicht wieder, sie wären danach doppelt vorhanden.</p>
+    <ol>
+      <li>Spielen Sie die Sicherung des neuen Systems ein, die Sie vor dem Import gemacht haben.</li>
+      <li>Beheben Sie die Ursache.</li>
+      <li>Starten Sie den Import von vorn.</li>
+    </ol>
+
+    <h3 id="fehlende-dateien">Fehlende Dateianhänge</h3>
+    <p>Fehlt im alten Forum die Datei zu einem Anhang, kann der Beitrag den Anhang als nicht verfügbar anzeigen. Die Datei später an ihren Platz zu kopieren hilft dann nicht mehr. Besorgen Sie die fehlende Datei, spielen Sie die Sicherung ein und wiederholen Sie den Import.</p>
+  </article>
+</main>
+
+<footer>
+  <div>
+    <img src="../img/plenum-logo-dark.svg" alt="Plenum" width="190" height="32" loading="lazy">
+    <ul>
+      <li><a href="https://github.com/tinsever/woltlab-forum">GitHub</a></li>
+      <li><a href="../docs/">Dokumentation</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/releases">Veröffentlichungen</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/blob/main/LICENSE">Lizenz (LGPL 2.1)</a></li>
+      <li><a href="../impressum.html">Impressum</a></li>
+      <li><a href="../datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p>„WoltLab“, „WoltLab Suite“ und „Burning Board“ sind Bezeichnungen der WoltLab GmbH. Plenum ist kein Produkt der WoltLab GmbH.</p>
+  </div>
+</footer>
+</body>
+</html>

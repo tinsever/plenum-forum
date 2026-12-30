@@ -1,0 +1,79 @@
+--- a/lib/system/database/MySQLDatabase.class.php
++++ b/lib/system/database/MySQLDatabase.class.php
+@@ -33,6 +33,17 @@
+             $initCommand = "SET NAMES 'utf8mb4'";
+             if (!$this->failsafeTest) {
+                 $initCommand = "SET NAMES 'utf8mb4', SESSION sql_mode = 'ANSI,ONLY_FULL_GROUP_BY,STRICT_ALL_TABLES,NO_ZERO_IN_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'";
++            }
++
++            if (\extension_loaded('pdo_mariadb_wasm')) {
++                // The in-browser PDO driver only offers emulated prepares and buffered results.
++                $this->pdo = new \PDO('mysql:host=mariadb-wasm;dbname=' . $this->database, 'root', '', [
++                    \PDO::ATTR_EMULATE_PREPARES => true,
++                    \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
++                ]);
++                $this->pdo->exec($initCommand);
++                parent::setAttributes();
++                return;
+             }
+ 
+             if (\defined('\\Pdo\\Mysql::ATTR_INIT_COMMAND')) {
+@@ -79,7 +90,7 @@
+      */
+     public static function isSupported()
+     {
+-        return \extension_loaded('PDO') && \extension_loaded('pdo_mysql');
++        return \extension_loaded('PDO') && (\extension_loaded('pdo_mysql') || \extension_loaded('pdo_mariadb_wasm'));
+     }
+ 
+     /**
+--- a/lib/system/request/RequestHandler.class.php
++++ b/lib/system/request/RequestHandler.class.php
+@@ -245,7 +245,9 @@
+             if (!$this->isACPRequest()) {
+                 // check if accessing from the wrong domain (e.g. "www." omitted but domain was configured with)
+                 $domainName = ApplicationHandler::getInstance()->getDomainName();
+-                if ($domainName !== $psrRequest->getUri()->getHost()) {
++                // The playground may be served on a non-default port.
++                $authority = $psrRequest->getUri()->getAuthority();
++                if ($domainName !== $authority) {
+                     $targetUrl = $psrRequest->getUri()->withHost($domainName);
+ 
+                     return new StaticResponseHandler(new RedirectResponse(
+--- a/lib/system/request/RouteHandler.class.php
++++ b/lib/system/request/RouteHandler.class.php
+@@ -271,7 +271,7 @@
+             // The connection is considered as secure if it is encrypted with
+             // TLS, or if the target host is a local address.
+             if (!$secureContext) {
+-                $host = $_SERVER['HTTP_HOST'];
++                $host = $_SERVER['SERVER_NAME'] ?? $_SERVER['HTTP_HOST'];
+ 
+                 // @see https://datatracker.ietf.org/doc/html/draft-ietf-dnsop-let-localhost-be-localhost-02
+                 if ($host === '127.0.0.1' || $host === 'localhost' || \str_ends_with($host, '.localhost')) {
+--- a/lib/system/database/statement/PreparedStatement.class.php
++++ b/lib/system/database/statement/PreparedStatement.class.php
+@@ -120,7 +120,22 @@
+                 );
+             }
+ 
+-            $result = $this->pdoStatement->execute($parameters);
++            if (\extension_loaded('pdo_mariadb_wasm')) {
++                // PDO's execute(array) stringifies values under emulation, including LIMIT values.
++                foreach ($parameters as $key => $value) {
++                    $type = match (true) {
++                        \is_int($value) => \PDO::PARAM_INT,
++                        \is_bool($value) => \PDO::PARAM_BOOL,
++                        $value === null => \PDO::PARAM_NULL,
++                        \is_string($value) && \preg_match('//u', $value) !== 1 => \PDO::PARAM_LOB,
++                        default => \PDO::PARAM_STR,
++                    };
++                    $this->pdoStatement->bindValue(\is_int($key) ? $key + 1 : $key, $value, $type);
++                }
++                $result = $this->pdoStatement->execute();
++            } else {
++                $result = $this->pdoStatement->execute($parameters);
++            }
+ 
+             if (!$result) {
+                 $errorInfo = $this->pdoStatement->errorInfo();

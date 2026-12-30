@@ -1,0 +1,57 @@
+<?php
+
+use wcf\data\user\User;
+use wcf\system\WCF;
+
+header('Content-Type: text/plain; charset=utf-8');
+
+// This CGI script exists only during startup. The launcher deletes it before
+// making the virtual site available to the browser's service worker.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $settings = json_decode(file_get_contents('php://input'), true, flags: JSON_THROW_ON_ERROR);
+    $archive = new ZipArchive();
+    if ($archive->open('/tmp/plenum-site.zip') !== true || !$archive->extractTo(__DIR__)) {
+        throw new RuntimeException('Could not extract the sample site.');
+    }
+    $archive->close();
+
+    $pdo = new PDO('mysql:host=mariadb-wasm;dbname=site;charset=utf8mb4', 'root', '', [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    ]);
+    $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
+    foreach (json_decode(file_get_contents('/tmp/plenum-database.json'), true, flags: JSON_THROW_ON_ERROR) as $statement) {
+        $pdo->exec($statement);
+    }
+    $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
+    $pdo->prepare("UPDATE wcf1_application SET domainName = ?, domainPath = REPLACE(domainPath, '/playground/site/', ?), cookieDomain = ''")
+        ->execute([$_SERVER['HTTP_HOST'], $settings['prefix']]);
+    $pdo->exec("UPDATE wcf1_user SET languageID = (SELECT languageID FROM wcf1_language WHERE languageCode = 'de') WHERE username IN ('Demo', 'Mara')");
+    $pdo->exec('DELETE FROM wcf1_session');
+    file_put_contents(__DIR__ . '/config.inc.php', <<<'CONFIG'
+<?php
+$dbHost = 'mariadb-wasm';
+$dbUser = 'root';
+$dbPassword = '';
+$dbName = 'site';
+$dbPort = 3306;
+if (!defined('WCF_N')) define('WCF_N', 1);
+CONFIG);
+    echo 'installed';
+    return;
+}
+
+require __DIR__ . '/global.php';
+$user = User::getUserByUsername('Demo');
+if (!$user->userID) {
+    throw new RuntimeException('The sample user is missing.');
+}
+$session = WCF::getSession();
+if (basename(__DIR__) === 'acp') {
+    if (WCF::getUser()->userID !== $user->userID || !$session->getPermission('admin.general.canUseAcp')) {
+        throw new RuntimeException('The sample administrator is not signed in.');
+    }
+    $session->registerReauthentication();
+} else {
+    $session->changeUser($user);
+}
+echo 'ready';

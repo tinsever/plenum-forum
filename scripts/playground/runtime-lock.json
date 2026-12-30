@@ -1,0 +1,293 @@
+{
+  "source": "https://playground.joomengine.org/assets/",
+  "upstreamCommit": "3f4502b1ee1befafad40910ea72fd5ff305a1e74",
+  "php": {
+    "version": "8.4",
+    "patchVersion": "8.4.28",
+    "moduleUrl": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/PhpCgiWorker.mjs",
+    "sharedLibs": [
+      {
+        "name": "php8.4-zlib.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/zlib/php8.4-zlib.so",
+        "ini": true
+      },
+      {
+        "name": "libz.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/zlib/libz.so",
+        "ini": false
+      },
+      {
+        "name": "libxml2.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libxml/libxml2.so",
+        "ini": false
+      },
+      {
+        "name": "php8.4-xml.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xml/php8.4-xml.so",
+        "ini": true
+      },
+      {
+        "name": "php8.4-dom.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/dom/php8.4-dom.so",
+        "ini": true
+      },
+      {
+        "name": "php8.4-simplexml.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/simplexml/php8.4-simplexml.so",
+        "ini": true
+      },
+      {
+        "name": "php8.4-xmlreader.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xmlreader/php8.4-xmlreader.so",
+        "ini": true
+      },
+      {
+        "name": "php8.4-xmlwriter.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xmlwriter/php8.4-xmlwriter.so",
+        "ini": true
+      },
+      {
+        "name": "php8.4-iconv.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/iconv/php8.4-iconv.so",
+        "ini": true
+      },
+      {
+        "name": "libiconv.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/iconv/libiconv.so",
+        "ini": false
+      },
+      {
+        "name": "php8.4-mbstring.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/mbstring/php8.4-mbstring.so",
+        "ini": true
+      },
+      {
+        "name": "libonig.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/mbstring/libonig.so",
+        "ini": false
+      },
+      {
+        "name": "php8.4-intl.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/php8.4-intl.so",
+        "ini": true
+      },
+      {
+        "name": "libicuuc.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicuuc.so",
+        "ini": false
+      },
+      {
+        "name": "libicutu.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicutu.so",
+        "ini": false
+      },
+      {
+        "name": "libicutest.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicutest.so",
+        "ini": false
+      },
+      {
+        "name": "libicuio.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicuio.so",
+        "ini": false
+      },
+      {
+        "name": "libicui18n.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicui18n.so",
+        "ini": false
+      },
+      {
+        "name": "libicudata.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicudata.so",
+        "ini": false
+      },
+      {
+        "name": "php8.4-zip.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libzip/php8.4-zip.so",
+        "ini": true
+      },
+      {
+        "name": "libzip.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libzip/libzip.so",
+        "ini": false
+      },
+      {
+        "name": "php8.4-gd.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/php8.4-gd.so",
+        "ini": true
+      },
+      {
+        "name": "libfreetype.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/libfreetype.so",
+        "ini": false
+      },
+      {
+        "name": "libwebp.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/libwebp.so",
+        "ini": false
+      },
+      {
+        "name": "libjpeg.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/libjpeg.so",
+        "ini": false
+      },
+      {
+        "name": "libpng.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/libpng.so",
+        "ini": false
+      },
+      {
+        "name": "php8.4-openssl.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/openssl/php8.4-openssl.so",
+        "ini": true
+      },
+      {
+        "name": "libssl.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/openssl/libssl.so",
+        "ini": false
+      },
+      {
+        "name": "libcrypto.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/openssl/libcrypto.so",
+        "ini": false
+      },
+      {
+        "name": "php8.4-phar.so",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/phar/php8.4-phar.so",
+        "ini": true
+      },
+      {
+        "name": "php8.4-pdo-mariadb-wasm.so",
+        "url": "extensions/5faf9db514a283e46131faad858b648b8ac6cf6d2a8130ecdb34e593ae30bb6d/php8.4-pdo-mariadb-wasm.so",
+        "ini": true
+      },
+      {
+        "name": "php8.4-sodium.so",
+        "url": "extensions/e514e541168ddd918a25e4f3fab29eb18221c80523fdf1a8bb76307437f0c13a/php8.4-sodium.so",
+        "ini": true
+      }
+    ],
+    "files": [
+      {
+        "name": "icudt72l.dat",
+        "parent": "/preload",
+        "url": "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/icudt72l.dat"
+      }
+    ],
+    "databaseModuleUrl": "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/src/index.mjs",
+    "adapterUrl": "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/adapters/php-wasm.mjs"
+  },
+  "files": {
+    "extensions/5faf9db514a283e46131faad858b648b8ac6cf6d2a8130ecdb34e593ae30bb6d/php8.4-pdo-mariadb-wasm.so": "5faf9db514a283e46131faad858b648b8ac6cf6d2a8130ecdb34e593ae30bb6d",
+    "extensions/e514e541168ddd918a25e4f3fab29eb18221c80523fdf1a8bb76307437f0c13a/php8.4-sodium.so": "e514e541168ddd918a25e4f3fab29eb18221c80523fdf1a8bb76307437f0c13a",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/NOTICE": "784ac30ec3d50b8ee4691a1ac85616f3281a53769421379a1eeb97ca7702d46a",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/adapters/php-wasm.mjs": "17905c599c095a655312c0526bef16dc7f0d9ea1057ea991b52fe195c6ac9978",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/adapters/php-wasm.php": "e6914baf22aafb0333ed7a5df0fc6a3d2719bde40aa9a7577a64010d41627b2d",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/patches/NOTICE": "bd9a9d4e7357de8d04722e3888c69b7166ab093897dd0eabd5403867ab84a7fe",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/patches/engine/independent-sessions.patch": "f4254649a4d09b749bc50a1f334f6c05b249243200dd207ec1af175f2a556d4b",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/release-manifest.json": "93e22ac6b29ec4cd7a12b4dd81c817864c8526943ca5be98ce70a1e0aba4c203",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/src/engine.mjs": "d92b33433e9f457f235c40722adc1fafb5907a786c2190292d1d3756c95236d1",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/src/errors.mjs": "d47e65b3aeb3d796d004ed5b20b6af46a81bb2aac5fe0c5d034982fd64a2dc58",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/src/index.mjs": "1667b8827170ad6e58f4e406814866d106f563723b7d54dc5544efd4a8c33d5d",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/src/protocol.mjs": "d8893cc01494e6f409dcc596eaf4fc13afa73d5aa19874d2e3bb7f96ded1e6c0",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/src/result.mjs": "c47406902784768a259eeeb86c9cd92de9b680a8e2058b034fcd1a587da120be",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/src/worker.mjs": "0ebb4a9213a8278aeacb16841b725e79cdd7bee4655f9551a3626eb0382448a2",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/vendor/lite4mariadb/COPYING": "240a15a1d0f34d3abca462cdb7e5fb89470967563f16b0e71169e51c1e74cf2b",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/vendor/lite4mariadb/JOOMENGINE-NOTICE": "bd9a9d4e7357de8d04722e3888c69b7166ab093897dd0eabd5403867ab84a7fe",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/vendor/lite4mariadb/index.mjs": "4eae99cb7f50ec5d3a61d78ac95a8421da753e510c27857096f3ae575060d72c",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/vendor/lite4mariadb/joomengine-patches.json": "82d7e742844fd37d1a87b7ef1958f1a30fde3a15c9bcee8fc1cf15474aab3ffd",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/vendor/lite4mariadb/lite4mariadb.js": "40b9828b540809a3ca4f5dabd25ede38202fe0689b76279a3ad837fa09f09d5f",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/vendor/lite4mariadb/lite4mariadb.wasm": "07fc4e9e37b634bdadca42a2efa3e84fa2fa9d23794901b0f4b5d7c8d9d3cc75",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/vendor/lite4mariadb/package.json": "a21857cdda36c86503943e581cc09d40a35e6ca22ab94f30e3ce6bd823967a58",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/vendor/lite4mariadb/worker-entry.mjs": "1360eeeaa1154e8c453824d9f03264d56400d07735c2946d1b2795ff9412bfcc",
+    "mariadb/0.1.8/9dd328b039afc6a99905c3eeff105a88b0340c03696cb7bf214610e0f79ab91d/vendor/lite4mariadb/worker.mjs": "059192dfa47fe2419459057a03f39e4ab6821df2582ae3ce2235cf5778785dd1",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/dom/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/dom/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/dom/NOTICE": "506fc10cf92347163c1573b1d1fa090ce4708acdfea6e59fab680a5310b53594",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/dom/php8.4-dom.so": "e547df84915e228fc57f9f7db04c053e45f4b3c8eeb2137ac4e917cddca4dfda",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/NOTICE": "c0dfc70c016608d2dbb63ed721410f39ab1021f9f2067450ee603ca73d3e7716",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/libfreetype.so": "833b3a79a4d4c98313de9d4c2cebe3e17734032a0bd3572fa62f99a10462823e",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/libjpeg.so": "629c98436c4a6c8c001dc7913a834e73444fb553ab4f86425134cfa25c6e1b45",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/libpng.so": "aa75a0267607a120206da1c5904a4be46644eea0bf627f02707c8e6d5690f68d",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/libwebp.so": "7c629daf24f73a9593b12fcc842c6b914fef080d7333f26703a2c3489dd791b9",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/gd/php8.4-gd.so": "cdddc048900ce017701be7fbef05ff888d6666ce0ea4f88f53fc36f471a30d3f",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/iconv/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/iconv/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/iconv/NOTICE": "f2aef40d9600e926bfaeebcb574a06526248f03333e94cc0ad829e05a70e875e",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/iconv/libiconv.so": "2379e2ee8e0bdd6eaaa9656582de621d5074cbdd5e83c3529e992b8a29264be9",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/iconv/php8.4-iconv.so": "8c9154637db3f759fe98f35b76a36b242004ec11a1e1b1c413e686b18ed1e372",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/NOTICE": "83682b0a43c6f5d447eea3043875fe6f4d73eb01ecb4bd6d5f452bdc15bab996",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/icudt72l.dat": "9fb1ef96e88f1b30c0b70fd0757e0ac4c65b69a397330eeb958c2fd338ce3964",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicudata.so": "2aeb3978278162316a04bd430e6c2ab0e2fd19739d0af9809d50c8366ec5f354",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicui18n.so": "653f572065957d22a31898ba033bc38718821e3b62074959a01c27f3b88b16f7",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicuio.so": "d95cf125bc7d278caa7cb39dac9404a9b89242ac1f746df54d20115811cd9fcd",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicutest.so": "31fe78e5810477802fb4abd3e48ba5ebda9bf99ef63edd5fca37072ebd62a8d3",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicutu.so": "32a9c7fdca3187405752693f739ac115bf0f4631683b6e84a713e794b3926a02",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/libicuuc.so": "b67bba3b7b994c8fd90102a8e20f825ad7999f5d7b1e776fe932f6ffc4d44624",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/intl/php8.4-intl.so": "d5ab35cfb8cd00b2454139a7e92380b4e9ca9f432278fef5f80969e8d56dce68",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libxml/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libxml/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libxml/NOTICE": "bd116962cc7feda3bec339b192640655f71e5e450b2ec14ebe1abee2c25a72d4",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libxml/libxml2.so": "2f542b2e4d753e6d346cd4d4f37e7306b10f81c4caf208ebfcaa5407726d48fe",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libzip/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libzip/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libzip/NOTICE": "262e246d927705230fe2b74aa5c80b22a1e083056b4f901e76a4fb487c274d1b",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libzip/libzip.so": "e1f562a03f3272ac80ec8fac788b0002bcd8d344689772e9ece22f79d57b2884",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/libzip/php8.4-zip.so": "77952194d9036fe498613422e92bf9b2eb0a1f8620f07c514f9a906e43afc954",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/mbstring/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/mbstring/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/mbstring/NOTICE": "29d5ce23fc58897010984f4833fb1f73f2c8a7a33d493c07fa60ba0ca33d0415",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/mbstring/libonig.so": "872c0b9e84748d4fe18967717c06ffbe1c994b382a570b1dfa44fb888c8cf924",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/mbstring/php8.4-mbstring.so": "ec1b2d6b2513bc28c6c199e98d150208b5f99c4cb5054d4dce36ba3a2343d086",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/openssl/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/openssl/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/openssl/NOTICE": "148760e3b8b23de18bdf91bd91fdeb95334c4bc2746979a40904a874308dbb9a",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/openssl/libcrypto.so": "94cdca595b0539a93038a62343ebd976d80b942df4105658b83444041fb2de83",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/openssl/libssl.so": "367708b33a3879d7b6999fe6169d4e56f657d49ac2dca252270e2bfd0587f219",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/openssl/php8.4-openssl.so": "cbf6d969f0ce9f30639037402df605b48ffebd5e874205c68ea86e07da3d5ff6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/phar/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/phar/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/phar/NOTICE": "90e0d63f73a33474deb19a7a102d1f8d9fd3addc1a80db6a7c20653cf41ced69",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/phar/php8.4-phar.so": "7d429c739a88e79018f4e7451c26a307d0d427abe22c8c8e56031f5f590e8252",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/NOTICE": "588be314375cc6933f10e13d7ba4367e8a8e63b75567513961d7ee3f6d6f8289",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/PhpCgiBase.mjs": "f1973e520351ba30ba0e63b9923d385992db217acb61636ca992fe932560da62",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/PhpCgiWebBase.mjs": "2dd32ba600da4ddde86ed6184bcab1571be33de412f3e1dfdf1577161f27e972",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/PhpCgiWorker.mjs": "aa693303c61c0e89ba7cb0119ec720197d803d059464497bc99d21ad6557c4f4",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/breakoutRequest.mjs": "6eae8c717e7f611c972e317e5e4d53c94c07133b6e5efd8e22286a5c16e7d412",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/fsOps.mjs": "bcc046e37c3d6cf1d39756b47c7d0dc31eec1f9dd7c901e160735bcb9b21b501",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/idbfsSync.mjs": "9adb4a834ec26cafcdafc6c91b7d483c826ad79f270ab25015ba8a6d5dcbbd50",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/parseResponse.mjs": "a4af1a3f65d04f00ce0b2cc2cc4ac839136d56c7fffd1b2e963c801c7651e0c6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/php8.4-cgi-worker.mjs": "6e0112bf72895ba7a5b6badfe91286c6e12195ec77a48e769904b176d47b2c60",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/php8.4-cgi-worker.mjs.wasm": "b206a4ebbc9368dc85253c32217bcd9d194e1a2cf9ad38666c2dc86295461120",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/resolveDependencies.mjs": "f70c7f469d6d47ee268421e976e0f3e536f418f6b1bc8988b0c77d1c912ed08b",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/php-cgi-wasm/webTransactions.mjs": "6566f1fd7ab40b08b4b86f373b64f2e08b4afff33d0191fcd0530aea70b5f898",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/simplexml/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/simplexml/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/simplexml/NOTICE": "03fb7ae7f12ba7b7fc739478154c0b317274f979acbc043a83e49b1febe562c4",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/simplexml/php8.4-simplexml.so": "6ff4c84830df38a4ab4318ea458d3ff0e880c387590f002d987a8dc38ca41937",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xml/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xml/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xml/NOTICE": "729ac26158c72cca168fcf0cff6a8dd64cdc07ca8e3aff7df628c023e6350dd9",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xml/php8.4-xml.so": "f4951680bb30b2a4bdb8f8d4b910b18f53ddae4f62a0cef6f701c49d8e174288",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xmlreader/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xmlreader/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xmlreader/NOTICE": "08b26fa9ddccb87adbfedaaf33f83ef137ae63faad13334cb12fb268d1d95b03",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xmlreader/php8.4-xmlreader.so": "185a62f8ad01e795bfa56373cdbfbdcdd496827db53dc028fce27c9cda1a8e2a",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xmlwriter/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xmlwriter/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xmlwriter/NOTICE": "7e7e9912ec751ce58de7dc5ca39178dbc7dcfa3ee0c1a151fb301757eb075aa0",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/xmlwriter/php8.4-xmlwriter.so": "a1bf4e338a21f1779a39bcef134c44dab8f08483c6e745c26e6c132ff3cb9425",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/zlib/LICENSE": "becde03a3c8b9b2e3d58c7b65ca7ffd9e18e98162396cc374052983c1faaa47c",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/zlib/LICENSE-GPL": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/zlib/NOTICE": "449fefc2515227719314c754191c29e89c69b2933f9141af13e29d1b158acc0e",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/zlib/libz.so": "172a584d48242ea9157c8037d4a565c916eb14c297a8ec15098c1a562abab1ff",
+    "php/8.4/5a6a966f564e8523fc74aad7731b6aacd2788fd34d28cd53cc7dee3f51cc1c33/zlib/php8.4-zlib.so": "c015d2816bad7bea35e34e0dd7c62e8f4f365d017a57e5cf7cdd058c4053099a"
+  }
+}

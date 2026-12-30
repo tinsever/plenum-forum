@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moderation – Plenum</title>
+<meta name="description" content="Themen und Beiträge verschieben, zusammenführen, freischalten, löschen und wiederherstellen.">
+<meta name="theme-color" content="#1E5A46">
+<link rel="icon" type="image/svg+xml" href="../img/plenum-favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header>
+  <nav aria-label="Hauptnavigation">
+    <a class="logo" href="../index.html"><img src="../img/plenum-logo-dark.svg" alt="Plenum" width="150" height="25"></a>
+    <a class="wide" href="../index.html#funktionen">Funktionen</a>
+    <a class="wide" href="../index.html#umzug">Umzug</a>
+    <a class="wide" href="../docs/">Dokumentation</a>
+    <a class="wide" href="https://github.com/tinsever/woltlab-forum">GitHub</a>
+    <a class="btn small" href="../index.html#installation">Installieren</a>
+  </nav>
+</header>
+
+<main class="doku">
+  <nav class="kapitel" aria-label="Dokumentation">
+    <a href="index.html">Überblick</a>
+    <a href="installation.html">Installation und Updates</a>
+    <a href="foren.html">Foren einrichten</a>
+    <a href="rechte.html">Rechte</a>
+    <a href="moderation.html" aria-current="page">Moderation</a>
+    <a href="umzug.html">Umzug aus Burning Board</a>
+    <a href="account-switcher.html">Account Switcher</a>
+  </nav>
+  <article id="inhalt">
+    <h1>Moderation</h1>
+    <p>Aktionen für ein Thema stehen auf der Themenseite unter „Thema bearbeiten“. In einer Themenliste öffnen Sie dasselbe Menü rechts am Eintrag. Aktionen für einen Beitrag finden Sie im Menü des Beitrags. Sie sehen nur, wozu Sie in diesem Forum <a href="rechte.html#moderative-rechte">das Recht haben</a>.</p>
+
+    <h2 id="themen">Themen</h2>
+    <p>Im Menü können Sie ein Thema schließen, anheften, <a href="#ankuendigungen">als Ankündigung festlegen</a>, als erledigt markieren, verschieben, zusammenführen, deaktivieren und in den Papierkorb verschieben. „Thema bearbeiten“ im Menü ändert Titel, Labels und Tags. Autoren können das bei eigenen Themen auch, solange sie ihren ersten Beitrag bearbeiten dürfen.</p>
+
+    <h3 id="verschieben">Ein Thema verschieben</h3>
+    <ol>
+      <li>Wählen Sie im Menü „Verschieben“.</li>
+      <li>Wählen Sie das Zielforum. Sie brauchen auch dort das Recht „Kann Themen verschieben“.</li>
+      <li>Soll im alten Forum ein Verweis bleiben, aktivieren Sie „Link im bisherigen Forum hinterlassen“.</li>
+      <li>Geben Sie bei „Link entfernen nach“ an, nach wie vielen Tagen der Verweis verschwindet. Bei 0 bleibt er dauerhaft.</li>
+    </ol>
+
+    <h3 id="zusammenfuehren">Themen zusammenführen</h3>
+    <p>Wählen Sie im Menü „Zusammenführen“ und geben Sie unter „Zielthema“ die ID oder den Link des Themas an, das bestehen bleibt. Alle Beiträge wandern dorthin, das andere Thema verschwindet. Rückgängig machen lässt sich das nicht.</p>
+
+    <h2 id="beitraege">Beiträge</h2>
+    <p>„Bearbeiten“ steht als Knopf unter dem Beitrag. Wenn Sie den „Grund der Bearbeitung“ ausfüllen, erscheint er im Hinweis unter dem Beitrag. „Sperren“ im Menü verhindert, dass der Autor den Beitrag weiter bearbeitet.</p>
+    <p>Verschieben Sie den ersten Beitrag in den Papierkorb, geht das ganze Thema mit. Dafür brauchen Sie das Recht für Themen. Mitglieder mit „Kann eigene Beiträge löschen“ können ihren ersten Beitrag und damit ihr eigenes Thema deshalb nicht löschen.</p>
+
+    <h2 id="sammelaktionen">Mehrere auf einmal bearbeiten</h2>
+    <ol>
+      <li>Setzen Sie Häkchen bei den Themen in der Liste oder bei den Beiträgen auf der Themenseite.</li>
+      <li>Klicken Sie unten auf den Knopf mit der Zahl der ausgewählten Einträge.</li>
+      <li>Wählen Sie die Aktion.</li>
+    </ol>
+    <p>„Demarkieren“ hebt die Auswahl auf. „Thema bearbeiten“ und Ankündigungen gibt es nur für einzelne Themen.</p>
+    <p>Umgekehrt lassen sich Beiträge nur über die Auswahl verschieben, kopieren und zusammenführen. Das gilt auch, wenn es um einen einzigen Beitrag geht.</p>
+
+    <h3 id="teilen">Ein Thema teilen</h3>
+    <ol>
+      <li>Setzen Sie Häkchen bei den Beiträgen, die in ein eigenes Thema sollen.</li>
+      <li>Klicken Sie auf den Knopf mit der Auswahl und wählen Sie „Verschieben“.</li>
+      <li>Wählen Sie als Ziel „Neues Thema“ und geben Sie Forum und Titel an.</li>
+    </ol>
+    <p>Mit „Bestehendes Thema“ hängen Sie die Beiträge an ein vorhandenes Thema an. Dafür brauchen Sie dessen ID oder Link.</p>
+    <p>„Kopieren“ funktioniert genauso und lässt die Originale stehen. Kopien enthalten nur den Text. Dateianhänge, Umfragen und Reaktionen bleiben beim Original.</p>
+
+    <h3 id="beitraege-zusammenfuehren">Beiträge zusammenführen</h3>
+    <p>Wählen Sie mindestens zwei Beiträge desselben Themas aus und bestimmen Sie unter „Zusammenführen in“, welcher bestehen bleibt. Er bekommt alle Texte in zeitlicher Reihenfolge und alle Dateianhänge.</p>
+    <p class="achtung">Die übrigen Beiträge werden endgültig gelöscht und kommen nicht in den Papierkorb.</p>
+
+    <h2 id="freischaltung">Beiträge vor der Veröffentlichung prüfen</h2>
+    <p>Setzen Sie für eine Gruppe „Kann Themen ohne Freischaltung erstellen“ oder „Kann ohne Freischaltung antworten“ auf „Nein“, im ganzen Forum oder nur <a href="rechte.html#je-forum">in einem einzelnen</a>. Neue Inhalte dieser Gruppe sehen dann nur der Autor und die Moderatoren, die sie freischalten dürfen.</p>
+    <p>Wartende Inhalte stehen im Bereich „Moderation“. Öffnen Sie den Eintrag und klicken Sie auf „Inhalt freischalten“. Im Forum geht es auch direkt, mit „Freischalten“ im Menü des Themas oder Beitrags.</p>
+    <p class="achtung">„Inhalt löschen“ entfernt einen wartenden Inhalt sofort und endgültig. Er kommt nicht in den Papierkorb.</p>
+    <p>Gemeldete Beiträge stehen im selben Bereich. Dort verschiebt „Inhalt löschen“ den Beitrag nur in den Papierkorb. Ist es der erste Beitrag, geht das ganze Thema mit.</p>
+
+    <h2 id="papierkorb">Papierkorb</h2>
+    <p>Gelöschte Themen und Beiträge bleiben im Papierkorb, bis jemand sie endgültig löscht. Sie finden sie unter „Moderation“ mit „Gelöschte Inhalte anzeigen“. Dort stehen nur Inhalte aus Foren, in denen Sie Gelöschtes lesen dürfen.</p>
+    <p>Im Menü eines gelöschten Eintrags stehen „Wiederherstellen“ und „Löschen“. „Löschen“ ist endgültig.</p>
+    <p>Plenum kann den Papierkorb selbst leeren. Tragen Sie dazu unter Konfiguration › Optionen › Forum › Themen bei „Papierkorb leeren nach“ eine Zahl von Tagen ein. Voreingestellt ist 0, dann wird nichts automatisch gelöscht.</p>
+
+    <h2 id="ankuendigungen">Ankündigungen</h2>
+    <p>Ein angeheftetes Thema steht in seinem Forum oben. Eine Ankündigung kann in mehreren Foren zugleich stehen.</p>
+    <ol>
+      <li>Wählen Sie im Menü des Themas „Als Ankündigung festlegen“.</li>
+      <li>Wählen Sie unter „In Foren anzeigen“ die Foren aus. Zur Wahl stehen nur Foren, in denen Sie Ankündigungen erstellen dürfen.</li>
+    </ol>
+    <p>Beim Schreiben eines neuen Themas geht das auch gleich über „Typ des Themas“.</p>
+    <p>Ankündigungen erscheinen über der Themenliste, aber nur auf der ersten Seite. Wer das Forum nicht lesen darf, aus dem die Ankündigung stammt, sieht sie auch in den anderen Foren nicht. Ein angeheftetes Thema ist nicht mehr angeheftet, sobald es zur Ankündigung wird.</p>
+
+    <h2 id="protokoll">Protokolle</h2>
+    <p>Das Protokoll eines Themas öffnen Sie über „Protokoll“ im Menü der Themenseite. Es enthält die Änderungen am Thema und an seinen Beiträgen. Sehen kann es, wer in diesem Forum mindestens ein moderatives Recht hat.</p>
+    <p>Administratoren finden die Änderungen aus allen Foren unter Verwaltung › Protokoll › Globales Änderungsprotokoll.</p>
+    <p>Wird ein Thema endgültig gelöscht, verschwindet auch sein Protokoll. Es bleibt nur der Eintrag über die Löschung. Wie lange Einträge aufbewahrt werden, regelt Konfiguration › Optionen › Nachrichten › Allgemein mit „Speicherzeit für Änderungen“. Voreingestellt ist 0, dann bleiben sie dauerhaft.</p>
+  </article>
+</main>
+
+<footer>
+  <div>
+    <img src="../img/plenum-logo-dark.svg" alt="Plenum" width="190" height="32" loading="lazy">
+    <ul>
+      <li><a href="https://github.com/tinsever/woltlab-forum">GitHub</a></li>
+      <li><a href="../docs/">Dokumentation</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/releases">Veröffentlichungen</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/blob/main/LICENSE">Lizenz (LGPL 2.1)</a></li>
+      <li><a href="../impressum.html">Impressum</a></li>
+      <li><a href="../datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p>„WoltLab“, „WoltLab Suite“ und „Burning Board“ sind Bezeichnungen der WoltLab GmbH. Plenum ist kein Produkt der WoltLab GmbH.</p>
+  </div>
+</footer>
+</body>
+</html>

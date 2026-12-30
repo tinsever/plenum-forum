@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foren einrichten – Plenum</title>
+<meta name="description" content="Kategorien und Foren anlegen, Labels, Boxen, RSS-Feeds und Artikel-Diskussionen einrichten.">
+<meta name="theme-color" content="#1E5A46">
+<link rel="icon" type="image/svg+xml" href="../img/plenum-favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header>
+  <nav aria-label="Hauptnavigation">
+    <a class="logo" href="../index.html"><img src="../img/plenum-logo-dark.svg" alt="Plenum" width="150" height="25"></a>
+    <a class="wide" href="../index.html#funktionen">Funktionen</a>
+    <a class="wide" href="../index.html#umzug">Umzug</a>
+    <a class="wide" href="../docs/">Dokumentation</a>
+    <a class="wide" href="https://github.com/tinsever/woltlab-forum">GitHub</a>
+    <a class="btn small" href="../index.html#installation">Installieren</a>
+  </nav>
+</header>
+
+<main class="doku">
+  <nav class="kapitel" aria-label="Dokumentation">
+    <a href="index.html">Überblick</a>
+    <a href="installation.html">Installation und Updates</a>
+    <a href="foren.html" aria-current="page">Foren einrichten</a>
+    <a href="rechte.html">Rechte</a>
+    <a href="moderation.html">Moderation</a>
+    <a href="umzug.html">Umzug aus Burning Board</a>
+    <a href="account-switcher.html">Account Switcher</a>
+  </nav>
+  <article id="inhalt">
+    <h1>Foren einrichten</h1>
+    <p>Foren verwalten Sie unter Apps › Forum › Foren. Sie brauchen dafür das administrative Recht „Kann Foren verwalten“.</p>
+
+    <h2 id="anlegen">Kategorie, Forum oder Link anlegen</h2>
+    <ol>
+      <li>Öffnen Sie Apps › Forum › Foren und klicken Sie auf „Forum hinzufügen“.</li>
+      <li>Wählen Sie den „Typ“.</li>
+      <li>Geben Sie einen Titel ein. Bei einem externen Link tragen Sie auch das „Linkziel“ ein.</li>
+      <li>Wählen Sie unter „Übergeordnetes Forum“, wo der Eintrag stehen soll. „(Keines)“ setzt ihn auf die oberste Ebene.</li>
+      <li>Speichern Sie mit „Absenden“.</li>
+    </ol>
+    <p>„Forum“ nimmt Themen auf und kann Unterforen haben. „Kategorie“ fasst Foren unter einer Überschrift zusammen und enthält selbst keine Themen. „Externer Link“ steht in der Forenübersicht wie ein Forum, führt aber zu einer anderen Adresse. Plenum zählt die Klicks darauf.</p>
+    <p>Neue Einträge landen am Ende. Um die Reihenfolge zu ändern, ziehen Sie die Einträge in der Liste an die gewünschte Stelle und klicken auf „Sortierung speichern“.</p>
+    <p>Wer im neuen Forum lesen und schreiben darf, legen Sie im selben Formular im Tab „Benutzer- und Benutzergruppenrechte“ fest. Wie das funktioniert, steht unter <a href="rechte.html">Rechte</a>.</p>
+
+    <h2 id="loeschen">Ein Forum löschen</h2>
+    <p class="achtung">Mit einem Forum oder einer Kategorie löschen Sie auch alle Unterforen, Themen und Beiträge darin. Sie kommen nicht in den Papierkorb. Verschieben Sie vorher, was Sie behalten wollen.</p>
+
+    <h2 id="einstellungen">Einstellungen eines Forums</h2>
+    <p>Diese Schalter finden Sie im Tab „Allgemeine Daten“ im Abschnitt „Einstellungen“.</p>
+    <div class="tabelle"><table>
+    <thead><tr><th>Einstellung</th><th>Vorgabe</th><th>Wirkung</th></tr></thead>
+    <tbody>
+    <tr><td>Geschlossen</td><td>aus</td><td>Nur wer auf geschlossene Themen antworten darf, kann hier noch schreiben.</td></tr>
+    <tr><td>Unsichtbar</td><td>aus</td><td>Wer das Forum nicht betreten darf, sieht es auch nicht in der Übersicht.</td></tr>
+    <tr><td>Privates Forum</td><td>aus</td><td>Mitglieder sehen nur ihre eigenen Themen. Alle Themen sieht, wer das Recht „Kann Themen anderer Benutzer in privaten Foren lesen“ hat.</td></tr>
+    <tr><td>Beiträge der Benutzer zählen</td><td>an</td><td>Beiträge erhöhen den Beitragszähler des Mitglieds.</td></tr>
+    <tr><td>In Suche einbeziehen</td><td>an</td><td>Die Suche findet Beiträge aus diesem Forum.</td></tr>
+    <tr><td>Benutzer können dieses Forum ignorieren</td><td>an</td><td>Mitglieder dürfen das Forum für sich ausblenden.</td></tr>
+    <tr><td>Unterforen in der Forenübersicht anzeigen</td><td>an</td><td>Die Übersicht führt die Unterforen mit auf.</td></tr>
+    <tr><td>Themen können als erledigt markiert werden</td><td>aus</td><td>Siehe <a href="#erledigt">Erledigte Themen</a>.</td></tr>
+    <tr><td>Beste Antworten aktivieren</td><td>aus</td><td>Siehe <a href="#beste-antwort">Beste Antwort</a>.</td></tr>
+    </tbody>
+    </table></div>
+    <p>Wenn Sie „Beiträge der Benutzer zählen“ nachträglich ändern, stimmen die bisherigen Zähler nicht mehr. Starten Sie dann unter Verwaltung › Wartung › Anzeigen aktualisieren den Eintrag „Forenbeitragszähler der Benutzer“.</p>
+    <p>Im selben Abschnitt können Sie dem Forum einen eigenen Stil und eine Meta-Beschreibung für Suchmaschinen geben.</p>
+    <p>Der Tab „Darstellung“ regelt Sortierung und Seitenlänge. Steht dort bei „Themen pro Seite“ oder „Beiträge pro Seite“ eine 0, gilt die Einstellung des Mitglieds und danach die der Website. Eine andere Zahl gilt für alle, auch für Mitglieder, die selbst etwas anderes gewählt haben. Bei „Alte Themen ausblenden“ geben Sie an, nach wie vielen Tagen ohne Antwort ein Thema aus der Liste verschwindet. Angeheftete Themen bleiben stehen.</p>
+
+    <h2 id="erledigt">Erledigte Themen</h2>
+    <p>Für Supportforen schalten Sie „Themen können als erledigt markiert werden“ ein. Autoren und Moderatoren finden dann im Menü des Themas „Als erledigt markieren“. Die Themenliste zeigt den Zustand mit einem Häkchen und lässt sich nach „Status“ filtern.</p>
+    <figure class="shot">
+      <img class="hell" src="../img/themen-light.webp" alt="Themenliste mit Labels, angeheftetem Thema und erledigten Fragen" loading="lazy" width="2128" height="1358">
+      <img class="dunkel" src="../img/themen-dark.webp" alt="Themenliste mit Labels und erledigten Fragen im dunklen Farbschema" loading="lazy" width="2128" height="1358">
+    </figure>
+    <p>Die Liste „Unerledigte Themen“ sammelt offene Fragen aus allen Foren mit dieser Einstellung. Sie erreichen sie über das Menü der Forenübersicht. Im Hauptmenü steht sie nicht.</p>
+
+    <h2 id="beste-antwort">Beste Antwort</h2>
+    <p>Ist „Beste Antworten aktivieren“ eingeschaltet, steht im Menü jeder Antwort „Als beste Antwort markieren“. Den ersten Beitrag eines Themas kann man nicht wählen. Können Themen in diesem Forum erledigt werden, wird das Thema dabei gleich als erledigt markiert.</p>
+    <p>Eine andere Antwort zu wählen ersetzt die bisherige. Einen Knopf, der die Auswahl ganz aufhebt, gibt es noch nicht.</p>
+
+    <h2 id="labels">Labels</h2>
+    <p>Labels gehören zu Labelgruppen. Die Gruppe bestimmt, in welchen Foren ihre Labels verfügbar sind.</p>
+    <ol>
+      <li>Legen Sie unter Inhalt › Labels › Labelgruppen eine Gruppe an.</li>
+      <li>Wählen Sie im Tab „Verfügbarkeit“ die Foren aus.</li>
+      <li>Legen Sie unter Inhalt › Labels › Labels die einzelnen Labels in dieser Gruppe an.</li>
+    </ol>
+    <p>Unterforen übernehmen die Auswahl nicht. Wählen Sie jedes Forum einzeln aus. Soll jedes neue Thema ein Label bekommen, aktivieren Sie in der Gruppe „Label aus dieser Gruppe muss zwingend ausgewählt werden“.</p>
+    <p>Wird ein Thema in ein Forum verschoben, in dem die Labelgruppe nicht verfügbar ist, verliert es diese Labels.</p>
+
+    <h2 id="boxen">Boxen</h2>
+    <p>Plenum bringt vier Boxen mit. „Neueste Beiträge im Forum“ und „Heiße Themen im Forum“ stehen nach der Installation rechts neben der Forenübersicht. Heiß ist ein Thema, wenn in den letzten 30 Tagen etwas darin passiert ist. Die Box ordnet diese Themen nach der Zahl der Antworten.</p>
+    <p>„Forenliste“ und „Forenstatistik“ sind angelegt, aber noch auf keiner Seite sichtbar. So blenden Sie eine Box ein:</p>
+    <ol>
+      <li>Öffnen Sie Inhalt › CMS › Boxen und bearbeiten Sie die Box.</li>
+      <li>Wechseln Sie in den Tab „Bedingungen“.</li>
+      <li>Aktivieren Sie „Box überall sichtbar“, oder wählen Sie einzelne Seiten aus.</li>
+      <li>Speichern Sie mit „Absenden“.</li>
+    </ol>
+    <p>Für eine eigene Box klicken Sie auf „Box hinzufügen“ und wählen den Box-Typ „System“. Als Inhalt stehen „Forenthemen“, „Heiße Themen“, „Forenliste“ und „Forenstatistik“ bereit. „Forenthemen“ lässt sich nach letzter Antwort, Datum, Antworten oder Zugriffen sortieren und passt auch in den Inhaltsbereich, etwa auf die Startseite.</p>
+
+    <h2 id="rss">RSS-Feeds importieren</h2>
+    <p>Plenum kann fremde Feeds abrufen und aus jedem Eintrag ein Thema machen. Sie brauchen dafür das Recht „Kann RSS-Feeds verwalten“.</p>
+    <ol>
+      <li>Öffnen Sie Apps › Forum › RSS-Feeds und klicken Sie auf „RSS-Feed hinzufügen“.</li>
+      <li>Tragen Sie die „Feed-URL“ ein und geben Sie dem Feed einen Titel.</li>
+      <li>Wählen Sie das Forum, in dem die Themen erscheinen sollen.</li>
+      <li>Speichern Sie. Plenum ruft den Feed dabei ab und meldet, wenn es ihn nicht lesen kann.</li>
+    </ol>
+    <p>Als „Autor“ können Sie ein Benutzerkonto angeben. Ohne Konto heißt der Autor „RSS“. Das „Abrufintervall“ beträgt 30 Minuten und lässt sich zwischen 10 und 10080 Minuten einstellen. Unter „Suchbegriffe“ schreiben Sie einen Begriff je Zeile. Importiert wird dann nur, was mindestens einen davon enthält.</p>
+    <p>Jeder Eintrag wird einmal importiert. Am Ende des Beitrags steht ein Link zur Quelle. Wollen Sie die Themen vor der Veröffentlichung prüfen, aktivieren Sie „Importierte Themen deaktivieren“ und <a href="moderation.html#freischaltung">schalten sie einzeln frei</a>.</p>
+    <p>Schlägt ein Abruf fehl, zeigt die Liste der Feeds „Fehlermeldung“. Den Grund sehen Sie, wenn Sie mit dem Mauszeiger darauf zeigen. Mit „Jetzt abrufen“ im Menü des Feeds versuchen Sie es sofort noch einmal.</p>
+    <p>In der Gegenrichtung bietet Plenum selbst Feeds an. „RSS-Feed“ steht im Menü der Forenübersicht, jedes Forums und jedes Themas und liefert die 20 neuesten Einträge.</p>
+
+    <h2 id="artikel">Artikel im Forum diskutieren</h2>
+    <p>Statt der Kommentare kann ein Artikel ein Thema im Forum bekommen. Wählen Sie dazu unter Konfiguration › Optionen › Forum › Allgemein bei „Artikel im Forum diskutieren“ das Forum aus. Das gilt für alle Artikel, bei denen „Kommentare aktivieren“ eingeschaltet ist.</p>
+    <p>Plenum legt das Thema an, sobald jemand den veröffentlichten Artikel zum ersten Mal aufruft. Unter dem Artikel stehen dann die letzten fünf Antworten und der Link „An der Diskussion teilnehmen“. Besucher, die das Forum nicht lesen dürfen, sehen dort nichts.</p>
+
+    <h2 id="optionen">Optionen für das ganze Forum</h2>
+    <p>Alle Optionen liegen unter Konfiguration › Optionen › Forum. Diese werden Sie am ehesten ändern wollen:</p>
+    <div class="tabelle"><table>
+    <thead><tr><th>Option</th><th>Tab</th><th>Vorgabe</th></tr></thead>
+    <tbody>
+    <tr><td>Statistik in der Forenübersicht anzeigen</td><td>Allgemein</td><td>an</td></tr>
+    <tr><td>Moderatoren in der Forenübersicht anzeigen</td><td>Allgemein</td><td>an</td></tr>
+    <tr><td>Letzte Themen pro Forum</td><td>Allgemein</td><td>2 (0 bis 5)</td></tr>
+    <tr><td>Themen pro Seite</td><td>Themen</td><td>20 (5 bis 100)</td></tr>
+    <tr><td>Ähnliche Themen anzeigen</td><td>Themen</td><td>an</td></tr>
+    <tr><td>Themen beim Schreiben standardmäßig abonnieren</td><td>Themen</td><td>an</td></tr>
+    <tr><td>Papierkorb leeren nach</td><td>Themen</td><td>0 Tage (nie)</td></tr>
+    <tr><td>Beiträge pro Seite</td><td>Beiträge</td><td>20 (5 bis 100)</td></tr>
+    <tr><td>Karenzzeit für Bearbeitungen</td><td>Beiträge</td><td>60 Sekunden</td></tr>
+    <tr><td>Aufeinanderfolgende Beiträge zusammenführen</td><td>Beiträge</td><td>0 Minuten (aus)</td></tr>
+    </tbody>
+    </table></div>
+    <p>Innerhalb der Karenzzeit kann ein Autor seinen Beitrag ändern, ohne dass ein Hinweis auf die Bearbeitung erscheint. „Aufeinanderfolgende Beiträge zusammenführen“ hängt eine zweite Antwort desselben Mitglieds an seine erste an, wenn sie innerhalb der eingestellten Zeit kommt. Antworten mit Umfrage oder Dateianhang bleiben eigenständig.</p>
+    <p>Die Option „Lebensdauer von Links auf verschobene Themen“ hat in Beta 7 keine Wirkung. Die Dauer geben Sie <a href="moderation.html#verschieben">beim Verschieben</a> an.</p>
+  </article>
+</main>
+
+<footer>
+  <div>
+    <img src="../img/plenum-logo-dark.svg" alt="Plenum" width="190" height="32" loading="lazy">
+    <ul>
+      <li><a href="https://github.com/tinsever/woltlab-forum">GitHub</a></li>
+      <li><a href="../docs/">Dokumentation</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/releases">Veröffentlichungen</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/blob/main/LICENSE">Lizenz (LGPL 2.1)</a></li>
+      <li><a href="../impressum.html">Impressum</a></li>
+      <li><a href="../datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p>„WoltLab“, „WoltLab Suite“ und „Burning Board“ sind Bezeichnungen der WoltLab GmbH. Plenum ist kein Produkt der WoltLab GmbH.</p>
+  </div>
+</footer>
+</body>
+</html>

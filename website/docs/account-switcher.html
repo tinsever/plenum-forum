@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account Switcher – Plenum</title>
+<meta name="description" content="Benutzerkonten verknüpfen und ohne neue Anmeldung zwischen ihnen wechseln.">
+<meta name="theme-color" content="#1E5A46">
+<link rel="icon" type="image/svg+xml" href="../img/plenum-favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header>
+  <nav aria-label="Hauptnavigation">
+    <a class="logo" href="../index.html"><img src="../img/plenum-logo-dark.svg" alt="Plenum" width="150" height="25"></a>
+    <a class="wide" href="../index.html#funktionen">Funktionen</a>
+    <a class="wide" href="../index.html#umzug">Umzug</a>
+    <a class="wide" href="../docs/">Dokumentation</a>
+    <a class="wide" href="https://github.com/tinsever/woltlab-forum">GitHub</a>
+    <a class="btn small" href="../index.html#installation">Installieren</a>
+  </nav>
+</header>
+
+<main class="doku">
+  <nav class="kapitel" aria-label="Dokumentation">
+    <a href="index.html">Überblick</a>
+    <a href="installation.html">Installation und Updates</a>
+    <a href="foren.html">Foren einrichten</a>
+    <a href="rechte.html">Rechte</a>
+    <a href="moderation.html">Moderation</a>
+    <a href="umzug.html">Umzug aus Burning Board</a>
+    <a href="account-switcher.html" aria-current="page">Account Switcher</a>
+  </nav>
+  <article id="inhalt">
+    <h1>Account Switcher</h1>
+    <p>Mit dem Account Switcher verknüpfen Mitglieder mehrere Benutzerkonten und wechseln zwischen ihnen, ohne sich neu anzumelden. In der deutschen Oberfläche heißt er „Account-Wechsler“. Er ist ein eigenes Paket und läuft auch ohne Plenum.</p>
+    <figure class="shot">
+      <img class="hell" src="../img/konten-light.webp" alt="Menü mit drei verknüpften Benutzerkonten" loading="lazy" width="840" height="668">
+      <img class="dunkel" src="../img/konten-dark.webp" alt="Menü mit drei verknüpften Benutzerkonten im dunklen Farbschema" loading="lazy" width="840" height="668">
+    </figure>
+
+    <h2 id="installation">Installieren</h2>
+    <p>Sie brauchen WoltLab Suite Core 6.2. Ist der <a href="installation.html#paketserver">Paket-Server von Plenum</a> eingetragen, suchen Sie unter „Paket installieren“ nach „Account-Wechsler“. Sonst laden Sie <code>com.tinsever.wcf.accountSwitcher.tar</code> von <a href="https://github.com/tinsever/woltlab-forum/releases">GitHub</a> herunter und <a href="installation.html#upload">laden es von Hand hoch</a>.</p>
+
+    <h2 id="verknuepfen">Konten verknüpfen</h2>
+    <ol>
+      <li>Klicken Sie oben auf der Website auf das Symbol „Account wechseln“.</li>
+      <li>Wählen Sie „Account verknüpfen“. Eventuell müssen Sie zuerst Ihr eigenes Kennwort noch einmal eingeben.</li>
+      <li>Geben Sie Benutzername oder E-Mail-Adresse und das Kennwort des anderen Kontos ein.</li>
+    </ol>
+    <p>Danach wechseln Sie über dasselbe Symbol. Die Zahl daran zählt ungelesene Benachrichtigungen und Konversationen Ihrer anderen Konten.</p>
+    <p>Verknüpfungen gelten für die ganze Gruppe. Ist A mit B verknüpft und B mit C, erreicht A auch C.</p>
+    <p>Eine Verknüpfung lösen Sie auf der Seite „Verknüpfte Accounts“ mit „Verknüpfung entfernen“. Die übrigen Konten bleiben miteinander verbunden.</p>
+
+    <h2 id="sicherheit">Mehrfaktor-Authentifizierung und Sperren</h2>
+    <p>Ist ein Konto mit Mehrfaktor-Authentifizierung geschützt, fragt der Account-Wechsler sie vor dem Verknüpfen und vor jedem Wechsel ab. Bis zur Bestätigung bleiben Sie im bisherigen Konto angemeldet. Gesperrte Konten lassen sich weder verknüpfen noch per Wechsel öffnen.</p>
+
+    <h2 id="einstellungen">Einstellungen und Recht</h2>
+    <p>Unter Konfiguration › Optionen › Benutzer › Account-Wechsler stehen zwei Optionen. „Namenssuche aktivieren“ blendet das Suchfeld im Menü ein und ist eingeschaltet. „Maximale Anzahl verknüpfter Accounts“ steht auf 20 und zählt alle Konten einer Gruppe. 0 hebt die Grenze auf.</p>
+    <p>Wer den Account-Wechsler benutzen darf, legt das Recht „Kann den Account-Wechsler verwenden“ fest. Es steht in der Benutzergruppe unter Allgemeine Rechte › Benutzerprofile. Registrierte Benutzer haben es nach der Installation. Zum Verknüpfen brauchen es beide Konten. Verknüpfungen lösen kann man auch ohne das Recht.</p>
+    <p>Ganz abschalten können Sie ihn unter Konfiguration › Optionen › Module › Benutzer.</p>
+
+    <h2 id="beta2">Umstieg von Forum 1.0.0 Beta 2 oder älter</h2>
+    <p>Bis Beta 2 war der Account-Wechsler Teil des Forums. Seit Beta 3 ist er ein eigenes Paket. Wollen Sie ihn behalten, gehen Sie so vor:</p>
+    <ol>
+      <li>Installieren Sie den Account-Wechsler.</li>
+      <li>Aktualisieren Sie danach das Forum.</li>
+    </ol>
+    <p>In dieser Reihenfolge bleiben Verknüpfungen, Einstellungen und Gruppenrechte erhalten. Haben Sie das Forum schon aktualisiert, können Sie das Paket trotzdem noch installieren. Die Verknüpfungen sind dann wieder da, Optionen und Rechte müssen Sie neu setzen.</p>
+  </article>
+</main>
+
+<footer>
+  <div>
+    <img src="../img/plenum-logo-dark.svg" alt="Plenum" width="190" height="32" loading="lazy">
+    <ul>
+      <li><a href="https://github.com/tinsever/woltlab-forum">GitHub</a></li>
+      <li><a href="../docs/">Dokumentation</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/releases">Veröffentlichungen</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/blob/main/LICENSE">Lizenz (LGPL 2.1)</a></li>
+      <li><a href="../impressum.html">Impressum</a></li>
+      <li><a href="../datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p>„WoltLab“, „WoltLab Suite“ und „Burning Board“ sind Bezeichnungen der WoltLab GmbH. Plenum ist kein Produkt der WoltLab GmbH.</p>
+  </div>
+</footer>
+</body>
+</html>

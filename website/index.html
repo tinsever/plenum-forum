@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plenum Forum</title>
+<meta name="description" content="Plenum ist ein freies Forum für WoltLab Suite Core 6.2, mit Moderation, Rechten je Forum und Import aus Burning Board.">
+<meta property="og:title" content="Plenum, das freie Forum für WoltLab Suite">
+<meta property="og:description" content="Foren, Themen, Moderation und der Import aus Burning Board. Quelloffen unter der LGPL.">
+<meta name="theme-color" content="#1E5A46">
+<link rel="icon" type="image/svg+xml" href="img/plenum-favicon.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header>
+  <nav aria-label="Hauptnavigation">
+    <a class="logo" href="#top"><img src="img/plenum-logo-dark.svg" alt="Plenum" width="150" height="25"></a>
+    <a class="wide" href="#funktionen">Funktionen</a>
+    <a class="wide" href="#umzug">Umzug</a>
+    <a class="wide" href="docs/">Dokumentation</a>
+    <a class="wide" href="https://github.com/tinsever/woltlab-forum">GitHub</a>
+    <a class="btn small" href="#installation">Installieren</a>
+  </nav>
+</header>
+
+<main id="inhalt">
+<section class="hero" id="top">
+  <div class="saal">
+    <svg id="sitze" viewBox="0 0 1300 655" aria-hidden="true"></svg>
+    <div class="pult">
+      <h1>Das freie Forum für WoltLab&nbsp;Suite</h1>
+      <p>Foren, Themen und Moderation für Ihre Website mit WoltLab Suite Core 6.2. Quelloffen und ohne Lizenzkosten.</p>
+      <p class="cta"><a class="btn" href="playground/">Plenum ausprobieren</a> <a class="btn ghost" href="#installation">Plenum installieren</a> <a class="btn ghost" href="https://github.com/tinsever/woltlab-forum">Quellcode ansehen</a></p>
+    </div>
+  </div>
+  <figure class="shot start">
+    <picture class="hell"><source media="(max-width: 600px)" srcset="img/mobil-light.webp" width="780" height="1688"><img src="img/forum-light.webp" alt="Startseite eines Forums mit Plenum: Kategorien, Foren, letzte Beiträge und Statistik" width="2480" height="1698"></picture>
+    <picture class="dunkel"><source media="(max-width: 600px)" srcset="img/mobil-dark.webp" width="780" height="1688"><img src="img/forum-dark.webp" alt="Startseite eines Forums mit Plenum im dunklen Farbschema" loading="lazy" width="2480" height="1698"></picture>
+  </figure>
+</section>
+
+<section class="band" id="funktionen">
+  <div class="kopf">
+    <h2>Alles, was ein Forum im Alltag braucht</h2>
+    <p>Plenum nutzt Benutzerkonten, Stile, Editor und Benachrichtigungen der WoltLab Suite. Ihr Forum sieht deshalb aus wie der Rest Ihrer Website. Die Bilder zeigen ein Beispielforum im Standardstil.</p>
+  </div>
+
+  <div class="reihe">
+    <figure class="shot">
+      <img class="hell" src="img/thema-light.webp" alt="Ein Thema mit Umfrage, Reaktionen und Antworten" loading="lazy" width="2000" height="1810">
+      <img class="dunkel" src="img/thema-dark.webp" alt="Ein Thema mit Umfrage, Reaktionen und Antworten im dunklen Farbschema" loading="lazy" width="2000" height="1810">
+    </figure>
+    <div>
+      <h3>Antworten direkt unter dem Thema</h3>
+      <p>Mitglieder schreiben, zitieren und bearbeiten Beiträge, ohne die Seite zu verlassen. Umfragen, Dateianhänge, Erwähnungen und Reaktionen gehören dazu.</p>
+    </div>
+  </div>
+
+  <div class="reihe um">
+    <figure class="shot">
+      <img class="hell" src="img/themen-light.webp" alt="Themenliste mit Labels, angeheftetem Thema und erledigten Fragen" loading="lazy" width="2128" height="1358">
+      <img class="dunkel" src="img/themen-dark.webp" alt="Themenliste mit Labels und erledigten Fragen im dunklen Farbschema" loading="lazy" width="2128" height="1358">
+    </figure>
+    <div>
+      <h3>Offene Fragen bleiben sichtbar</h3>
+      <p>Themen lassen sich als erledigt markieren, und eine Antwort als die beste. Eigene Listen zeigen, was ungelesen, unbeantwortet oder noch unerledigt ist.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tief">
+  <div class="reihe">
+    <figure class="shot">
+      <img class="hell" src="img/moderation-light.webp" alt="Drei ausgewählte Themen und das Menü für Sammelaktionen" loading="lazy" width="2188" height="1502">
+      <img class="dunkel" src="img/moderation-dark.webp" alt="Drei ausgewählte Themen und das Menü für Sammelaktionen im dunklen Farbschema" loading="lazy" width="2188" height="1502">
+    </figure>
+    <div>
+      <h2>Aufräumen, auch zwanzig Themen auf einmal</h2>
+      <p>Verschieben, teilen, kopieren, zusammenführen, schließen oder löschen: einzeln oder als Sammelaktion. Das Protokoll hält fest, wer was geändert hat.</p>
+      <p class="zahl"><button type="button" id="zahl">42</button> <span id="rechte" aria-live="polite">Rechte lassen sich für jedes Forum einzeln vergeben, an Gruppen oder an einzelne Mitglieder.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Der Funktionsumfang</h2>
+  <div class="liste">
+    <div><h3>Lesen</h3><ul><li>Verschachtelte Kategorien, einklappbar</li><li>Ungelesene, neueste und unbeantwortete Themen</li><li>Abonnements und Benachrichtigungen</li><li>Suche, Tags und Labels</li></ul></div>
+    <div><h3>Schreiben</h3><ul><li>Schnellantwort und Bearbeiten im Beitrag</li><li>Zitate und Erwähnungen</li><li>Umfragen und Dateianhänge</li><li>Reaktionen und beste Antwort</li></ul></div>
+    <div><h3>Moderieren</h3><ul><li>Sammelaktionen für Themen und Beiträge</li><li>Ankündigungen und angeheftete Themen</li><li>Freischaltung und Papierkorb</li><li>Themenprotokoll</li></ul></div>
+    <div><h3>Einbinden</h3><ul><li>Boxen für neue und beliebte Themen</li><li>Artikel im Forum diskutieren</li><li>RSS lesen und ausgeben, Sitemaps</li><li>Oberfläche auf Deutsch und Englisch</li></ul></div>
+  </div>
+</section>
+
+<section class="band flieder" id="umzug">
+  <div class="kopf">
+    <h2>Umzug aus Burning&nbsp;Board</h2>
+    <p>Ein angepasster Importer übernimmt Ihr bestehendes Forum. Er liegt jeder Veröffentlichung bei.</p>
+  </div>
+  <div class="umzug">
+    <ul class="kisten" aria-label="Das wird übernommen">
+      <li>Foren</li><li>Themen</li><li>Beiträge</li><li>Dateianhänge</li><li>Umfragen mit Stimmen</li><li>Reaktionen</li><li>Labels</li><li>Abonnements</li><li>Berechtigungen</li>
+    </ul>
+    <ol>
+      <li><strong>Beide Systeme sichern.</strong> Nach einem abgebrochenen Import beginnen Sie wieder mit dieser Sicherung.</li>
+      <li><strong>Importer installieren.</strong> Laden Sie Plenum und den Importer als Pakete in der Administration hoch.</li>
+      <li><strong>Import starten.</strong> Geben Sie Datenbank, Tabellenpräfix und Pfad der alten Installation an.</li>
+      <li><strong>Anzeigen aktualisieren und prüfen.</strong> Kontrollieren Sie Inhalte und Rechte, bevor Sie öffnen.</li>
+    </ol>
+  </div>
+  <p><a href="docs/umzug.html">Vollständige Anleitung zum Umzug</a></p>
+</section>
+
+<section class="band">
+  <div class="reihe schmal um">
+    <figure class="shot">
+      <img class="hell" src="img/konten-light.webp" alt="Menü mit drei verknüpften Benutzerkonten" loading="lazy" width="840" height="668">
+      <img class="dunkel" src="img/konten-dark.webp" alt="Menü mit drei verknüpften Benutzerkonten im dunklen Farbschema" loading="lazy" width="840" height="668">
+    </figure>
+    <div>
+      <h2>Mehrere Konten, eine Anmeldung</h2>
+      <p>Das Zusatzpaket „Account Switcher“ verknüpft Benutzerkonten. Mitglieder wechseln im Benutzermenü und sehen dort auch die Benachrichtigungen der anderen Konten. Ist ein Konto mit Mehrfaktor-Authentifizierung geschützt, wird sie vor dem Wechsel abgefragt.</p>
+      <p>Das Paket läuft auch ohne Plenum.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tief" id="installation">
+  <div class="kopf">
+    <h2>In drei Schritten installiert</h2>
+    <p>Sie brauchen WoltLab Suite Core 6.2 und PHP 8.1.2 bis 8.4. Core 6.3 wird noch nicht unterstützt.</p>
+  </div>
+  <ol class="schritte">
+    <li><h3>Paket-Server eintragen</h3><p>In der Administration unter Konfiguration › Pakete › Paket-Server:</p>
+      <p class="kopie"><code id="url">https://woltlab-pkgs.tin.codes/</code><button type="button" id="kopieren">Kopieren</button></p></li>
+    <li><h3>Paket installieren</h3><p>Suchen Sie unter „Paket installieren“ nach „Plenum“. Neue Versionen erscheinen danach von selbst in der Administration.</p></li>
+    <li><h3>Foren anlegen</h3><p>Legen Sie unter Apps › Forum › Foren Ihre Kategorien und Foren an und vergeben Sie die Rechte.</p></li>
+  </ol>
+  <p class="beta"><strong>Plenum ist noch in der Beta-Phase.</strong> Aktuell ist Version 1.0.0 Beta 7. Sichern Sie Ihre Website, bevor Sie installieren. Sie können die Pakete auch <a href="https://github.com/tinsever/woltlab-forum/releases">von GitHub herunterladen</a> und selbst hochladen.</p>
+</section>
+
+<section class="band" id="fragen">
+  <div class="fragen">
+    <h2>Häufige Fragen</h2>
+    <div>
+      <details open><summary>Was kostet Plenum?</summary><p>Nichts. Plenum steht unter der LGPL 2.1. Auch WoltLab Suite Core, die Grundlage, ist unter dieser Lizenz frei erhältlich.</p></details>
+      <details><summary>Stammt Plenum von WoltLab?</summary><p>Nein. Plenum ist eine unabhängige Entwicklung und steht in keiner Verbindung zur WoltLab GmbH.</p></details>
+      <details><summary>Kann ich von einer Beta auf die nächste Version aktualisieren?</summary><p>Ja. Alle Alpha- und Beta-Versionen von 1.0.0 lassen sich auf die neueste Veröffentlichung aktualisieren.</p></details>
+      <details><summary>Wo melde ich Fehler?</summary><p>Auf GitHub, unter <a href="https://github.com/tinsever/woltlab-forum/issues">Issues</a>. Dort können Sie auch Funktionen vorschlagen.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>
+    <img src="img/plenum-logo-dark.svg" alt="Plenum" width="190" height="32" loading="lazy">
+    <ul>
+      <li><a href="https://github.com/tinsever/woltlab-forum">GitHub</a></li>
+      <li><a href="docs/">Dokumentation</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/releases">Veröffentlichungen</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/blob/main/LICENSE">Lizenz (LGPL 2.1)</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p>„WoltLab“, „WoltLab Suite“ und „Burning Board“ sind Bezeichnungen der WoltLab GmbH. Plenum ist kein Produkt der WoltLab GmbH.</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

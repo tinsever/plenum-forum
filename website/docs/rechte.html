@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rechte – Plenum</title>
+<meta name="description" content="Wie Gruppenrechte und Rechte je Forum zusammenwirken, mit Beispielen und allen 42 Rechten.">
+<meta name="theme-color" content="#1E5A46">
+<link rel="icon" type="image/svg+xml" href="../img/plenum-favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header>
+  <nav aria-label="Hauptnavigation">
+    <a class="logo" href="../index.html"><img src="../img/plenum-logo-dark.svg" alt="Plenum" width="150" height="25"></a>
+    <a class="wide" href="../index.html#funktionen">Funktionen</a>
+    <a class="wide" href="../index.html#umzug">Umzug</a>
+    <a class="wide" href="../docs/">Dokumentation</a>
+    <a class="wide" href="https://github.com/tinsever/woltlab-forum">GitHub</a>
+    <a class="btn small" href="../index.html#installation">Installieren</a>
+  </nav>
+</header>
+
+<main class="doku">
+  <nav class="kapitel" aria-label="Dokumentation">
+    <a href="index.html">Überblick</a>
+    <a href="installation.html">Installation und Updates</a>
+    <a href="foren.html">Foren einrichten</a>
+    <a href="rechte.html" aria-current="page">Rechte</a>
+    <a href="moderation.html">Moderation</a>
+    <a href="umzug.html">Umzug aus Burning Board</a>
+    <a href="account-switcher.html">Account Switcher</a>
+  </nav>
+  <article id="inhalt">
+    <h1>Rechte</h1>
+    <p>Rechte vergeben Sie an zwei Stellen. In der Benutzergruppe legen Sie fest, was im ganzen Forum gilt. Im einzelnen Forum legen Sie Ausnahmen davon fest, für Gruppen oder für einzelne Mitglieder.</p>
+
+    <h2 id="global">Rechte für alle Foren</h2>
+    <ol>
+      <li>Öffnen Sie Benutzer › Benutzergruppen › Benutzergruppen und bearbeiten Sie die Gruppe.</li>
+      <li>Öffnen Sie den Abschnitt „Forum“ im Tab „Allgemeine Rechte“ oder „Moderative Rechte“.</li>
+      <li>Ändern Sie die Rechte und speichern Sie mit „Absenden“.</li>
+    </ol>
+    <p>Ist jemand in mehreren Gruppen, reicht ein „Ja“ aus einer davon. „Nie“ in einer Gruppe hebt das „Ja“ der anderen auf.</p>
+
+    <h2 id="je-forum">Rechte für ein einzelnes Forum</h2>
+    <ol>
+      <li>Öffnen Sie Apps › Forum › Foren und bearbeiten Sie das Forum.</li>
+      <li>Wechseln Sie in den Tab „Benutzer- und Benutzergruppenrechte“.</li>
+      <li>Suchen Sie die Gruppe oder das Mitglied und wählen Sie den Eintrag aus.</li>
+      <li>Setzen Sie die gewünschten Rechte auf „Ja“ oder „Nein“. „Standard“ bedeutet, dass hier nichts festgelegt ist.</li>
+      <li>Speichern Sie mit „Absenden“.</li>
+    </ol>
+
+    <h2 id="reihenfolge">Welcher Wert gilt</h2>
+    <p>Plenum sucht für jedes Recht in dieser Reihenfolge und nimmt den ersten Wert, den es findet:</p>
+    <ol>
+      <li>der Wert, den das Mitglied persönlich in diesem Forum hat</li>
+      <li>der Wert seiner Gruppen in diesem Forum, wobei ein „Ja“ mehr zählt als ein „Nein“</li>
+      <li>das Ergebnis für das übergeordnete Forum oder die Kategorie</li>
+      <li>das Recht aus der Benutzergruppe</li>
+    </ol>
+    <p>Rechte an einer Kategorie gelten also für alle Foren darunter, solange dort nichts anderes steht.</p>
+    <p>Ein „Ja“ im Forum schlägt auch ein „Nie“ aus der Benutzergruppe.</p>
+    <p>Für Administratoren gibt es keine Ausnahme. Verbieten Sie in einem Forum der Gruppe „Jeder“ etwas, sind auch Sie selbst ausgesperrt, bis Ihre Gruppe dort ein eigenes „Ja“ bekommt. In der Administration können Sie das Forum trotzdem weiter bearbeiten.</p>
+
+    <h2 id="lesen">Was man zum Lesen braucht</h2>
+    <p>Zum Lesen gehören drei Rechte: „Kann Foren sehen“, „Kann Foren betreten“ und „Kann Themen lesen“. Ohne das erste taucht das Forum nirgends auf. Fehlt nur „Kann Foren betreten“, steht das Forum weiter in der Übersicht, lässt sich aber nicht öffnen. Mit der <a href="foren.html#einstellungen">Einstellung „Unsichtbar“</a> verschwindet es auch dort.</p>
+
+    <h2 id="beispiele">Drei typische Fälle</h2>
+
+    <h3 id="intern">Ein internes Forum für das Team</h3>
+    <ol>
+      <li>Setzen Sie im Forum für „Jeder“ das Recht „Kann Foren sehen“ auf „Nein“.</li>
+      <li>Setzen Sie es für Ihre Teamgruppe auf „Ja“.</li>
+      <li>Setzen Sie es auch für „Administratoren“ auf „Ja“, wenn diese nicht in der Teamgruppe sind.</li>
+    </ol>
+    <p>Für mehrere interne Foren legen Sie eine Kategorie an und setzen die Rechte einmal dort.</p>
+
+    <h3 id="nur-lesen">Ein Forum, in dem nur wenige schreiben</h3>
+    <p>Am schnellsten geht es mit der Einstellung „Geschlossen“. Dann schreiben nur noch Gruppen mit dem Recht „Kann auf geschlossene Themen antworten“, also zunächst Moderatoren und Administratoren.</p>
+    <p>Soll eine andere Gruppe schreiben, etwa eine Redaktion, vergeben Sie die Rechte einzeln:</p>
+    <ol>
+      <li>Setzen Sie im Forum für „Registrierte Benutzer“ diese Rechte auf „Nein“: „Kann Themen erstellen“, „Kann auf Themen antworten“ und „Kann auf eigene Themen antworten“.</li>
+      <li>Setzen Sie dieselben Rechte für die Redaktion auf „Ja“.</li>
+      <li>Geben Sie auch Moderatoren und Administratoren ein „Ja“, wenn sie dort schreiben sollen.</li>
+    </ol>
+
+    <h3 id="moderator">Ein Moderator für ein einzelnes Forum</h3>
+    <ol>
+      <li>Suchen Sie im Tab „Benutzer- und Benutzergruppenrechte“ des Forums das Mitglied und wählen Sie es aus.</li>
+      <li>Setzen Sie die <a href="#moderative-rechte">moderativen Rechte</a>, die es haben soll, auf „Ja“.</li>
+      <li>Speichern Sie mit „Absenden“.</li>
+    </ol>
+    <p>Das Mitglied steht danach in der Forenübersicht bei diesem Forum als Moderator. In Unterforen gelten die Rechte ebenfalls, sein Name steht dort aber nicht.</p>
+    <p>Themen und Beiträge kann es nun direkt im Forum moderieren. Für den Bereich „Moderation“ mit Meldungen, Freischaltungen und Papierkorb braucht es zusätzlich das Gruppenrecht „Kann Moderation benutzen“. Das lässt sich nicht je Forum vergeben. Nehmen Sie das Mitglied dafür in eine Gruppe auf, die dieses Recht hat.</p>
+
+    <h2 id="alle-rechte">Alle 42 Rechte je Forum</h2>
+    <p>Die rechte Spalte nennt, wer das Recht nach der Installation im ganzen Forum hat. „Jeder“ schließt Gäste ein.</p>
+
+    <h3 id="allgemeine-rechte">Allgemeine Rechte</h3>
+    <div class="tabelle"><table>
+    <thead><tr><th>Bereich</th><th>Recht</th><th>Vorgabe</th></tr></thead>
+    <tbody>
+    <tr><td>Foren</td><td>Kann Foren sehen</td><td>Jeder</td></tr>
+    <tr><td>Foren</td><td>Kann Foren betreten</td><td>Jeder</td></tr>
+    <tr><td>Foren</td><td>Kann Themen lesen</td><td>Jeder</td></tr>
+    <tr><td>Themen</td><td>Kann Themen erstellen</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Themen</td><td>Kann Themen ohne Freischaltung erstellen</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Themen</td><td>Kann auf Themen antworten</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Themen</td><td>Kann auf eigene Themen antworten</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Themen</td><td>Kann ohne Freischaltung antworten</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Themen</td><td>Kann Tags setzen</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Themen</td><td>Kann eigene Themen als erledigt markieren</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Themen</td><td>Kann die beste Antwort in eigenen Themen auswählen</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Beiträge</td><td>Kann eigene Beiträge bearbeiten</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Beiträge</td><td>Kann eigene Beiträge löschen</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Beiträge</td><td>Kann Umfragen erstellen</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Beiträge</td><td>Kann an Umfragen teilnehmen</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Dateianhänge</td><td>Kann Dateianhänge hochladen</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Dateianhänge</td><td>Kann Dateianhänge herunterladen</td><td>Jeder</td></tr>
+    <tr><td>Dateianhänge</td><td>Kann Vorschaubilder von Dateianhängen sehen</td><td>Jeder</td></tr>
+    </tbody>
+    </table></div>
+    <p>„Kann auf eigene Themen antworten“ gilt auch dann, wenn „Kann auf Themen antworten“ fehlt. So bauen Sie ein Forum, in dem jeder nur in seinem eigenen Thema schreibt.</p>
+
+    <h3 id="moderative-rechte">Moderative Rechte</h3>
+    <p>Alle 24 haben nach der Installation Moderatoren und Administratoren.</p>
+    <div class="tabelle"><table>
+    <thead><tr><th>Bereich</th><th>Recht</th></tr></thead>
+    <tbody>
+    <tr><td>Themen</td><td>Kann Themen bearbeiten (Titel, Labels und Tags)</td></tr>
+    <tr><td>Themen</td><td>Kann Themen schließen</td></tr>
+    <tr><td>Themen</td><td>Kann Themen anheften</td></tr>
+    <tr><td>Themen</td><td>Kann Ankündigungen erstellen</td></tr>
+    <tr><td>Themen</td><td>Kann Themen verschieben</td></tr>
+    <tr><td>Themen</td><td>Kann Themen zusammenführen</td></tr>
+    <tr><td>Themen</td><td>Kann Themen als erledigt markieren</td></tr>
+    <tr><td>Themen</td><td>Kann die beste Antwort auswählen</td></tr>
+    <tr><td>Themen</td><td>Kann Themen freischalten</td></tr>
+    <tr><td>Themen</td><td>Kann Themen in den Papierkorb verschieben</td></tr>
+    <tr><td>Themen</td><td>Kann gelöschte Themen lesen</td></tr>
+    <tr><td>Themen</td><td>Kann Themen wiederherstellen</td></tr>
+    <tr><td>Themen</td><td>Kann Themen endgültig löschen</td></tr>
+    <tr><td>Themen</td><td>Kann Themen anderer Benutzer in privaten Foren lesen</td></tr>
+    <tr><td>Themen</td><td>Kann auf geschlossene Themen antworten</td></tr>
+    <tr><td>Beiträge</td><td>Kann Beiträge bearbeiten</td></tr>
+    <tr><td>Beiträge</td><td>Kann Beiträge sperren (gesperrte Beiträge können Autoren nicht mehr bearbeiten)</td></tr>
+    <tr><td>Beiträge</td><td>Kann Beiträge verschieben</td></tr>
+    <tr><td>Beiträge</td><td>Kann Beiträge zusammenführen</td></tr>
+    <tr><td>Beiträge</td><td>Kann Beiträge freischalten</td></tr>
+    <tr><td>Beiträge</td><td>Kann Beiträge in den Papierkorb verschieben</td></tr>
+    <tr><td>Beiträge</td><td>Kann gelöschte Beiträge lesen</td></tr>
+    <tr><td>Beiträge</td><td>Kann Beiträge wiederherstellen</td></tr>
+    <tr><td>Beiträge</td><td>Kann Beiträge endgültig löschen</td></tr>
+    </tbody>
+    </table></div>
+
+    <h2 id="nur-global">Was nur für das ganze Forum gilt</h2>
+    <p>Diese Werte stehen in der Benutzergruppe und lassen sich nicht je Forum ändern.</p>
+    <div class="tabelle"><table>
+    <thead><tr><th>Einstellung</th><th>Vorgabe</th></tr></thead>
+    <tbody>
+    <tr><td>Kann öffentliche Umfragen erstellen</td><td>Registrierte Benutzer</td></tr>
+    <tr><td>Zeitlimit für das Bearbeiten eigener Beiträge</td><td>0 Minuten (kein Limit)</td></tr>
+    <tr><td>Zeitlimit für das Löschen eigener Beiträge</td><td>0 Minuten (kein Limit)</td></tr>
+    <tr><td>Maximale Beitragslänge</td><td>50000 Zeichen</td></tr>
+    <tr><td>Mindestabstand zwischen Beiträgen</td><td>0 Sekunden (aus)</td></tr>
+    <tr><td>Maximale Dateigröße</td><td>2000000 Byte</td></tr>
+    <tr><td>Erlaubte Dateiendungen</td><td>gif, jpg, jpeg, png, webp, bmp, zip, txt, pdf</td></tr>
+    <tr><td>Maximale Anzahl an Dateianhängen pro Beitrag</td><td>10</td></tr>
+    <tr><td>Kann Foren verwalten</td><td>Administratoren</td></tr>
+    <tr><td>Kann RSS-Feeds verwalten</td><td>Administratoren</td></tr>
+    </tbody>
+    </table></div>
+  </article>
+</main>
+
+<footer>
+  <div>
+    <img src="../img/plenum-logo-dark.svg" alt="Plenum" width="190" height="32" loading="lazy">
+    <ul>
+      <li><a href="https://github.com/tinsever/woltlab-forum">GitHub</a></li>
+      <li><a href="../docs/">Dokumentation</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/releases">Veröffentlichungen</a></li>
+      <li><a href="https://github.com/tinsever/woltlab-forum/blob/main/LICENSE">Lizenz (LGPL 2.1)</a></li>
+      <li><a href="../impressum.html">Impressum</a></li>
+      <li><a href="../datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p>„WoltLab“, „WoltLab Suite“ und „Burning Board“ sind Bezeichnungen der WoltLab GmbH. Plenum ist kein Produkt der WoltLab GmbH.</p>
+  </div>
+</footer>
+</body>
+</html>

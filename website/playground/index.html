@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plenum ausprobieren</title>
+  <link rel="icon" href="../img/plenum-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="playground.css">
+  <script type="module" src="playground.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="home" href="../" aria-label="Zurück zur Plenum-Website"><img src="../img/plenum-logo-dark.svg" alt="Plenum" width="145" height="25"></a>
+    <nav aria-label="Ansicht">
+      <button type="button" data-view="forum" aria-pressed="false" aria-controls="forum" disabled>Forum</button>
+      <button type="button" data-view="admin" aria-pressed="false" aria-controls="forum" disabled>Administration</button>
+    </nav>
+    <button id="reset" type="button" disabled>Demo zurücksetzen</button>
+  </header>
+  <main>
+    <section id="welcome">
+      <h1>Plenum ausprobieren</h1>
+      <p>Probieren Sie das Beispielforum mit dem Adminkonto aus. Ihre Änderungen bleiben in diesem Tab.</p>
+      <p id="status" role="status">Das Beispielforum wird geladen (etwa 45 MB) …</p>
+      <noscript>Zum Starten der Demo aktivieren Sie bitte JavaScript.</noscript>
+    </section>
+    <iframe id="forum" title="Plenum-Beispielforum" hidden sandbox="allow-same-origin allow-scripts allow-forms allow-downloads"></iframe>
+  </main>
+</body>
+</html>
