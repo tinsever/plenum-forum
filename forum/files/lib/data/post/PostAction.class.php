@@ -53,6 +53,8 @@ use wcf\util\UserUtil;
  *
  * Permission checks for moderative actions are performed by the RPC endpoints,
  * the methods of this class only implement the state transitions.
+ * They have no `validate*()` method on purpose: WSC rejects such actions when they
+ * are requested through the generic AJAX proxy.
  *
  * @license GNU Lesser General Public License <http://opensource.org/licenses/lgpl-license.php>
  *
@@ -66,6 +68,18 @@ class PostAction extends AbstractDatabaseObjectAction implements
     use TMessageQuickReplyGuestDialogAction;
 
     private const QUICK_REPLY_GUEST_DIALOG_ID = 'forumQuickReplyGuestDialog';
+
+    /**
+     * Parameters of `create()` that are trusted and must never come from a request.
+     */
+    private const INTERNAL_PARAMETERS = [
+        'attachmentHandler',
+        'htmlInputProcessor',
+        'isFirstPost',
+        'pollData',
+        'thread',
+        'threadIsDisabled',
+    ];
 
     /**
      * @inheritDoc
@@ -930,6 +944,11 @@ class PostAction extends AbstractDatabaseObjectAction implements
      */
     public function validateQuickReply()
     {
+        // The quick reply manager only filters `data` and hands everything else to `create()`.
+        foreach (self::INTERNAL_PARAMETERS as $parameterName) {
+            unset($this->parameters[$parameterName]);
+        }
+
         $this->thread = ThreadRuntimeCache::getInstance()->getObject(\intval($this->parameters['objectID'] ?? 0));
         if ($this->thread === null) {
             throw new UserInputException('objectID');

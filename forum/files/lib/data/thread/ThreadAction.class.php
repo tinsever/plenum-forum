@@ -37,6 +37,8 @@ use wcf\util\StringUtil;
  *
  * Permission checks for moderative actions are performed by the RPC endpoints,
  * the methods of this class only implement the state transitions.
+ * They have no `validate*()` method on purpose: WSC rejects such actions when they
+ * are requested through the generic AJAX proxy.
  *
  * @license GNU Lesser General Public License <http://opensource.org/licenses/lgpl-license.php>
  *
