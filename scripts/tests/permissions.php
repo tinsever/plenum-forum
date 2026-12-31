@@ -101,6 +101,8 @@ function renderPage(string $class, array $parameters): string
     (function () {
         unset($this->items);
     })->bindTo(Breadcrumbs::getInstance(), Breadcrumbs::class)();
+    // The templates append to the head of the previous page.
+    WCF::getTPL()->clearAssign(['headContent']);
     // The core keeps a reference to this instance.
     (function () {
         $this->objects = $this->indexToObject = [];

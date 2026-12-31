@@ -12,9 +12,12 @@ use forum\system\cache\runtime\ThreadRuntimeCache;
 use forum\system\interaction\bulk\user\PostBulkInteractions;
 use forum\system\interaction\user\PostInteractions;
 use forum\system\interaction\user\ThreadPageInteractions;
+use forum\system\post\PostPreviewImage;
 use forum\system\thread\ThreadStatusHandler;
+use forum\system\thread\ThreadStructuredData;
 use forum\system\thread\ThreadVisibility;
 use wcf\data\smiley\SmileyCache;
+use wcf\data\tag\Tag;
 use wcf\data\user\UserProfile;
 use wcf\page\MultipleLinkPage;
 use wcf\system\attachment\AttachmentHandler;
@@ -117,7 +120,12 @@ class ThreadPage extends MultipleLinkPage
         $this->sortOrder = $board->getPostSortOrder();
         $this->sortField = 'post.time';
 
-        $this->canonicalURL = LinkHandler::getInstance()->getControllerLink(static::class, [
+        $this->canonicalURL = $this->getPageLink();
+    }
+
+    private function getPageLink(): string
+    {
+        return LinkHandler::getInstance()->getControllerLink(static::class, [
             'object' => $this->thread,
             'pageNo' => $this->pageNo > 1 ? $this->pageNo : null,
         ]);
@@ -147,6 +155,7 @@ class ThreadPage extends MultipleLinkPage
             $this->goToFirstNewPost();
         } elseif ($this->post !== null) {
             $this->calculatePostPageNo($this->post);
+            $this->canonicalURL = $this->getPageLink();
         }
     }
 
@@ -300,6 +309,17 @@ class ThreadPage extends MultipleLinkPage
         if ($description !== '') {
             $metaTags->addTag('og:description', 'og:description', $description, true);
         }
+
+        if ($this->tags !== []) {
+            $metaTags->addTag('keywords', 'keywords', Tag::buildString($this->tags));
+        }
+
+        $image = $post !== null ? PostPreviewImage::find($post) : null;
+        if ($image !== null) {
+            $metaTags->addTag('og:image', 'og:image', $image->src, true);
+            $metaTags->addTag('og:image:width', 'og:image:width', (string)$image->width, true);
+            $metaTags->addTag('og:image:height', 'og:image:height', (string)$image->height, true);
+        }
     }
 
     private function getPostIDForPoll(int $pollID): int
@@ -432,7 +452,18 @@ class ThreadPage extends MultipleLinkPage
             }
         }
 
+        // Search engines visit the page as a guest.
+        $structuredData = null;
+        if (!WCF::getUser()->userID) {
+            $structuredData = (new ThreadStructuredData(
+                $this->thread,
+                $this->objectList,
+                $this->thread->getLink()
+            ))->toJson();
+        }
+
         WCF::getTPL()->assign([
+            'structuredData' => $structuredData,
             'thread' => $this->thread,
             'board' => $this->thread->getBoard(),
             'threadID' => $this->thread->threadID,

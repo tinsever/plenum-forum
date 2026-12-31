@@ -77,7 +77,7 @@ function prepareUnreadChecks(): void
     (new LanguageCache())->rebuild();
 
     // The overlap and link-limit tests commit their changes. All other cases run first.
-    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'actions', 'quick-reply', 'rss', 'mod-threads', 'mod-posts', 'mod-delete', 'permissions', 'hidden-boards', 'hidden-content', 'mod-endpoints', 'mod-dialogs', 'untrusted', 'indirect', 'access-links', 'meta-tags', 'overlap', 'after', 'link-limit'] as $case) {
+    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'actions', 'quick-reply', 'rss', 'mod-threads', 'mod-posts', 'mod-delete', 'permissions', 'hidden-boards', 'hidden-content', 'mod-endpoints', 'mod-dialogs', 'untrusted', 'indirect', 'access-links', 'meta-tags', 'structured-data', 'preview-image', 'overlap', 'after', 'link-limit'] as $case) {
         runRequest($case);
     }
 }
@@ -201,6 +201,14 @@ function runUnreadChecks(string $scenario): void
             case 'meta-tags':
                 require __DIR__ . '/tests/meta-tags.php';
                 checkMetaTags();
+                break;
+            case 'structured-data':
+                require __DIR__ . '/tests/structured-data.php';
+                checkStructuredData();
+                break;
+            case 'preview-image':
+                require __DIR__ . '/tests/preview-image.php';
+                checkPreviewImage();
                 break;
             default:
                 throw new RuntimeException("Unknown scenario: $scenario");

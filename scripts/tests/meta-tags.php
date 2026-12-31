@@ -5,12 +5,13 @@ use forum\data\post\Post;
 use forum\data\thread\Thread;
 use forum\page;
 use wcf\data\page\PageCache;
+use wcf\system\request\LinkHandler;
 use wcf\system\WCF;
 
 require_once __DIR__ . '/permissions.php';
 
-/** Returns the values of the meta tags that link previews use. */
-function metaTags(string $class, array $parameters): ?array
+/** @return ?DOMElement[] */
+function pageElements(string $class, array $parameters, string $name): ?array
 {
     $html = attempt(static fn() => renderPage($class, $parameters));
     if ($html === null) {
@@ -18,13 +19,35 @@ function metaTags(string $class, array $parameters): ?array
     }
     $document = new DOMDocument();
     @$document->loadHTML('<?xml encoding="UTF-8">' . $html);
+
+    return iterator_to_array($document->getElementsByTagName($name), false);
+}
+
+/** Returns the values of the meta tags that link previews and search engines use. */
+function metaTags(string $class, array $parameters): ?array
+{
+    $elements = pageElements($class, $parameters, 'meta');
+    if ($elements === null) {
+        return null;
+    }
     $tags = [];
-    foreach ($document->getElementsByTagName('meta') as $element) {
+    foreach ($elements as $element) {
         $name = $element->getAttribute('property') ?: $element->getAttribute('name');
         $tags[$name] = $element->getAttribute('content');
     }
 
     return $tags;
+}
+
+/** Returns the URLs of the link elements by their relation. */
+function linkTags(string $class, array $parameters): array
+{
+    $links = [];
+    foreach (pageElements($class, $parameters, 'link') ?? [] as $element) {
+        $links[$element->getAttribute('rel')] = $element->getAttribute('href');
+    }
+
+    return $links;
 }
 
 function checkMetaTags(): void
@@ -37,6 +60,9 @@ function checkMetaTags(): void
     $threadID = modThread($boardID, 'Topic <1> & more', 'alice', 100);
     $firstPostID = (new Thread($threadID))->firstPostID;
     $replyID = modReply($threadID, 'alice', 90);
+    $pagedID = modThread(modBoard('Paged', ['postsPerPage' => 1]), 'Paged', 'alice', 100, [], ['tags' => ['black & white', 'grey']]);
+    modReply($pagedID, 'alice', 90);
+    $lastID = modReply($pagedID, 'alice', 80);
     $setMessage = static fn(int $postID, string $message) => sqlRowsAffected('UPDATE forum1_post SET message = ?, enableHtml = 1 WHERE postID = ?', [$message, $postID]);
     $setMessage($firstPostID, '<p>First &lt;b&gt; &amp; "line"</p><p>Second<br>third</p><woltlab-spoiler data-label="">Secret</woltlab-spoiler>');
     $setMessage($replyID, '<p>' . str_repeat('word ', 100) . '</p>');
@@ -49,6 +75,26 @@ function checkMetaTags(): void
     expectSame(true, str_starts_with($description, 'First <b> & "line" Second third'), "The first post describes a thread: $description");
     expectSame(false, str_contains($description, 'Secret'), 'Spoilers stay hidden');
     expectSame($description, $tags['description'] ?? null, 'Search engines get the same description');
+    expectSame(null, $tags['keywords'] ?? null, 'A thread without tags has no keywords');
+    $keywords = explode(', ', metaTags(page\ThreadPage::class, ['id' => $pagedID])['keywords'] ?? '');
+    sort($keywords);
+    expectSame(['black & white', 'grey'], $keywords, 'The tags of a thread are its keywords');
+
+    $links = linkTags(page\ThreadPage::class, ['id' => $threadID]);
+    $feed = LinkHandler::getInstance()->getLink('ThreadFeed', ['application' => 'forum', 'threadID' => $threadID]);
+    expectSame([$feed, null, null], [$links['alternate'] ?? null, $links['prev'] ?? null, $links['next'] ?? null], 'A single page links its feed only');
+    $pages = array_map(static fn(int $pageNo) => linkTags(page\ThreadPage::class, ['id' => $pagedID, 'pageNo' => $pageNo]), [1, 2, 3]);
+    $urls = array_column($pages, 'canonical');
+    expectSame([(new Thread($pagedID))->getLink(), 3], [$urls[0] ?? null, count(array_unique($urls))], 'Every page has its own URL');
+    foreach ($pages as $index => $links) {
+        expectSame(
+            [$urls[$index - 1] ?? null, $urls[$index + 1] ?? null],
+            [$links['prev'] ?? null, $links['next'] ?? null],
+            'Neighbors of page ' . ($index + 1)
+        );
+    }
+    $links = linkTags(page\ThreadPage::class, ['postID' => $lastID]);
+    expectSame([$urls[2] ?? null, $urls[1] ?? null], [$links['canonical'] ?? null, $links['prev'] ?? null], 'A link to a post refers to its page');
 
     $tags = metaTags(page\ThreadPage::class, ['postID' => $replyID]);
     expectSame((new Post($replyID))->getLink(), $tags['og:url'] ?? null, 'A post has its own link');

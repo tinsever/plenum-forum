@@ -59,6 +59,19 @@
 	{/if}
 {/capture}
 
+{capture append='headContent'}
+	<link rel="alternate" type="application/rss+xml" title="{lang}wcf.global.button.rss{/lang}" href="{link controller='ThreadFeed' application='forum' threadID=$thread->threadID}{/link}">
+	{if $pageNo < $pages}
+		<link rel="next" href="{link controller='Thread' application='forum' object=$thread pageNo=$pageNo+1}{/link}">
+	{/if}
+	{if $pageNo > 1}
+		<link rel="prev" href="{link controller='Thread' application='forum' object=$thread}{if $pageNo > 2}pageNo={$pageNo-1}{/if}{/link}">
+	{/if}
+	{if $structuredData}
+		<script type="application/ld+json">{unsafe:$structuredData}</script>
+	{/if}
+{/capture}
+
 {include file='header'}
 
 {if $thread->isDisabled}

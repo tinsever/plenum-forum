@@ -136,12 +136,16 @@ class Post extends CollectionDatabaseObject implements IMessage, IPopoverObject,
      * Returns the start of the message as a single line. Unlike the plain text
      * output, the simplified output can be stripped of the HTML of attachments.
      */
-    public function getMetaDescription(): string
+    public function getMetaDescription(int $length = 255): string
     {
         $html = \preg_replace('~<(?:br|/(?:p|li|h[1-6]|td|div))\b~i', ' $0', $this->getSimplifiedFormattedMessage());
         $text = StringUtil::decodeHTML(StringUtil::stripHTML($html));
+        if (!$this->enableHtml) {
+            // Imported BBCode is still text, including the content of spoilers.
+            $text = \preg_replace('~\[spoiler\b.*~is', '', $text);
+        }
 
-        return StringUtil::truncate(StringUtil::trim(\preg_replace('~\s+~u', ' ', $text)), 255);
+        return StringUtil::truncate(StringUtil::trim(\preg_replace('~\s+~u', ' ', $text)), $length);
     }
 
     #[\Override]
