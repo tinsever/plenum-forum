@@ -52,6 +52,19 @@ final class PostModerationQueueReportHandler extends AbstractModerationQueueHand
     }
 
     #[\Override]
+    public function canRemoveContent(ModerationQueue $queue)
+    {
+        $post = $this->loadPost($queue->objectID);
+        if ($post === null) {
+            return false;
+        }
+
+        return $post->isFirstPost()
+            ? $post->getThread()->getPermission('canDeleteThread')
+            : $post->getPermission('canDeletePost');
+    }
+
+    #[\Override]
     public function getContainerID($objectID)
     {
         $post = $this->loadPost(\intval($objectID));

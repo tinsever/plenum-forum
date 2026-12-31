@@ -42,12 +42,13 @@ final class ThreadModerationQueueActivationHandler extends AbstractModerationQue
         return 'canEnableThread';
     }
 
+    /**
+     * The content is removed permanently.
+     */
     #[\Override]
     public function canRemoveContent(ModerationQueue $queue)
     {
-        $board = \forum\data\board\BoardCache::getInstance()->getBoard($queue->containerID);
-
-        return $board !== null && $board->getPermission('canDeleteThread');
+        return $this->loadThread($queue->objectID)?->canDelete() ?? false;
     }
 
     #[\Override]

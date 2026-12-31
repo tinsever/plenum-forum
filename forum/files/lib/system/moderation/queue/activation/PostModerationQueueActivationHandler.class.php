@@ -42,6 +42,15 @@ final class PostModerationQueueActivationHandler extends AbstractModerationQueue
         return 'canEnablePost';
     }
 
+    /**
+     * The content is removed permanently.
+     */
+    #[\Override]
+    public function canRemoveContent(ModerationQueue $queue)
+    {
+        return $this->loadPost($queue->objectID)?->canDelete() ?? false;
+    }
+
     #[\Override]
     public function enableContent(ModerationQueue $queue)
     {

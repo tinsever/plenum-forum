@@ -59,13 +59,6 @@ trait TForumModerationQueueHandler
             && (!$board->isPrivate || $board->getPermission('canReadPrivateThread', $user));
     }
 
-    public function canRemoveContent(ModerationQueue $queue)
-    {
-        $board = BoardCache::getInstance()->getBoard($queue->containerID);
-
-        return $board !== null && $board->getPermission('canDeletePost');
-    }
-
     protected function loadPost(int $postID): ?Post
     {
         $post = new Post($postID);

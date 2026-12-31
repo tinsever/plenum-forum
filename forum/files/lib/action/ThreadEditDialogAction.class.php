@@ -60,7 +60,7 @@ final class ThreadEditDialogAction implements RequestHandlerInterface
         $data = $form->getData();
         $actionParameters = [
             'data' => ['topic' => $data['data']['topic']],
-            'labelIDs' => \array_filter($data['labelIDs'] ?? []),
+            'labelIDs' => ThreadLabelObjectHandler::keepRestrictedLabels($thread, \array_filter($data['labelIDs'] ?? [])),
         ];
         if ($this->canSetTags($thread)) {
             $actionParameters['tags'] = $data['tags'] ?? [];

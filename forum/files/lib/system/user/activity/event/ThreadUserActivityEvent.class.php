@@ -52,7 +52,9 @@ final class ThreadUserActivityEvent extends SingletonFactory implements IUserAct
             $post = $thread->getFirstPost();
             if ($post !== null && !$post->isDeleted && !$post->isDisabled) {
                 $event->setDescription(StringUtil::encodeHTML($post->getTeaser(500)), true);
-                $image = $post->getCollection()->getTeaserImage($post);
+                $image = $post->getPermission('canViewAttachmentPreview')
+                    ? $post->getCollection()->getTeaserImage($post)
+                    : null;
                 if ($image !== null) {
                     $event->setImage($image);
                 }

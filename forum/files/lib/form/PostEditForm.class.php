@@ -191,7 +191,7 @@ class PostEditForm extends AbstractFormBuilderForm
                 if ($this->canEditThread()) {
                     $parameters['threadData'] = [
                         'data' => ['topic' => $data['topic']],
-                        'labelIDs' => \array_filter($parameters['labelIDs'] ?? []),
+                        'labelIDs' => ThreadLabelObjectHandler::keepRestrictedLabels($this->thread, \array_filter($parameters['labelIDs'] ?? [])),
                     ];
                     if ($this->canSetTags()) {
                         $parameters['threadData']['tags'] = $parameters['tags'] ?? [];
