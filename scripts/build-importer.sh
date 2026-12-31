@@ -3,17 +3,17 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VENDOR="$ROOT/vendor-ref/exporter"
-COMMIT="83ff5894322ff1a38035d86c956a8dd269a2fd88" # upstream tag 6.2.7
+COMMIT="54f40cdc61261972ac5b4732fd89b45749119eb8" # upstream tag 6.2.10
 SRC="$ROOT/build/importer-source"
 STAGE="$ROOT/build/importer-source-stage"
 OUT="$ROOT/build/packages/com.woltlab.wcf.exporter.tar"
 
 if [ ! -d "$VENDOR/.git" ]; then
 	mkdir -p "$(dirname "$VENDOR")"
-	git clone --depth 1 --branch 6.2.7 https://github.com/WoltLab/com.woltlab.wcf.exporter.git "$VENDOR"
+	git clone --depth 1 --branch 6.2.10 https://github.com/WoltLab/com.woltlab.wcf.exporter.git "$VENDOR"
 fi
 # Always build from the pinned, unmodified commit, even if the checkout changed.
-git -C "$VENDOR" cat-file -e "$COMMIT^{commit}"
+git -C "$VENDOR" cat-file -e "$COMMIT^{commit}" 2>/dev/null || git -C "$VENDOR" fetch --depth 1 origin "$COMMIT"
 rm -rf "$SRC"
 mkdir -p "$SRC"
 git -C "$VENDOR" archive "$COMMIT" | tar -x -C "$SRC"
@@ -25,9 +25,9 @@ import sys
 
 path = Path(sys.argv[1]) / 'package.xml'
 xml = path.read_text()
-xml = xml.replace('<version>6.2.7</version>', '<version>6.2.8 dev 4</version>')
+xml = xml.replace('<version>6.2.10</version>', '<version>6.2.11 dev 1</version>')
 # Include the object type and language instructions when updating older versions.
-xml = xml.replace('type="update" fromversion="6.2.6"', 'type="update" fromversion="6.2.*"')
+xml = xml.replace('type="update" fromversion="6.2.9"', 'type="update" fromversion="6.2.*"')
 xml = xml.replace('<instruction type="file">files_update.tar</instruction>',
                   '<instruction type="file">files_update.tar</instruction>\n'
                   '\t\t<instruction type="language" />\n'
@@ -40,8 +40,8 @@ cp "$SRC/LICENSE" "$STAGE/LICENSE"
 cp "$STAGE/files.tar" "$STAGE/files_update.tar"
 cp "$ROOT/patches/woltlab-importer-compatibility.patch" "$STAGE/"
 cat > "$STAGE/SOURCE.txt" <<EOF
-WoltLab Suite Core: Importer 6.2.7, locally patched as 6.2.8 dev 4.
-Source: https://github.com/WoltLab/com.woltlab.wcf.exporter/tree/6.2.7
+WoltLab Suite Core: Importer 6.2.10, locally patched as 6.2.11 dev 1.
+Source: https://github.com/WoltLab/com.woltlab.wcf.exporter/tree/6.2.10
 Commit: $COMMIT
 License: GNU LGPL 2.1; see LICENSE.
 Modified on 2026-10-24: WBB4xExporter supports this forum's label object type,
@@ -53,6 +53,8 @@ and its embedded references. See the patch.
 Modified on 2026-12-20: For WCF 6.1 and later, WBB4xExporter also passes
 post attachments without a file ID or file record to the importer. This keeps
 pagination consistent and prevents links to unrelated target attachments.
+Modified on 2026-12-31: WBB4xExporter imports the board permissions directly
+after the boards, so internal boards are never public during an import.
 package.xml declares the local patch version and a complete update path.
 files_update.tar contains the full files tree.
 EOF

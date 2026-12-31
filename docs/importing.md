@@ -6,6 +6,8 @@ Plenum 1.0.0 Beta 2 or newer together with the patched importer below.
 ## Before you start
 
 - Back up both systems.
+- Turn on the maintenance mode of the new site and keep it on until the rebuild
+  jobs are done and you have checked the permissions.
 - After a failed attempt, restore the target to its pre-import state before you
   start again. Boards and posts that were already imported are not deduplicated.
 - If an attachment file is missing and its ID is already in use, Plenum marks
@@ -23,9 +25,11 @@ Plenum 1.0.0 Beta 2 or newer together with the patched importer below.
    `lib/core.functions.php`, `attachments/` and `images/`, including a Core
    subdirectory if the old forum uses one. Keep these files available until
    the attachment and avatar imports have finished.
-4. Afterwards, run these data-rebuild jobs in order: reactions, forum posts,
+4. Restrictions set in the user groups of the old forum are not imported, only
+   the permissions of the boards. Set them again before you open the site.
+5. Afterwards, run these data-rebuild jobs in order: reactions, forum posts,
    forum threads, boards, user forum-post counters, forum search index.
-5. Check the imported content and access permissions before you open the site.
+6. Check the imported content and access permissions before you open the site.
 
 ## Images
 
@@ -46,13 +50,15 @@ groups.
 ./scripts/build-importer.sh
 ```
 
-This fetches the official LGPL importer 6.2.7 and builds
-`build/packages/com.woltlab.wcf.exporter.tar` (local version 6.2.8 dev 4). It
-needs Core 6.2.7 or newer within 6.2. The patch:
+This fetches the official LGPL importer 6.2.10 and builds
+`build/packages/com.woltlab.wcf.exporter.tar` (local version 6.2.11 dev 1). It
+needs Core 6.2.10 or newer within 6.2. The patch:
 
 - fixes label imports and keeps label settings
 - keeps silent subscriptions and ignored threads
 - imports reaction types and fixes group translations
+- imports the board permissions before the threads, so internal boards are never
+  public
 - keeps attachment IDs from shifting when the target already has attachments,
   so embedded images keep pointing at the right attachment
 - also processes post attachments from Core 6.1 and later when the file ID

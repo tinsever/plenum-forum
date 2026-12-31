@@ -39,7 +39,7 @@
 
     <h2 id="vorher">Bevor Sie anfangen</h2>
     <p class="achtung">Sichern Sie Datenbank und Dateien beider Systeme. Bricht der Import ab, brauchen Sie die Sicherung des neuen Systems, um von vorn zu beginnen.</p>
-    <p>Sie brauchen die neueste Version von Plenum und WoltLab Suite Core 6.2.7 oder neuer. Core 6.3 wird nicht unterstützt.</p>
+    <p>Sie brauchen die neueste Version von Plenum und WoltLab Suite Core 6.2.10 oder neuer. Core 6.3 wird nicht unterstützt.</p>
     <p>Vom alten Forum brauchen Sie die Zugangsdaten der Datenbank und die Dateien. Beides muss vom neuen Server aus erreichbar sein. Der Pfad muss auf das Verzeichnis zeigen, in dem <code>lib/core.functions.php</code>, <code>attachments/</code> und <code>images/</code> liegen. Liegt der Core der alten Installation in einem Unterverzeichnis, gehört dieses zum Pfad.</p>
 
     <h3 id="bilder">Bilder: WebP oder Originalformat</h3>
@@ -56,6 +56,7 @@
     <p>Nehmen Sie das Archiv von Plenum und nicht den Importer von WoltLab. Die angepasste Fassung behebt Fehler beim Import von Labels, Reaktionen und übersetzten Gruppennamen. Sie übernimmt stille Abonnements und ignorierte Themen. Außerdem behalten Dateianhänge ihre Zuordnung, damit Bilder in Beiträgen weiter auf die richtige Datei zeigen.</p>
 
     <h2 id="import">Import starten</h2>
+    <p class="achtung">Schalten Sie vorher den Wartungsmodus der neuen Website ein. Lassen Sie ihn an, bis die Anzeigen aktualisiert sind und Sie die Rechte geprüft haben.</p>
     <ol>
       <li>Öffnen Sie Verwaltung › Wartung › Datenimport.</li>
       <li>Wählen Sie als „Datenquelle“ den Eintrag „Burning Board 4.x, WoltLab Suite Forum 5.x / 6.x“ und klicken Sie auf „Absenden“.</li>
@@ -66,6 +67,7 @@
       <li>Starten Sie den Import mit „Absenden“ und lassen Sie das Fenster offen, bis „Import abgeschlossen.“ erscheint.</li>
     </ol>
     <p>Zu den Foren können Sie Forenberechtigungen, Dateianhänge, Umfragen, abonnierte Themen, Reaktionen und Labels übernehmen. Abonnements ganzer Foren überträgt der Importer nicht. Rechte, die es in Plenum nicht gibt, lässt er weg.</p>
+    <p>Der Importer übernimmt nur die Rechte einzelner Foren. Einschränkungen aus den Benutzergruppen des alten Forums, zum Beispiel für Gäste, müssen Sie in den <a href="rechte.html">Benutzergruppen</a> neu setzen.</p>
     <p>Die Auswahl enthält auch ältere Versionen von Burning Board. Für sie gelten die Korrekturen von Plenum nicht.</p>
 
     <h2 id="aktualisieren">Anzeigen aktualisieren</h2>
@@ -78,7 +80,7 @@
       <li>Forenbeitragszähler der Benutzer</li>
       <li>Suchindex des Forums</li>
     </ol>
-    <p>„Alle aktualisieren“ startet sämtliche Einträge der Seite in der richtigen Reihenfolge, auch „Dateien aktualisieren“. WoltLab empfiehlt, die Website währenddessen in den Wartungsmodus zu setzen.</p>
+    <p>„Alle aktualisieren“ startet sämtliche Einträge der Seite in der richtigen Reihenfolge, auch „Dateien aktualisieren“.</p>
     <p>Löschen Sie die Dateien des alten Forums erst, wenn „Dateien aktualisieren“ durchgelaufen ist und Sie das Ergebnis geprüft haben.</p>
 
     <h2 id="pruefen">Vor dem Öffnen prüfen</h2>

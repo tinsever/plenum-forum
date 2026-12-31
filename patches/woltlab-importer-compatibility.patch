@@ -1,15 +1,16 @@
 --- a/files/lib/system/exporter/WBB4xExporter.class.php
 +++ b/files/lib/system/exporter/WBB4xExporter.class.php
-@@ -22,6 +22,8 @@
+@@ -22,6 +22,9 @@
   * @author  Marcel Werk
   * @copyright   2001-2019 WoltLab GmbH
   * @license GNU Lesser General Public License <http://opensource.org/licenses/lgpl-license.php>
 + * Modified 2026-10-24 for com.tinsever.forum labels, board assignments, subscriptions, reactions and group translations.
 + * Modified 2026-12-20 to forward post attachments with missing files to the importer.
++ * Modified 2026-12-31 to import the board permissions before the threads.
   */
  final class WBB4xExporter extends AbstractExporter
  {
-@@ -64,6 +66,7 @@
+@@ -64,6 +67,7 @@ final class WBB4xExporter extends AbstractExporter
          'com.woltlab.wbb.poll.option' => 'PollOptions',
          'com.woltlab.wbb.poll.option.vote' => 'PollOptionVotes',
          'com.woltlab.wbb.like' => 'PostLikes',
@@ -17,7 +18,7 @@
          'com.woltlab.wcf.label' => 'Labels',
          'com.woltlab.wbb.acl' => 'ACLs',
          'com.woltlab.wcf.smiley.category' => 'SmileyCategories',
-@@ -341,6 +344,10 @@
+@@ -341,16 +345,21 @@ public function getQueue()
          // board
          if ($this->getPackageVersion('com.woltlab.wbb')) {
              if (\in_array('com.woltlab.wbb.board', $this->selectedData)) {
@@ -26,9 +27,23 @@
 +                    $queue[] = 'com.woltlab.wcf.reactionType';
 +                }
                  $queue[] = 'com.woltlab.wbb.board';
++                // Internal boards would be public until their permissions are imported.
++                if (\in_array('com.woltlab.wbb.acl', $this->selectedData)) {
++                    $queue[] = 'com.woltlab.wbb.acl';
++                }
                  if (\in_array('com.woltlab.wcf.label', $this->selectedData)) {
                      $queue[] = 'com.woltlab.wcf.label';
-@@ -568,7 +575,7 @@
+                 }
+                 $queue[] = 'com.woltlab.wbb.thread';
+                 $queue[] = 'com.woltlab.wbb.post';
+ 
+-                if (\in_array('com.woltlab.wbb.acl', $this->selectedData)) {
+-                    $queue[] = 'com.woltlab.wbb.acl';
+-                }
+                 if (\in_array('com.woltlab.wbb.attachment', $this->selectedData)) {
+                     $queue[] = 'com.woltlab.wbb.attachment';
+                 }
+@@ -568,7 +577,7 @@ public function exportUserGroups($offset, $limit)
                  $i18nData['groupName'] = $i18nValues[$groupData['groupName']];
              }
              if (isset($i18nValues[$groupData['groupDescription']])) {
@@ -37,7 +52,7 @@
              }
  
              ImportHandler::getInstance()
-@@ -1643,6 +1650,7 @@
+@@ -1643,6 +1652,7 @@ public function exportWatchedThreads($offset, $limit)
                  $data = [
                      'objectID' => $row['objectID'],
                      'userID' => $row['userID'],
@@ -45,10 +60,11 @@
                  ];
  
                  ImportHandler::getInstance()
-@@ -1813,6 +1821,51 @@
+@@ -1812,6 +1822,51 @@ public function exportPollOptionVotes($offset, $limit)
+         }
      }
  
-     /**
++    /**
 +     * Counts reaction types used by WoltLab Suite 5.2 and later.
 +     */
 +    public function countReactionTypes()
@@ -93,11 +109,10 @@
 +        }
 +    }
 +
-+    /**
+     /**
       * Counts likes.
       */
-     public function countPostLikes()
-@@ -1899,18 +1952,33 @@
+@@ -1899,18 +1954,33 @@ public function exportLabels($offset, $limit)
  
          if (!empty($labelGroups)) {
              $objectType = ObjectTypeCache::getInstance()
@@ -133,7 +148,7 @@
                      ],
                  ];
  
-@@ -1929,6 +1997,7 @@
+@@ -1929,6 +1999,7 @@ public function exportLabels($offset, $limit)
                              'groupID' => $labelGroup['groupID'],
                              'label' => $label['label'],
                              'cssClassName' => $label['cssClassName'],
@@ -141,7 +156,7 @@
                          ];
  
                          ImportHandler::getInstance()
-@@ -4492,6 +4561,9 @@
+@@ -4492,6 +4563,9 @@ private function exportLikes($objectType, $importer, $offset, $limit)
                  'time' => $row['time'],
              ];
  
@@ -151,7 +166,7 @@
              ImportHandler::getInstance()
                  ->getImporter($importer)
                  ->import(0, $data);
-@@ -4529,6 +4601,10 @@
+@@ -4529,6 +4603,10 @@ private function countAttachments($objectType)
       */
      private function exportAttachments($objectType, $importer, $offset, $limit)
      {
@@ -162,10 +177,11 @@
          if (\version_compare($this->getPackageVersion('com.woltlab.wcf'), '6.1.0 Alpha 1', '>=')) {
              $this->exportAttachmentsFromFiles($objectType, $importer, $offset, $limit);
  
-@@ -4571,6 +4647,35 @@
+@@ -4570,6 +4648,35 @@ private function exportAttachments($objectType, $importer, $offset, $limit)
+         }
      }
  
-     /**
++    /**
 +     * Moves the next free attachment ID of the target above every attachment ID
 +     * of the source.
 +     *
@@ -194,11 +210,10 @@
 +        WCF::getDB()->prepare("ALTER TABLE wcf1_attachment AUTO_INCREMENT = " . $next)->execute();
 +    }
 +
-+    /**
+     /**
       * Exports the attachments stored using the upload pipeline starting with
       * WoltLab Suite 6.1.
-      *
-@@ -4578,11 +4683,14 @@
+@@ -4578,11 +4685,14 @@ private function exportAttachments($objectType, $importer, $offset, $limit)
       */
      private function exportAttachmentsFromFiles(string $objectType, string $importer, int $offset, int $limit): void
      {
@@ -214,7 +229,9 @@
                  ORDER BY    attachmentID";
          $statement = $this->database->prepareUnmanaged($sql, $limit, $offset);
          $statement->execute([
-@@ -4610,5 +4718,16 @@
+@@ -4608,8 +4718,19 @@ private function exportAttachmentsFromFiles(string $objectType, string $importer
+         }
+ 
          foreach ($attachments as $attachment) {
 -            $file = $files[$attachment['fileID']] ?? null;
 +            $file = $attachment['fileID'] === null ? null : ($files[$attachment['fileID']] ?? null);
@@ -232,3 +249,4 @@
 +
                  continue;
              }
+ 

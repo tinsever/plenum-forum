@@ -292,6 +292,17 @@ try {
     WCF::getSession()->register('importData', ['exporterName' => 'com.woltlab.wcf.exporter.wbb4x', 'dbHost' => $dbHost . ($dbPort ? ':' . $dbPort : ''), 'dbUser' => $dbUser, 'dbPassword' => $dbPassword, 'dbName' => $sourceName, 'dbPrefix' => 'wcf7_', 'fileSystemPath' => $sourcePath, 'userMergeMode' => 4, 'additionalData' => []]);
     foreach ($exporter->getQueue() as $type) {
         runWorker(\wcf\system\worker\ImportWorker::class, ['objectType' => $type]);
+        if ($type === 'com.woltlab.wbb.thread') {
+            // user 2 may read board 2, but not the group 6
+            $statement = $db->prepare('SELECT COUNT(*) FROM wcf1_acl_option_to_group WHERE objectID = ?');
+            $statement->execute([ImportHandler::getInstance()->getNewID('com.woltlab.wbb.board', 2)]);
+            check($statement->fetchSingleColumn() > 0, 'Board permissions are imported before the threads');
+            $acl = (new forum\system\cache\eager\BoardAclCache())->getFreshData();
+            check(
+                str_contains(serialize($acl), 'canReadThread'),
+                'Imported board permissions are active immediately'
+            );
+        }
     }
     $guestPostID = ImportHandler::getInstance()->getNewID('com.woltlab.wbb.post', 3);
     $importedMessage = targetRow('forum1_post', 'postID', $guestPostID)['message'];
