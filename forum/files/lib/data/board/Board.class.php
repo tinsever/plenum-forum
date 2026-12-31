@@ -119,6 +119,20 @@ class Board extends DatabaseObject implements ITitledLinkObject
         return $description;
     }
 
+    /**
+     * Returns the meta description, or the start of the description without one.
+     */
+    public function getMetaDescription(): string
+    {
+        if ($this->metaDescription) {
+            return $this->metaDescription;
+        }
+
+        $text = StringUtil::decodeHTML(StringUtil::stripHTML($this->getFormattedDescription()));
+
+        return StringUtil::truncate(StringUtil::trim(\preg_replace('~\s+~u', ' ', $text)), 255);
+    }
+
     #[\Override]
     public function getLink(): string
     {

@@ -25,6 +25,7 @@ use wcf\system\interaction\bulk\BulkFormBuilderDialogInteraction;
 use wcf\system\interaction\bulk\IBulkInteraction;
 use wcf\system\interaction\InteractionContextMenuComponent;
 use wcf\system\interaction\StandaloneInteractionContextMenuComponent;
+use wcf\system\MetaTagHandler;
 use wcf\system\page\PageLocationManager;
 use wcf\system\poll\PollManager;
 use wcf\system\reaction\ReactionHandler;
@@ -274,6 +275,30 @@ class ThreadPage extends MultipleLinkPage
 
         if (\FORUM_THREAD_ENABLE_SIMILAR_THREADS && $this->pageNo === $this->pages) {
             $this->readSimilarThreads();
+        }
+
+        $this->addMetaTags();
+    }
+
+    /**
+     * Describes the linked post, or the thread by its first post.
+     */
+    private function addMetaTags(): void
+    {
+        $metaTags = MetaTagHandler::getInstance();
+        $metaTags->addTag(
+            'og:title',
+            'og:title',
+            $this->thread->getTitle() . ' - ' . WCF::getLanguage()->get(\PAGE_TITLE),
+            true
+        );
+        $metaTags->addTag('og:url', 'og:url', $this->post?->getLink() ?? $this->canonicalURL, true);
+        $metaTags->addTag('og:type', 'og:type', 'article', true);
+
+        $post = $this->post ?? $this->thread->getFirstPost();
+        $description = $post?->canRead() ? $post->getMetaDescription() : '';
+        if ($description !== '') {
+            $metaTags->addTag('og:description', 'og:description', $description, true);
         }
     }
 

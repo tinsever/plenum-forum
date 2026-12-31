@@ -9,6 +9,7 @@ use forum\system\cache\tolerant\ForumStatisticsCache;
 use wcf\data\user\online\UsersOnlineList;
 use wcf\page\AbstractPage;
 use wcf\system\cache\runtime\UserProfileRuntimeCache;
+use wcf\system\MetaTagHandler;
 use wcf\system\request\LinkHandler;
 use wcf\system\WCF;
 
@@ -61,6 +62,16 @@ class BoardListPage extends AbstractPage
             $this->usersOnlineList->getConditionBuilder()->add('session.userID IS NOT NULL');
             $this->usersOnlineList->readObjects();
         }
+
+        $metaTags = MetaTagHandler::getInstance();
+        $metaTags->addTag(
+            'og:title',
+            'og:title',
+            WCF::getActivePage()->getTitle() . ' - ' . WCF::getLanguage()->get(\PAGE_TITLE),
+            true
+        );
+        $metaTags->addTag('og:url', 'og:url', $this->canonicalURL, true);
+        $metaTags->addTag('og:type', 'og:type', 'website', true);
     }
 
     #[\Override]

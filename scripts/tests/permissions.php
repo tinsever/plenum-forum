@@ -51,6 +51,7 @@ use wcf\system\exception\IllegalLinkException;
 use wcf\system\exception\NamedUserException;
 use wcf\system\exception\PermissionDeniedException;
 use wcf\system\exception\UserInputException;
+use wcf\system\MetaTagHandler;
 use wcf\system\moderation\queue\ModerationQueueManager;
 use wcf\system\moderation\queue\ModerationQueueReportManager;
 use wcf\system\page\PageLocationManager;
@@ -100,6 +101,11 @@ function renderPage(string $class, array $parameters): string
     (function () {
         unset($this->items);
     })->bindTo(Breadcrumbs::getInstance(), Breadcrumbs::class)();
+    // The core keeps a reference to this instance.
+    (function () {
+        $this->objects = $this->indexToObject = [];
+        $this->init();
+    })->bindTo(MetaTagHandler::getInstance(), MetaTagHandler::class)();
     // The templates ask for the active page.
     (function () use ($class) {
         $this->activeRequest = new Request($class, [], false);

@@ -15,6 +15,7 @@ use wcf\page\AbstractListViewPage;
 use wcf\system\exception\IllegalLinkException;
 use wcf\system\exception\PermissionDeniedException;
 use wcf\system\listView\AbstractListView;
+use wcf\system\MetaTagHandler;
 use wcf\system\page\PageLocationManager;
 use wcf\system\request\LinkHandler;
 use wcf\system\style\StyleHandler;
@@ -88,6 +89,26 @@ class BoardPage extends AbstractListViewPage
         }
 
         BoardBreadcrumbs::addBoard($this->board, false);
+
+        $this->addMetaTags();
+    }
+
+    private function addMetaTags(): void
+    {
+        $metaTags = MetaTagHandler::getInstance();
+        $metaTags->addTag(
+            'og:title',
+            'og:title',
+            $this->board->getTitle() . ' - ' . WCF::getLanguage()->get(\PAGE_TITLE),
+            true
+        );
+        $metaTags->addTag('og:url', 'og:url', $this->canonicalURL, true);
+        $metaTags->addTag('og:type', 'og:type', 'website', true);
+
+        $description = $this->board->getMetaDescription();
+        if ($description !== '') {
+            $metaTags->addTag('og:description', 'og:description', $description, true);
+        }
     }
 
     private function readAnnouncements(): void

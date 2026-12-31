@@ -132,6 +132,18 @@ class Post extends CollectionDatabaseObject implements IMessage, IPopoverObject,
         return StringUtil::truncate($this->getPlainTextMessage(), $length);
     }
 
+    /**
+     * Returns the start of the message as a single line. Unlike the plain text
+     * output, the simplified output can be stripped of the HTML of attachments.
+     */
+    public function getMetaDescription(): string
+    {
+        $html = \preg_replace('~<(?:br|/(?:p|li|h[1-6]|td|div))\b~i', ' $0', $this->getSimplifiedFormattedMessage());
+        $text = StringUtil::decodeHTML(StringUtil::stripHTML($html));
+
+        return StringUtil::truncate(StringUtil::trim(\preg_replace('~\s+~u', ' ', $text)), 255);
+    }
+
     #[\Override]
     public function getMessage(): string
     {
