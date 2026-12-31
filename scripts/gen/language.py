@@ -46,6 +46,13 @@ def collect():
     return phrases
 
 
+# Phrases of options that were removed from the forum.
+OPTION_DELETED = [
+    'wcf.acp.option.forum_thread_moved_link_lifetime',
+    'wcf.acp.option.forum_thread_moved_link_lifetime.description',
+]
+
+
 def write(package_dir, phrases, language_code, index, deleted=()):
     grouped = {}
     for name in sorted(phrases):
@@ -87,7 +94,7 @@ def write(package_dir, phrases, language_code, index, deleted=()):
 
 
 for package_dir, phrases, deleted in (
-    ('forum', collect(), FORUM_DELETED),
+    ('forum', collect(), FORUM_DELETED + OPTION_DELETED),
     ('account-switcher', dict(ACCOUNT_SWITCHER_PHRASES), ()),
 ):
     count = write(package_dir, phrases, 'en', 0, deleted)

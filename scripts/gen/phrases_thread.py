@@ -125,6 +125,7 @@ PHRASES = {
     'forum.post.error.floodControl': ('You cannot reply yet, please wait {#$waitTime} seconds.', 'Sie können noch nicht antworten, bitte warten Sie {#$waitTime} Sekunden.'),
     'forum.post.edit.extended': ('Extended Editor', 'Erweiterter Editor'),
     'forum.post.edit.bestAnswer': ('Mark as Best Answer', 'Als beste Antwort markieren'),
+    'forum.post.edit.unsetBestAnswer': ('Unmark as Best Answer', 'Markierung als beste Antwort aufheben'),
     'forum.post.edit.close': ('Close', 'Sperren'),
     'forum.post.edit.open': ('Unlock', 'Entsperren'),
     'forum.post.edit.enable': ('Approve', 'Freischalten'),

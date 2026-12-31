@@ -34,8 +34,6 @@ PHRASES = {
     'wcf.acp.option.forum_thread_enable_similar_threads': ('Show similar threads', 'Ähnliche Themen anzeigen'),
     'wcf.acp.option.forum_thread_similar_threads_count': ('Number of similar threads', 'Anzahl ähnlicher Themen'),
     'wcf.acp.option.forum_thread_subscribe_default': ('Watch threads by default when posting', 'Themen beim Schreiben standardmäßig abonnieren'),
-    'wcf.acp.option.forum_thread_moved_link_lifetime': ('Lifetime of links to moved threads', 'Lebensdauer von Links auf verschobene Themen'),
-    'wcf.acp.option.forum_thread_moved_link_lifetime.description': ('Used when moderators do not specify a lifetime, 0 keeps the links permanently.', 'Wird verwendet, wenn Moderatoren keine Lebensdauer angeben, 0 behält die Links dauerhaft.'),
     'wcf.acp.option.forum_trash_lifetime': ('Empty the trash after', 'Papierkorb leeren nach'),
     'wcf.acp.option.forum_trash_lifetime.description': ('Deleted threads and posts are permanently removed after this period, 0 disables the automatic removal.', 'Gelöschte Themen und Beiträge werden nach diesem Zeitraum endgültig entfernt, 0 deaktiviert das automatische Entfernen.'),
     'wcf.acp.option.forum_posts_per_page': ('Posts per page', 'Beiträge pro Seite'),

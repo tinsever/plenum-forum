@@ -115,13 +115,6 @@ DESC:wcf.global.sortOrder.descending</selectoptions>
 				<optiontype>boolean</optiontype>
 				<defaultvalue>1</defaultvalue>
 			</option>
-			<option name="forum_thread_moved_link_lifetime">
-				<categoryname>forum.thread.general</categoryname>
-				<optiontype>integer</optiontype>
-				<defaultvalue>0</defaultvalue>
-				<minvalue>0</minvalue>
-				<suffix>days</suffix>
-			</option>
 			<option name="forum_trash_lifetime">
 				<categoryname>forum.thread.general</categoryname>
 				<optiontype>integer</optiontype>
@@ -172,8 +165,9 @@ list:wcf.acp.option.forum_members_list_default_view.list</selectoptions>
 		</options>
 	</import>
 
-	<!-- moved to the account switcher package (com.tinsever.wcf.accountSwitcher) in 1.0.0 Beta 3 -->
 	<delete>
+		<option name="forum_thread_moved_link_lifetime" />
+		<!-- moved to the account switcher package (com.tinsever.wcf.accountSwitcher) in 1.0.0 Beta 3 -->
 		<option name="module_forum_account_switcher" />
 		<option name="forum_account_switcher_enable_search" />
 		<option name="forum_account_switcher_max_accounts" />

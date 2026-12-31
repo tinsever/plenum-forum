@@ -43,6 +43,14 @@ final class PostInteractions extends AbstractInteractionProvider
                     && $post->getThread()->canMarkBestAnswer(),
                 interactionEffect: InteractionEffect::ReloadPage,
             ),
+            new RpcInteraction(
+                'unset-best-answer',
+                'forum/posts/%s/unset-best-answer',
+                'forum.post.edit.unsetBestAnswer',
+                isAvailableCallback: static fn(Post $post) => $post->isBestAnswer()
+                    && $post->getThread()->canMarkBestAnswer(),
+                interactionEffect: InteractionEffect::ReloadPage,
+            ),
             new Divider(),
             new RpcInteraction(
                 'close',

@@ -61,6 +61,7 @@ return static function (): void {
             $event->register(new \forum\system\endpoint\controller\forum\posts\OpenPost());
             $event->register(new \forum\system\endpoint\controller\forum\posts\RestorePost());
             $event->register(new \forum\system\endpoint\controller\forum\posts\SoftDeletePost());
+            $event->register(new \forum\system\endpoint\controller\forum\posts\UnmarkPostAsBestAnswer());
             $event->register(new \forum\system\endpoint\controller\forum\threads\CloseThread());
             $event->register(new \forum\system\endpoint\controller\forum\threads\DeleteThread());
             $event->register(new \forum\system\endpoint\controller\forum\threads\DisableThread());
@@ -77,7 +78,6 @@ return static function (): void {
             $event->register(new \forum\system\endpoint\controller\forum\threads\SoftDeleteThread());
             $event->register(new \forum\system\endpoint\controller\forum\threads\StickThread());
             $event->register(new \forum\system\endpoint\controller\forum\threads\UnsetThreadAnnouncement());
-            $event->register(new \forum\system\endpoint\controller\forum\threads\UnsetThreadBestAnswer());
             $event->register(new \forum\system\endpoint\controller\forum\threads\UnstickThread());
         }
     );

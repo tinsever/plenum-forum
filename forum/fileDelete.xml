@@ -11,5 +11,6 @@
 		<file application="forum">lib/system/endpoint/controller/forum/accounts/UnlinkAccount.class.php</file>
 		<file application="forum">js/Forum/Ui/User/AccountSwitcherPage.js</file>
 		<file application="forum">js/Forum/Ui/User/Menu/AccountSwitcher.js</file>
+		<file application="forum">lib/system/endpoint/controller/forum/threads/UnsetThreadBestAnswer.class.php</file>
 	</delete>
 </data>

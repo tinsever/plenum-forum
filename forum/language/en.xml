@@ -131,6 +131,7 @@
 			<item name="forum.post.edit.merge"><![CDATA[Merge]]></item>
 			<item name="forum.post.edit.move"><![CDATA[Move]]></item>
 			<item name="forum.post.edit.open"><![CDATA[Unlock]]></item>
+			<item name="forum.post.edit.unsetBestAnswer"><![CDATA[Unmark as Best Answer]]></item>
 			<item name="forum.post.editNote"><![CDATA[This post has been edited {#$post->editCount} {if $post->editCount == 1}time{else}times{/if}, last by <a href="{link controller='User' id=$post->editorID}{/link}" class="userLink" data-object-id="{$post->editorID}">{$post->editor}</a> ({time time=$post->lastEditTime}){if $post->editReason}: {$post->editReason}{/if}.]]></item>
 			<item name="forum.post.editReason"><![CDATA[Reason for Editing]]></item>
 			<item name="forum.post.error.floodControl"><![CDATA[You cannot reply yet, please wait {#$waitTime} seconds.]]></item>
@@ -535,8 +536,6 @@
 			<item name="wcf.acp.option.forum_thread_default_sort_field"><![CDATA[Default sort field]]></item>
 			<item name="wcf.acp.option.forum_thread_default_sort_order"><![CDATA[Default sort order]]></item>
 			<item name="wcf.acp.option.forum_thread_enable_similar_threads"><![CDATA[Show similar threads]]></item>
-			<item name="wcf.acp.option.forum_thread_moved_link_lifetime"><![CDATA[Lifetime of links to moved threads]]></item>
-			<item name="wcf.acp.option.forum_thread_moved_link_lifetime.description"><![CDATA[Used when moderators do not specify a lifetime, 0 keeps the links permanently.]]></item>
 			<item name="wcf.acp.option.forum_thread_similar_threads_count"><![CDATA[Number of similar threads]]></item>
 			<item name="wcf.acp.option.forum_thread_subscribe_default"><![CDATA[Watch threads by default when posting]]></item>
 			<item name="wcf.acp.option.forum_threads_per_page"><![CDATA[Threads per page]]></item>
@@ -652,6 +651,8 @@
 		<item name="wcf.acp.option.forum_account_switcher_enable_search.description" />
 		<item name="wcf.acp.option.forum_account_switcher_max_accounts" />
 		<item name="wcf.acp.option.forum_account_switcher_max_accounts.description" />
+		<item name="wcf.acp.option.forum_thread_moved_link_lifetime" />
+		<item name="wcf.acp.option.forum_thread_moved_link_lifetime.description" />
 		<item name="wcf.acp.option.module_forum_account_switcher" />
 		<item name="wcf.acp.option.module_forum_account_switcher.description" />
 		<item name="wcf.user.menu.profile.accountSwitcher" />
