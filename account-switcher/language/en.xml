@@ -27,6 +27,7 @@
 		<item name="wcf.accountSwitcher.switch"><![CDATA[Switch]]></item>
 		<item name="wcf.accountSwitcher.switch.error.banned"><![CDATA[This account is banned.]]></item>
 		<item name="wcf.accountSwitcher.switch.error.notLinked"><![CDATA[This account is not linked with your account.]]></item>
+		<item name="wcf.accountSwitcher.switch.error.notPermitted"><![CDATA[This account is not allowed to use the account switcher.]]></item>
 		<item name="wcf.accountSwitcher.title"><![CDATA[Switch Account]]></item>
 		<item name="wcf.accountSwitcher.unlink"><![CDATA[Remove Link]]></item>
 		<item name="wcf.accountSwitcher.unlink.confirm"><![CDATA[Do you really want to remove “{$username}” from your linked accounts?]]></item>

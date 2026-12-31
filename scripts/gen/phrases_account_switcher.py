@@ -64,6 +64,7 @@ PHRASES = {
     ),
     'wcf.accountSwitcher.switch.error.notLinked': ('This account is not linked with your account.', 'Dieser Account ist nicht mit Ihrem Account verknüpft.'),
     'wcf.accountSwitcher.switch.error.banned': ('This account is banned.', 'Dieser Account ist gesperrt.'),
+    'wcf.accountSwitcher.switch.error.notPermitted': ('This account is not allowed to use the account switcher.', 'Dieser Account darf den Account-Wechsler nicht verwenden.'),
     'wcf.accountSwitcher.multifactor.description': (
         'Confirm the switch to this account with its multi-factor authentication. You stay logged in with your current account until then.',
         'Bestätigen Sie den Wechsel zu diesem Account mit dessen Mehrfaktor-Authentifizierung. Bis dahin bleiben Sie mit Ihrem aktuellen Account angemeldet.',

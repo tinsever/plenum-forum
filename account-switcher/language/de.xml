@@ -27,6 +27,7 @@
 		<item name="wcf.accountSwitcher.switch"><![CDATA[Wechseln]]></item>
 		<item name="wcf.accountSwitcher.switch.error.banned"><![CDATA[Dieser Account ist gesperrt.]]></item>
 		<item name="wcf.accountSwitcher.switch.error.notLinked"><![CDATA[Dieser Account ist nicht mit Ihrem Account verknüpft.]]></item>
+		<item name="wcf.accountSwitcher.switch.error.notPermitted"><![CDATA[Dieser Account darf den Account-Wechsler nicht verwenden.]]></item>
 		<item name="wcf.accountSwitcher.title"><![CDATA[Account wechseln]]></item>
 		<item name="wcf.accountSwitcher.unlink"><![CDATA[Verknüpfung entfernen]]></item>
 		<item name="wcf.accountSwitcher.unlink.confirm"><![CDATA[Möchten Sie „{$username}“ wirklich aus Ihren verknüpften Accounts entfernen?]]></item>

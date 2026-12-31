@@ -11,10 +11,8 @@ use wcf\http\Helper;
 use wcf\system\application\ApplicationHandler;
 use wcf\system\endpoint\IController;
 use wcf\system\endpoint\PostRequest;
-use wcf\system\exception\NamedUserException;
 use wcf\system\exception\PermissionDeniedException;
 use wcf\system\WCF;
-use wcf\util\HtmlString;
 
 /**
  * Logs the active user into one of their linked accounts.
@@ -37,9 +35,13 @@ final class SwitchAccount implements IController
         $target = new User(\intval($variables['id']));
         $error = $handler->getSwitchError($target);
         if ($error !== null) {
-            throw new NamedUserException(HtmlString::fromSafeHtml(
-                WCF::getLanguage()->getDynamicVariable('wcf.accountSwitcher.switch.error.' . $error)
-            ));
+            // WSC would replace the message of an exception.
+            return new JsonResponse([
+                'type' => 'invalid_request_error',
+                'code' => $error,
+                'message' => WCF::getLanguage()->getDynamicVariable('wcf.accountSwitcher.switch.error.' . $error),
+                'param' => 'id',
+            ], 400);
         }
 
         // Only ever return to pages of this community.

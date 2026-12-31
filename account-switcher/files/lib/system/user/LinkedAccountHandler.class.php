@@ -271,6 +271,9 @@ final class LinkedAccountHandler extends SingletonFactory
         if ($target->banned) {
             return 'banned';
         }
+        if (!(new UserProfile($target))->getPermission('user.profile.canSwitchAccounts')) {
+            return 'notPermitted';
+        }
 
         return null;
     }
