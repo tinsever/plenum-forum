@@ -118,7 +118,10 @@ final class ThreadListView extends AbstractListView
 
         if ($this->boardID) {
             // announcements are displayed separately
-            $conditions->add('thread.isAnnouncement = ?', [0]);
+            $conditions->add(
+                'thread.threadID NOT IN (SELECT threadID FROM forum1_thread_announcement WHERE boardID = ?)',
+                [$this->boardID]
+            );
 
             if ($this->board !== null && $this->board->daysPrune) {
                 $conditions->add(

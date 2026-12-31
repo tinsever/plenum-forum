@@ -91,6 +91,10 @@ class ThreadPage extends MultipleLinkPage
         $this->thread = $thread;
 
         if ($this->thread->isLink()) {
+            if (!$this->thread->canRead()) {
+                throw new PermissionDeniedException();
+            }
+
             HeaderUtil::redirect((new Thread($this->thread->movedThreadID))->getLink(), true);
 
             exit;

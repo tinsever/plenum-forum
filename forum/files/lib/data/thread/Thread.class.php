@@ -7,6 +7,7 @@ use forum\data\board\BoardCache;
 use forum\data\post\Post;
 use forum\page\ThreadPage;
 use forum\system\cache\runtime\PostRuntimeCache;
+use forum\system\cache\runtime\ThreadRuntimeCache;
 use forum\system\thread\ThreadVisitHandler;
 use wcf\data\CollectionDatabaseObject;
 use wcf\data\IPopoverObject;
@@ -220,6 +221,13 @@ class Thread extends CollectionDatabaseObject implements IPopoverObject
 
         if ($board->isPrivate && !$board->canReadPrivateThreads() && !$this->isOwner()) {
             return false;
+        }
+
+        // A link shows the topic of the thread it leads to.
+        if ($this->isLink()) {
+            $target = ThreadRuntimeCache::getInstance()->getObject($this->movedThreadID);
+
+            return $target !== null && $target->canRead();
         }
 
         return true;

@@ -4,6 +4,7 @@ namespace forum\system\poll;
 
 use forum\data\post\Post;
 use wcf\data\poll\Poll;
+use wcf\system\exception\PermissionDeniedException;
 use wcf\system\poll\AbstractPollHandler;
 use wcf\system\WCF;
 
@@ -35,6 +36,10 @@ final class PostPollHandler extends AbstractPollHandler
 
         $post = new Post($postID);
 
-        return $post->canRead() ? $post : null;
+        if (!$post->canRead()) {
+            throw new PermissionDeniedException();
+        }
+
+        return $post;
     }
 }

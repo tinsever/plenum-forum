@@ -44,6 +44,10 @@ final class DeletedPostListView extends AbstractListView
             BoardPermissionHandler::getInstance()->getBoardIDs(['canReadDeletedPost']) ?: [0]
         );
         $list->getConditionBuilder()->add('post.isDeleted = ?', [1]);
+        $list->getConditionBuilder()->add(
+            '(post.isDisabled = ? OR post.userID = ? OR thread.boardID IN (?))',
+            [0, WCF::getUser()->userID, BoardPermissionHandler::getInstance()->getBoardIDs(['canEnablePost']) ?: [0]]
+        );
 
         return $list;
     }

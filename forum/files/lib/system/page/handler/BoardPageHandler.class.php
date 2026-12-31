@@ -69,6 +69,10 @@ final class BoardPageHandler extends AbstractLookupPageHandler implements IOnlin
             if (\mb_stripos($board->getTitle(), $searchString) === false) {
                 continue;
             }
+            // WSC allows every user to search for pages.
+            if (!$board->isVisible() && !WCF::getSession()->getPermission('admin.general.canUseAcp')) {
+                continue;
+            }
 
             $results[] = [
                 'description' => $board->getPlainDescription(),

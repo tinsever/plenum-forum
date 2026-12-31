@@ -6,6 +6,8 @@ use forum\data\post\Post;
 use forum\system\board\BoardListBuilder;
 use forum\system\cache\runtime\ThreadRuntimeCache;
 use wcf\data\DatabaseObjectEditor;
+use wcf\system\database\util\PreparedStatementConditionBuilder;
+use wcf\system\moderation\queue\ModerationQueueManager;
 use wcf\system\WCF;
 
 /**
@@ -174,6 +176,86 @@ class ThreadEditor extends DatabaseObjectEditor
         $statement->execute([$thread->topic, $data['lastPostTime'], $replies, $this->threadID]);
 
         return true;
+    }
+
+    public function updatePollCounter(): void
+    {
+        $sql = "UPDATE  forum1_thread
+                SET     polls = (
+                            SELECT  COUNT(pollID)
+                            FROM    forum1_post
+                            WHERE   threadID = ?
+                                AND isDeleted = 0
+                                AND isDisabled = 0
+                        )
+                WHERE   threadID = ?";
+        $statement = WCF::getDB()->prepare($sql);
+        $statement->execute([$this->threadID, $this->threadID]);
+    }
+
+    /**
+     * Assigns the queues of the threads and their posts to the moderators of the current board.
+     *
+     * @param int[] $threadIDs
+     */
+    public static function updateModerationQueues(array $threadIDs): void
+    {
+        $manager = ModerationQueueManager::getInstance();
+        foreach ([
+            'com.tinsever.forum.thread' => 'thread.threadID = queue.objectID',
+            Post::OBJECT_TYPE => 'thread.threadID = (SELECT threadID FROM forum1_post WHERE postID = queue.objectID)',
+        ] as $objectType => $join) {
+            $conditions = new PreparedStatementConditionBuilder();
+            $conditions->add('queue.objectTypeID IN (?)', [self::getModerationObjectTypeIDs($objectType)]);
+            $conditions->add('thread.threadID IN (?)', [$threadIDs]);
+            $conditions->add('queue.containerID <> thread.boardID');
+            $sql = "SELECT      queue.queueID, thread.boardID
+                    FROM        wcf1_moderation_queue queue
+                    INNER JOIN  forum1_thread thread
+                    ON          {$join}
+                    {$conditions}";
+            $statement = WCF::getDB()->prepare($sql);
+            $statement->execute($conditions->getParameters());
+
+            // WSC stores once and for all whether a user is responsible for a queue
+            $updateStatement = WCF::getDB()->prepare("UPDATE wcf1_moderation_queue SET containerID = ? WHERE queueID = ?");
+            $deleteStatement = WCF::getDB()->prepare("DELETE FROM wcf1_moderation_queue_to_user WHERE queueID = ?");
+            foreach ($statement->fetchMap('queueID', 'boardID') as $queueID => $boardID) {
+                $updateStatement->execute([$boardID, $queueID]);
+                $deleteStatement->execute([$queueID]);
+            }
+        }
+        $manager->resetModerationCount();
+    }
+
+    /**
+     * Discards which users are responsible for the queues, WSC determines them again on demand.
+     */
+    public static function resetModerationQueueAssignments(): void
+    {
+        $conditions = new PreparedStatementConditionBuilder();
+        $conditions->add('objectTypeID IN (?)', [\array_merge(
+            self::getModerationObjectTypeIDs('com.tinsever.forum.thread'),
+            self::getModerationObjectTypeIDs(Post::OBJECT_TYPE)
+        )]);
+        $sql = "DELETE FROM wcf1_moderation_queue_to_user
+                WHERE       queueID IN (SELECT queueID FROM wcf1_moderation_queue {$conditions})";
+        $statement = WCF::getDB()->prepare($sql);
+        $statement->execute($conditions->getParameters());
+        ModerationQueueManager::getInstance()->resetModerationCount();
+    }
+
+    /**
+     * @return int[]
+     */
+    private static function getModerationObjectTypeIDs(string $objectType): array
+    {
+        $manager = ModerationQueueManager::getInstance();
+
+        return \array_map(
+            static fn(string $definitionName) => $manager->getObjectTypeID($definitionName, $objectType),
+            $manager->getDefinitionNamesByObjectType($objectType)
+        );
     }
 
     /**

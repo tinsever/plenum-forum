@@ -6,6 +6,7 @@ use forum\data\board\Board;
 use forum\data\board\BoardCache;
 use forum\system\cache\eager\BoardAclCache;
 use forum\system\cache\eager\data\BoardAclCacheData;
+use forum\data\thread\ThreadEditor;
 use wcf\data\user\User;
 use wcf\data\user\UserProfile;
 use wcf\system\SingletonFactory;
@@ -19,6 +20,8 @@ use wcf\system\WCF;
  *  2. group ACL values of the board (a single granting group is sufficient)
  *  3. the resolved permissions of the parent board
  *  4. the global user group permission (`user.forum.*` or `mod.forum.*`)
+ *
+ * Moderative permissions have no effect in boards whose threads the user cannot read.
  *
  * @license GNU Lesser General Public License <http://opensource.org/licenses/lgpl-license.php>
  */
@@ -86,6 +89,11 @@ final class BoardPermissionHandler extends SingletonFactory
     private array $permissions = [];
 
     /**
+     * @var array<int, array<int, array<string, bool>>> values including those that a board only passes on
+     */
+    private array $resolvedPermissions = [];
+
+    /**
      * @var array<int, array<string, bool>> user id => permission => value
      */
     private array $globalPermissions = [];
@@ -117,13 +125,32 @@ final class BoardPermissionHandler extends SingletonFactory
         $userID = $user->userID ?: 0;
 
         if (!isset($this->permissions[$userID][$boardID])) {
+            $permissions = $this->resolvePermissions($boardID, $user);
+            if (empty($permissions['canViewBoard']) || empty($permissions['canEnterBoard']) || empty($permissions['canReadThread'])) {
+                $permissions = \array_diff_key($permissions, \array_flip(self::MOD_PERMISSIONS));
+            }
+
+            $this->permissions[$userID][$boardID] = $permissions;
+        }
+
+        return $this->permissions[$userID][$boardID];
+    }
+
+    /**
+     * @return array<string, bool>
+     */
+    private function resolvePermissions(int $boardID, User $user): array
+    {
+        $userID = $user->userID ?: 0;
+
+        if (!isset($this->resolvedPermissions[$userID][$boardID])) {
             $board = BoardCache::getInstance()->getBoard($boardID);
             if ($board === null) {
                 return [];
             }
 
             if ($board->parentID && BoardCache::getInstance()->getBoard($board->parentID) !== null) {
-                $inherited = $this->getPermissions($board->parentID, $user);
+                $inherited = $this->resolvePermissions($board->parentID, $user);
             } else {
                 $inherited = $this->getGlobalPermissions($user);
             }
@@ -145,10 +172,10 @@ final class BoardPermissionHandler extends SingletonFactory
                 }
             }
 
-            $this->permissions[$userID][$boardID] = $permissions;
+            $this->resolvedPermissions[$userID][$boardID] = $permissions;
         }
 
-        return $this->permissions[$userID][$boardID];
+        return $this->resolvedPermissions[$userID][$boardID];
     }
 
     /**
@@ -273,11 +300,13 @@ final class BoardPermissionHandler extends SingletonFactory
     {
         (new BoardAclCache())->rebuild();
         BoardListBuilder::resetUnreadThreadCounts();
+        ThreadEditor::resetModerationQueueAssignments();
 
         if (self::isInitialized()) {
             $handler = self::getInstance();
             $handler->acl = (new BoardAclCache())->getFreshData();
             $handler->permissions = [];
+            $handler->resolvedPermissions = [];
             $handler->globalPermissions = [];
         }
     }

@@ -24,7 +24,9 @@ final class BoardBreadcrumbs
         }
 
         foreach (\array_reverse($board->getParentBoards()) as $parentBoard) {
-            $manager->addParentLocation('com.tinsever.forum.Board', $parentBoard->boardID, $parentBoard);
+            if ($parentBoard->isVisible()) {
+                $manager->addParentLocation('com.tinsever.forum.Board', $parentBoard->boardID, $parentBoard);
+            }
         }
 
         $manager->addParentLocation('com.tinsever.forum.BoardList');

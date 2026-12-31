@@ -139,7 +139,7 @@ class ThreadFeedPage extends AbstractRssFeedPage
                 ->category($thread->getBoard()->getTitle(), $thread->getBoard()->getLink());
 
             $post = $thread->getFirstPost();
-            if ($post !== null) {
+            if ($post !== null && !$post->isDeleted && !$post->isDisabled) {
                 $item
                     ->description($post->getExcerpt())
                     ->contentEncoded($post->getSimplifiedFormattedMessage());

@@ -158,8 +158,11 @@ class PostAction extends AbstractDatabaseObjectAction implements
 
                     $post = parent::create();
                     $editor->addPost($post);
-                    $boardEditor->updateCounters(['posts' => 1]);
-                    $boardEditor->updateLastPost();
+                    // A hidden thread is counted once it becomes visible.
+                    if (!$current->isDeleted && !$current->isDisabled) {
+                        $boardEditor->updateCounters(['posts' => 1]);
+                        $boardEditor->updateLastPost();
+                    }
 
                     return [$current, $post];
                 },
@@ -188,6 +191,7 @@ class PostAction extends AbstractDatabaseObjectAction implements
             $pollID = PollManager::getInstance()->savePoll($post, $this->parameters['pollData']);
             if ($pollID) {
                 $postEditor->update(['pollID' => $pollID]);
+                (new ThreadEditor($thread))->updatePollCounter();
             }
         }
 
@@ -322,7 +326,8 @@ class PostAction extends AbstractDatabaseObjectAction implements
     }
 
     /**
-     * Increments the post counter of the authors.
+     * Increments the post counter and the activity points of the authors. Posts
+     * in hidden threads are counted once their thread becomes visible.
      *
      * @param Post[] $posts
      */
@@ -337,6 +342,10 @@ class PostAction extends AbstractDatabaseObjectAction implements
 
             $thread = ThreadRuntimeCache::getInstance()->getObject($post->threadID)
                 ?? new Thread($post->threadID);
+            if ($thread->isDeleted || $thread->isDisabled) {
+                continue;
+            }
+
             $board = BoardCache::getInstance()->getBoard($thread->boardID);
             if ($board !== null && $board->countUserPosts) {
                 $counters[$post->userID] = ($counters[$post->userID] ?? 0) + 1;
@@ -426,6 +435,7 @@ class PostAction extends AbstractDatabaseObjectAction implements
                 $pollID = PollManager::getInstance()->savePoll($post->getDecoratedObject(), $this->parameters['pollData']);
                 if ($pollID != $post->pollID) {
                     $post->update(['pollID' => $pollID]);
+                    (new ThreadEditor($post->getThread()))->updatePollCounter();
                 }
             }
 
@@ -457,13 +467,11 @@ class PostAction extends AbstractDatabaseObjectAction implements
         }
 
         $postIDs = $threadIDs = $userIDs = $attachmentPostIDs = $pollIDs = [];
-        $visiblePostsByUser = [];
         foreach ($this->getObjects() as $post) {
             $postIDs[] = $post->postID;
             $threadIDs[$post->threadID] = $post->threadID;
             if ($post->userID) {
                 $userIDs[] = $post->userID;
-                $visiblePostsByUser[$post->userID] = ($visiblePostsByUser[$post->userID] ?? 0) + 1;
             }
             if ($post->attachments) {
                 $attachmentPostIDs[] = $post->postID;
@@ -490,10 +498,6 @@ class PostAction extends AbstractDatabaseObjectAction implements
         ModerationQueueManager::getInstance()->removeQueues(Post::OBJECT_TYPE, $postIDs);
         UserNotificationHandler::getInstance()->removeNotifications('com.tinsever.forum.post.notification', $postIDs);
         UserActivityEventHandler::getInstance()->removeEvents('com.tinsever.forum.recentActivityEvent.post', $postIDs);
-        UserActivityPointHandler::getInstance()->removeEvents(
-            'com.tinsever.forum.activityPointEvent.post',
-            $visiblePostsByUser
-        );
         EditHistoryManager::getInstance()->delete(Post::OBJECT_TYPE, $postIDs);
         ReactionHandler::getInstance()->removeReactions('com.tinsever.forum.likeablePost', $postIDs);
         if ($attachmentPostIDs !== []) {
@@ -521,7 +525,7 @@ class PostAction extends AbstractDatabaseObjectAction implements
      */
     protected function rebuildThreads(array $threadIDs): void
     {
-        $emptyThreadIDs = [];
+        $emptyThreadIDs = $firstPostIDs = [];
         foreach ($threadIDs as $threadID) {
             $thread = new Thread($threadID);
             if (!$thread->threadID) {
@@ -530,11 +534,48 @@ class PostAction extends AbstractDatabaseObjectAction implements
 
             if (!(new ThreadEditor($thread))->rebuild()) {
                 $emptyThreadIDs[] = $threadID;
+                continue;
+            }
+
+            $firstPostID = (new Thread($threadID))->firstPostID;
+            if ($firstPostID != $thread->firstPostID) {
+                \array_push($firstPostIDs, $firstPostID, $thread->firstPostID);
             }
         }
+        $this->updateSearchIndex(\array_filter($firstPostIDs));
 
         if ($emptyThreadIDs !== []) {
             (new ThreadAction($emptyThreadIDs, 'delete', ['skipBoardUpdate' => true]))->executeAction();
+        }
+    }
+
+    /**
+     * Updates the search index, the first post of a thread uses the topic as subject.
+     *
+     * @param int[] $postIDs
+     */
+    private function updateSearchIndex(array $postIDs): void
+    {
+        if ($postIDs === []) {
+            return;
+        }
+
+        $postList = new PostList();
+        $postList->setObjectIDs($postIDs);
+        $postList->readObjects();
+        $threads = [];
+        foreach ($postList as $post) {
+            $thread = $threads[$post->threadID] ??= new Thread($post->threadID);
+            SearchIndexManager::getInstance()->set(
+                Post::OBJECT_TYPE,
+                $post->postID,
+                $post->message,
+                $thread->firstPostID == $post->postID ? $thread->topic : $post->subject,
+                $post->time,
+                $post->userID,
+                $post->username,
+                $thread->languageID
+            );
         }
     }
 
@@ -800,30 +841,15 @@ class PostAction extends AbstractDatabaseObjectAction implements
         PostEditor::updateUserPostCounters(\array_map(static fn($post) => $post->userID, $this->getObjects()));
         ThreadEditor::resetUnreadCounters();
 
-        // update the search index, the first post of a thread uses the topic as subject
-        foreach ($threadIDs as $threadID) {
-            $thread = new Thread($threadID);
-            if (!$thread->threadID) {
-                continue;
-            }
+        $this->updateSearchIndex($postIDs);
 
-            $postList = new PostList();
-            $postList->getConditionBuilder()->add('post.postID IN (?)', [$postIDs]);
-            $postList->getConditionBuilder()->add('post.threadID = ?', [$threadID]);
-            $postList->readObjects();
-            foreach ($postList as $post) {
-                SearchIndexManager::getInstance()->set(
-                    Post::OBJECT_TYPE,
-                    $post->postID,
-                    $post->message,
-                    $thread->firstPostID == $post->postID ? $thread->topic : $post->subject,
-                    $post->time,
-                    $post->userID,
-                    $post->username,
-                    $thread->languageID
-                );
+        // The first post of a disabled thread has no queue entry of its own.
+        foreach ($this->getObjects() as $post) {
+            if ($post->isDisabled) {
+                ModerationQueueActivationManager::getInstance()->addModeratedContent(Post::OBJECT_TYPE, $post->postID);
             }
         }
+        ThreadEditor::updateModerationQueues([$targetThread->threadID]);
     }
 
     /**
@@ -858,7 +884,7 @@ class PostAction extends AbstractDatabaseObjectAction implements
             $copy->executeAction();
         }
 
-        (new ThreadEditor(new Thread($targetThread->threadID)))->rebuild();
+        $this->rebuildThreads([$targetThread->threadID]);
         self::rebuildBoards([$targetThread->boardID]);
     }
 
@@ -892,8 +918,17 @@ class PostAction extends AbstractDatabaseObjectAction implements
 
         $message = \implode('<p><br></p>', $messages);
         $mergedIDs = [];
+        $pollID = $target->pollID;
         foreach ($posts as $post) {
             $mergedIDs[] = $post->postID;
+
+            // a post can only have one poll, keep the first one
+            if ($post->pollID && !$pollID) {
+                $pollID = $post->pollID;
+                $post->update(['pollID' => null]);
+                $statement = WCF::getDB()->prepare("UPDATE wcf1_poll SET objectID = ? WHERE pollID = ?");
+                $statement->execute([$target->postID, $pollID]);
+            }
 
             // attachments are moved to the target post
             if ($post->attachments) {
@@ -921,6 +956,7 @@ class PostAction extends AbstractDatabaseObjectAction implements
         (new self([$target], 'update', [
             'data' => [
                 'attachments' => $target->attachments + \array_sum(\array_map(static fn($p) => $p->attachments, $posts)),
+                'pollID' => $pollID,
             ],
             'htmlInputProcessor' => $htmlInputProcessor,
         ]))->executeAction();
@@ -936,7 +972,14 @@ class PostAction extends AbstractDatabaseObjectAction implements
         $statement = WCF::getDB()->prepare($sql);
         $statement->execute($conditions->getParameters());
 
+        $bestAnswerPostID = (new Thread($target->threadID))->bestAnswerPostID;
+
         (new self($mergedIDs, 'delete', ['skipLog' => true]))->executeAction();
+
+        $thread = new Thread($target->threadID);
+        if (\in_array($bestAnswerPostID, $mergedIDs) && $thread->firstPostID != $target->postID) {
+            (new ThreadEditor($thread))->update(['bestAnswerPostID' => $target->postID]);
+        }
     }
 
     /**

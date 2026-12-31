@@ -46,6 +46,12 @@ class PostEditForm extends AbstractFormBuilderForm
      */
     public $formAction = 'edit';
 
+    /**
+     * WSC would look for a template with the name `postAdd`.
+     * @inheritDoc
+     */
+    public $templateName = 'postEdit';
+
     public Thread $thread;
 
     #[\Override]

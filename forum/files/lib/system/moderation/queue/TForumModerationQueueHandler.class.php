@@ -2,10 +2,10 @@
 
 namespace forum\system\moderation\queue;
 
+use forum\data\board\Board;
 use forum\data\board\BoardCache;
 use forum\data\post\Post;
 use forum\data\thread\Thread;
-use forum\system\board\BoardPermissionHandler;
 use wcf\data\moderation\queue\ModerationQueue;
 use wcf\data\user\User;
 use wcf\system\moderation\queue\ModerationQueueManager;
@@ -32,7 +32,7 @@ trait TForumModerationQueueHandler
         $assignments = [];
         foreach ($queues as $queue) {
             $board = BoardCache::getInstance()->getBoard($queue->containerID);
-            $assignments[$queue->queueID] = $board !== null && $board->getPermission($this->getBoardPermission());
+            $assignments[$queue->queueID] = $board !== null && $this->canModerate($board);
         }
 
         ModerationQueueManager::getInstance()->setAssignment($assignments);
@@ -47,8 +47,16 @@ trait TForumModerationQueueHandler
 
         $user = new User($userID);
 
-        return $user->userID
-            && BoardPermissionHandler::getInstance()->getPermission($board, $this->getBoardPermission(), $user);
+        return $user->userID && $this->canModerate($board, $user);
+    }
+
+    /**
+     * The queue shows the content, which is why the user needs to be able to read it.
+     */
+    private function canModerate(Board $board, ?User $user = null): bool
+    {
+        return $board->getPermission($this->getBoardPermission(), $user)
+            && (!$board->isPrivate || $board->getPermission('canReadPrivateThread', $user));
     }
 
     public function canRemoveContent(ModerationQueue $queue)

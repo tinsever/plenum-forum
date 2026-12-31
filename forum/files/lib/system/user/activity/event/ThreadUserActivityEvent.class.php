@@ -50,7 +50,7 @@ final class ThreadUserActivityEvent extends SingletonFactory implements IUserAct
                 'author' => $event->getUserProfile(),
             ]));
             $post = $thread->getFirstPost();
-            if ($post !== null) {
+            if ($post !== null && !$post->isDeleted && !$post->isDisabled) {
                 $event->setDescription(StringUtil::encodeHTML($post->getTeaser(500)), true);
                 $image = $post->getCollection()->getTeaserImage($post);
                 if ($image !== null) {

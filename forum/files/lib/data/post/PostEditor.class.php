@@ -4,6 +4,7 @@ namespace forum\data\post;
 
 use wcf\data\DatabaseObjectEditor;
 use wcf\system\database\util\PreparedStatementConditionBuilder;
+use wcf\system\user\activity\point\UserActivityPointHandler;
 use wcf\system\WCF;
 
 /**
@@ -22,7 +23,7 @@ class PostEditor extends DatabaseObjectEditor
     protected static $baseClass = Post::class;
 
     /**
-     * Recalculates the forum post counter of the given users.
+     * Recalculates the forum post counter and the activity points of the given users.
      *
      * @param int[] $userIDs
      */
@@ -54,5 +55,34 @@ class PostEditor extends DatabaseObjectEditor
                 " . $conditions;
         $statement = WCF::getDB()->prepare($sql);
         $statement->execute($conditions->getParameters());
+
+        // The points follow the same rules, but do not depend on the board.
+        $handler = UserActivityPointHandler::getInstance();
+        $objectType = $handler->getObjectTypeByName('com.tinsever.forum.activityPointEvent.post');
+        $sql = "INSERT INTO             wcf1_user_activity_point
+                                        (userID, objectTypeID, activityPoints, items)
+                SELECT                  user_table.userID, ?, COUNT(thread.threadID) * ?, COUNT(thread.threadID)
+                FROM                    wcf1_user user_table
+                LEFT JOIN               forum1_post post
+                ON                      post.userID = user_table.userID
+                                    AND post.isDeleted = 0
+                                    AND post.isDisabled = 0
+                LEFT JOIN               forum1_thread thread
+                ON                      thread.threadID = post.threadID
+                                    AND thread.isDeleted = 0
+                                    AND thread.isDisabled = 0
+                " . $conditions . "
+                GROUP BY                user_table.userID
+                ON DUPLICATE KEY UPDATE wcf1_user_activity_point.activityPoints = wcf1_user_activity_point.activityPoints
+                                            + (VALUES(items) - wcf1_user_activity_point.items) * ?,
+                                        wcf1_user_activity_point.items = VALUES(items)";
+        $statement = WCF::getDB()->prepare($sql);
+        $statement->execute([
+            $objectType->objectTypeID,
+            $objectType->points,
+            ...$conditions->getParameters(),
+            $objectType->points,
+        ]);
+        $handler->updateUsers($userIDs);
     }
 }

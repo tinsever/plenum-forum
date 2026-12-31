@@ -31,6 +31,35 @@ final class ThreadVisibility
         bool $excludeIgnoredBoards = false,
         bool $filterLanguages = true,
     ): void {
+        self::addThreadConditions($conditions, $boardIDs, $alias, $excludeIgnoredBoards);
+
+        // A link shows the topic of the thread it leads to.
+        $targetConditions = new PreparedStatementConditionBuilder(false);
+        self::addThreadConditions($targetConditions, null, 'target', false);
+        $conditions->add(
+            "({$alias}.movedThreadID IS NULL OR EXISTS (
+                SELECT  1
+                FROM    forum1_thread target
+                WHERE   target.threadID = {$alias}.movedThreadID
+                    AND {$targetConditions}
+            ))",
+            $targetConditions->getParameters()
+        );
+
+        if ($filterLanguages) {
+            self::addLanguageCondition($conditions, $alias);
+        }
+    }
+
+    /**
+     * @param ?int[] $boardIDs
+     */
+    private static function addThreadConditions(
+        PreparedStatementConditionBuilder $conditions,
+        ?array $boardIDs,
+        string $alias,
+        bool $excludeIgnoredBoards,
+    ): void {
         $handler = BoardPermissionHandler::getInstance();
         $accessibleBoardIDs = $handler->getAccessibleBoardIDs();
         if ($boardIDs !== null) {
@@ -95,10 +124,6 @@ final class ThreadVisibility
             } else {
                 $conditions->add("{$alias}.boardID NOT IN (?)", [$privateBoardIDs]);
             }
-        }
-
-        if ($filterLanguages) {
-            self::addLanguageCondition($conditions, $alias);
         }
     }
 

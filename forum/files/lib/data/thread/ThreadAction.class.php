@@ -22,6 +22,7 @@ use wcf\system\database\util\PreparedStatementConditionBuilder;
 use wcf\system\exception\PermissionDeniedException;
 use wcf\system\exception\UserInputException;
 use wcf\system\moderation\queue\ModerationQueueActivationManager;
+use wcf\system\moderation\queue\ModerationQueueManager;
 use wcf\system\search\SearchIndexManager;
 use wcf\system\language\LanguageFactory;
 use wcf\system\tagging\TagEngine;
@@ -301,7 +302,7 @@ class ThreadAction extends AbstractDatabaseObjectAction implements IVisitableObj
 
         TagEngine::getInstance()->deleteObjects('com.tinsever.forum.thread', $threadIDs);
         ThreadLabelObjectHandler::getInstance()->removeLabels($threadIDs, false);
-        ModerationQueueActivationManager::getInstance()->removeModeratedContent('com.tinsever.forum.thread', $threadIDs);
+        ModerationQueueManager::getInstance()->removeQueues('com.tinsever.forum.thread', $threadIDs);
         UserActivityEventHandler::getInstance()->removeEvents('com.tinsever.forum.recentActivityEvent.thread', $threadIDs);
         ThreadModificationLogHandler::getInstance()->deleteLogs($threadIDs, ['delete']);
         PostModificationLogHandler::getInstance()->deleteLogsByParentIDs($threadIDs);
@@ -411,7 +412,7 @@ class ThreadAction extends AbstractDatabaseObjectAction implements IVisitableObj
             $this->readObjects();
         }
 
-        $published = [];
+        $published = $firstPostIDs = [];
         foreach ($this->getObjects() as $thread) {
             if (!$thread->isDisabled) {
                 continue;
@@ -427,6 +428,7 @@ class ThreadAction extends AbstractDatabaseObjectAction implements IVisitableObj
                         WHERE   postID = ?";
                 $statement = WCF::getDB()->prepare($sql);
                 $statement->execute([0, $thread->firstPostID]);
+                $firstPostIDs[] = $thread->firstPostID;
             }
 
             $published[] = $thread->threadID;
@@ -434,6 +436,9 @@ class ThreadAction extends AbstractDatabaseObjectAction implements IVisitableObj
 
         if ($published !== []) {
             ModerationQueueActivationManager::getInstance()->removeModeratedContent('com.tinsever.forum.thread', $published);
+        }
+        if ($firstPostIDs !== []) {
+            ModerationQueueActivationManager::getInstance()->removeModeratedContent(Post::OBJECT_TYPE, $firstPostIDs);
         }
 
         foreach ($published as $threadID) {
@@ -640,6 +645,14 @@ class ThreadAction extends AbstractDatabaseObjectAction implements IVisitableObj
 
             $thread->update(['boardID' => $board->boardID]);
 
+            // an announcement follows its thread
+            $sql = "UPDATE IGNORE   forum1_thread_announcement
+                    SET             boardID = ?
+                    WHERE           threadID = ?
+                                AND boardID = ?";
+            $statement = WCF::getDB()->prepare($sql);
+            $statement->execute([$board->boardID, $thread->threadID, \end($oldBoardIDs)]);
+
             // labels might not be available in the new board
             $availableGroupIDs = BoardCache::getInstance()->getLabelGroupIDs($board->boardID);
             $assigned = ThreadLabelObjectHandler::getInstance()->getAssignedLabels([$thread->threadID], false);
@@ -655,7 +668,29 @@ class ThreadAction extends AbstractDatabaseObjectAction implements IVisitableObj
             }
         }
 
+        $this->removeObsoleteLinks($this->getObjectIDs());
+        ThreadEditor::updateModerationQueues($this->getObjectIDs());
         $this->afterVisibilityChange(\array_merge($oldBoardIDs, [$board->boardID]));
+    }
+
+    /**
+     * Removes links that are in the same board as the thread they lead to.
+     *
+     * @param int[] $threadIDs
+     */
+    private function removeObsoleteLinks(array $threadIDs): void
+    {
+        $conditions = new PreparedStatementConditionBuilder();
+        $conditions->add('(link.threadID IN (?) OR link.movedThreadID IN (?))', [$threadIDs, $threadIDs]);
+        $sql = "SELECT      link.threadID
+                FROM        forum1_thread link
+                INNER JOIN  forum1_thread thread
+                ON          thread.threadID = link.movedThreadID
+                        AND thread.boardID = link.boardID
+                " . $conditions;
+        $statement = WCF::getDB()->prepare($sql);
+        $statement->execute($conditions->getParameters());
+        (new self($statement->fetchAll(\PDO::FETCH_COLUMN), 'delete', ['skipBoardUpdate' => true]))->executeAction();
     }
 
     /**
@@ -668,7 +703,7 @@ class ThreadAction extends AbstractDatabaseObjectAction implements IVisitableObj
         }
 
         $target = new Thread(\intval($this->parameters['targetThreadID'] ?? 0));
-        if (!$target->threadID) {
+        if (!$target->threadID || $target->isLink()) {
             throw new UserInputException('targetThreadID');
         }
 
@@ -686,6 +721,32 @@ class ThreadAction extends AbstractDatabaseObjectAction implements IVisitableObj
             return;
         }
 
+        // The source threads are deleted together with everything that refers to them.
+        $conditions = new PreparedStatementConditionBuilder();
+        $conditions->add('threadID IN (?)', [$sourceThreadIDs]);
+        $sql = "INSERT IGNORE INTO  forum1_thread_user_status
+                                    (threadID, userID, status, enableNotification)
+                SELECT              ?, userID, status, enableNotification
+                FROM                forum1_thread_user_status
+                {$conditions}
+                                AND status = 'watching'";
+        $statement = WCF::getDB()->prepare($sql);
+        $statement->execute([$target->threadID, ...$conditions->getParameters()]);
+        $sql = "UPDATE  forum1_article_thread
+                SET     threadID = ?
+                " . $conditions;
+        $statement = WCF::getDB()->prepare($sql);
+        $statement->execute([$target->threadID, ...$conditions->getParameters()]);
+        $conditions = new PreparedStatementConditionBuilder();
+        $conditions->add('movedThreadID IN (?)', [$sourceThreadIDs]);
+        $sql = "UPDATE  forum1_thread
+                SET     movedThreadID = ?,
+                        topic = ?
+                " . $conditions;
+        $statement = WCF::getDB()->prepare($sql);
+        $statement->execute([$target->threadID, $target->topic, ...$conditions->getParameters()]);
+        $this->removeObsoleteLinks([$target->threadID]);
+
         $postList = new PostList();
         $postList->getConditionBuilder()->add('post.threadID IN (?)', [$sourceThreadIDs]);
         $postList->readObjectIDs();
@@ -697,14 +758,6 @@ class ThreadAction extends AbstractDatabaseObjectAction implements IVisitableObj
         ThreadModificationLogHandler::getInstance()->add($target, 'merge', [
             'count' => \count($sourceThreadIDs),
         ]);
-
-        // the source threads are empty now and have been removed by the post action,
-        // remaining links pointing to them are redirected to the target
-        $conditions = new PreparedStatementConditionBuilder();
-        $conditions->add('movedThreadID IN (?)', [$sourceThreadIDs]);
-        $sql = "UPDATE forum1_thread SET movedThreadID = ? " . $conditions;
-        $statement = WCF::getDB()->prepare($sql);
-        $statement->execute(\array_merge([$target->threadID], $conditions->getParameters()));
 
         PostAction::rebuildBoards($boardIDs);
         ThreadEditor::resetUnreadCounters();

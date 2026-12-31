@@ -4,7 +4,9 @@
  * Runs each scenario in a fresh WSC request. Use a disposable developer
  * installation with no threads, e.g. via scripts/check-integration.sh.
  */
+use forum\data\board\BoardEditor;
 use wcf\data\user\User;
+use wcf\system\cache\builder\LabelCacheBuilder;
 use wcf\system\cache\eager\LanguageCache;
 use wcf\system\user\storage\UserStorageHandler;
 use wcf\system\WCF;
@@ -24,6 +26,9 @@ $_SERVER['SCRIPT_NAME'] = $_SERVER['REQUEST_URI'] . 'index.php';
 $_SERVER['REMOTE_ADDR'] = '127.0.0.1';
 if (($argv[2] ?? '') === 'merge') {
     define('FORUM_POST_MERGE_DOUBLE_POSTS', 10);
+}
+if (($argv[2] ?? '') === 'mod-delete') {
+    define('FORUM_TRASH_LIFETIME', 30);
 }
 if (str_starts_with($argv[2] ?? '', 'link-')) {
     define('ACCOUNT_SWITCHER_MAX_ACCOUNTS', 3);
@@ -72,7 +77,7 @@ function prepareUnreadChecks(): void
     (new LanguageCache())->rebuild();
 
     // The overlap and link-limit tests commit their changes. All other cases run first.
-    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'actions', 'quick-reply', 'rss', 'overlap', 'after', 'link-limit'] as $case) {
+    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'actions', 'quick-reply', 'rss', 'mod-threads', 'mod-posts', 'mod-delete', 'permissions', 'hidden-boards', 'hidden-content', 'mod-endpoints', 'mod-dialogs', 'overlap', 'after', 'link-limit'] as $case) {
         runRequest($case);
     }
 }
@@ -149,6 +154,38 @@ function runUnreadChecks(string $scenario): void
                 require __DIR__ . '/tests/rss-limits.php';
                 checkRssLimits();
                 break;
+            case 'mod-threads':
+                require __DIR__ . '/tests/moderation-state.php';
+                checkThreadModeration();
+                break;
+            case 'mod-posts':
+                require __DIR__ . '/tests/moderation-state.php';
+                checkPostModeration();
+                break;
+            case 'mod-delete':
+                require __DIR__ . '/tests/moderation-state.php';
+                checkPermanentDeletion();
+                break;
+            case 'permissions':
+                require __DIR__ . '/tests/permissions.php';
+                checkPermissionResolution();
+                break;
+            case 'hidden-boards':
+                require __DIR__ . '/tests/permissions.php';
+                checkHiddenBoards();
+                break;
+            case 'hidden-content':
+                require __DIR__ . '/tests/permissions.php';
+                checkHiddenContent();
+                break;
+            case 'mod-endpoints':
+                require __DIR__ . '/tests/permissions.php';
+                checkModerationEndpoints();
+                break;
+            case 'mod-dialogs':
+                require __DIR__ . '/tests/permissions.php';
+                checkModerationDialogs();
+                break;
             default:
                 throw new RuntimeException("Unknown scenario: $scenario");
         }
@@ -156,10 +193,20 @@ function runUnreadChecks(string $scenario): void
         // Flush deferred writes before rollback so no fixture survives shutdown.
         UserStorageHandler::getInstance()->shutdown();
         $db->rollBackTransaction();
+        BoardEditor::resetCache();
+        LabelCacheBuilder::getInstance()->reset();
     }
 }
 
 $checks = $failures = 0;
+$finished = false;
+// A redirect ends the process, the remaining checks would be missing silently.
+register_shutdown_function(static function (): void {
+    if (!$GLOBALS['finished']) {
+        fwrite(STDERR, "The scenario was aborted.\n");
+        exit(1);
+    }
+});
 try {
     $db = WCF::getDB();
     $statement = $db->prepare('SELECT DATABASE()');
@@ -179,4 +226,5 @@ try {
     fwrite(STDERR, $e . "\n");
     exit(1);
 }
+$finished = true;
 exit($failures ? 1 : 0);

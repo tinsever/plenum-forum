@@ -244,8 +244,7 @@ class Post extends CollectionDatabaseObject implements IMessage, IPopoverObject,
      */
     public function canEdit(): bool
     {
-        $thread = $this->getThread();
-        if (!$thread->canRead()) {
+        if (!$this->canRead()) {
             return false;
         }
 
@@ -261,6 +260,7 @@ class Post extends CollectionDatabaseObject implements IMessage, IPopoverObject,
             return false;
         }
 
+        $thread = $this->getThread();
         if (($thread->isClosed || $thread->getBoard()->isClosed) && !$this->getPermission('canReplyClosedThread')) {
             return false;
         }
