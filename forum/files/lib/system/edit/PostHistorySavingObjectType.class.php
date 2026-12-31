@@ -8,6 +8,7 @@ use forum\data\post\PostList;
 use wcf\data\object\type\AbstractObjectTypeProvider;
 use wcf\system\edit\IHistorySavingObject;
 use wcf\system\edit\IHistorySavingObjectTypeProvider;
+use wcf\system\exception\PermissionDeniedException;
 
 /**
  * Edit history provider for posts.
@@ -36,7 +37,10 @@ final class PostHistorySavingObjectType extends AbstractObjectTypeProvider imple
     {
         \assert($object instanceof HistorySavingPost);
 
-        return $object->postID && $object->getDecoratedObject()->canEdit();
+        // WSC ignores the return value
+        if (!$object->postID || !$object->getDecoratedObject()->canEdit()) {
+            throw new PermissionDeniedException();
+        }
     }
 
     #[\Override]
