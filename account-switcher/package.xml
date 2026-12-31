@@ -37,7 +37,7 @@
 		<instruction type="script">acp/install_com.tinsever.wcf.accountSwitcher.php</instruction>
 	</instructions>
 
-	<instructions type="update" fromversion="1.0.0 *">
+	<instructions type="update" fromversion="1.0.*">
 		<instruction type="file">files.tar</instruction>
 		<instruction type="database">acp/database/install_com.tinsever.wcf.accountSwitcher.php</instruction>
 		<instruction type="template">templates.tar</instruction>

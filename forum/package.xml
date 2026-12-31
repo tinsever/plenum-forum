@@ -49,7 +49,7 @@
 		<instruction type="script" application="forum">acp/install_com.tinsever.forum.php</instruction>
 	</instructions>
 
-	<instructions type="update" fromversion="1.0.0 *">
+	<instructions type="update" fromversion="1.0.*">
 		<instruction type="file" application="forum">files.tar</instruction>
 		<instruction type="file" application="wcf">files_wcf.tar</instruction>
 		<instruction type="fileDelete" />
