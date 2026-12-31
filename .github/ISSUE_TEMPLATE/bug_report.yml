@@ -14,7 +14,7 @@ body:
     id: wsc
     attributes:
       label: WoltLab Suite version
-      placeholder: 6.2.8
+      placeholder: 6.2.10
     validations:
       required: true
   - type: input

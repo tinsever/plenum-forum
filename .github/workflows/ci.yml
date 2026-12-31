@@ -1,6 +1,7 @@
 # GitHub Actions CI.
 # Every push and pull request: lint on the lowest and highest PHP version WSC 6.2
-# supports, run the regression tests, check the generated files and build
+# supports, run the regression tests on WSC (fresh installs and updates from
+# published releases, on MariaDB and MySQL), check the generated files and build
 # the packages (forum, account switcher, patched importer).
 # Tags like v1.0.0-beta.1 also publish a release with all three attached; the
 # tag must match <version> in forum/package.xml ("1.0.0 Beta 1").
@@ -35,12 +36,22 @@ jobs:
 
   integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.4', db: 'mariadb:11.4' }
+          - { php: '8.4', db: 'mysql:8.4' }
+          - { php: '8.1', db: 'mariadb:11.4' }
     steps:
       - uses: actions/checkout@v7
       - name: Test forum interactions
         run: node --test scripts/tests/*.test.cjs
-      - name: Test unread threads and imports on WSC
+      - name: Test fresh installs, updates and imports on WSC
+        env:
+          PHP_VERSION: ${{ matrix.php }}
+          DB_IMAGE: ${{ matrix.db }}
         run: ./scripts/check-integration.sh
 
   build:

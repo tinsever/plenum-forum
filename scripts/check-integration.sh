@@ -1,6 +1,18 @@
 #!/usr/bin/env bash
-# Build the current sources and test two disposable WSC installations.
+# Build the current sources and test them on disposable WSC installations:
+# fresh installs, and updates from the published releases in $UPDATES.
+# PHP_VERSION, DB_IMAGE and WCF_TAG select the environment.
 set -euo pipefail
+export COPYFILE_DISABLE=1
+PHP_VERSION="${PHP_VERSION:-8.4}"
+DB_IMAGE="${DB_IMAGE:-mariadb:11.4}"
+# <forum release>:<account switcher release>. Beta 1 still contained the
+# switcher, the first separate archive was released with Beta 3.
+UPDATES="${UPDATES:-v1.0.0-beta.1:v1.0.0-beta.3 v1.0.0-beta.9:v1.0.0-beta.9}"
+RELEASES=https://github.com/tinsever/plenum-forum/releases/download
+FORUM=com.tinsever.forum.tar
+SWITCHER=com.tinsever.wcf.accountSwitcher.tar
+
 TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd)"
 cd "$(dirname "$0")/.."
 work="$(mktemp -d "$TMPDIR/plenum-check.XXXXXXXX")"
@@ -18,14 +30,13 @@ trap 'exit 143' TERM HUP
 # Copy the working sources, including uncommitted changes. Never reuse build/ or dev/.
 cp -R scripts forum account-switcher patches "$work/"
 cd "$work"
-echo "Building the PHP 8.4 integration image..."
-image="$(docker build --load -q - < scripts/integration.Dockerfile)"
+echo "Building the PHP $PHP_VERSION integration image..."
+image="$(docker build --load -q --build-arg "PHP_VERSION=$PHP_VERSION" - < scripts/integration.Dockerfile)"
 ./scripts/fetch-vendor.sh
 ./scripts/build-importer.sh
 WCF_DIR="$work/vendor-ref/WCF" ./scripts/build-setup.sh
 
-mkdir -p app/build app/dev/www
-mv scripts app/
+mkdir -p app/build/packages/current app/dev/www
 curl -fsSL --retry 3 https://raw.githubusercontent.com/WoltLab/WCF/5.2.21/wcfsetup/setup/db/install.sql \
 	-o app/build/install-5.2.sql
 cat > app/dev/www/wsc-dev-config-55.json <<'JSON'
@@ -49,13 +60,44 @@ for site in unreadcheck importcheck; do
 	cp build/WCFSetup.tar.gz build/install.php build/test.php "app/dev/www/$site/"
 done
 
+# The update sites start with the core and the old forum release.
+bundled=build/wcfsetup-stage/install/packages
+find "$bundled" -type f ! -name com.woltlab.wcf.tar -delete
+site_name() { echo "updatecheck$(tr -dc '[:alnum:]' <<<"${1%%:*}")"; }
+for update in $UPDATES; do
+	site="app/dev/www/$(site_name "$update")"
+	mkdir -p "$site" "app/build/packages/$update"
+	curl -fsSL --retry 3 "$RELEASES/${update%%:*}/$FORUM" -o "app/build/packages/$update/$FORUM"
+	curl -fsSL --retry 3 "$RELEASES/${update##*:}/$SWITCHER" -o "app/build/packages/$update/$SWITCHER"
+	cp "app/build/packages/$update/$FORUM" "$bundled/"
+	tar --format=ustar -czf "$site/WCFSetup.tar.gz" -C build/wcfsetup-stage setup install
+	cp build/install.php build/test.php "$site/"
+done
+
+# Besides the packages as they are, build them as the stable release and as the
+# patch release after it. This checks that every version can update to the next.
+version() { sed -n 's|.*<version>\(.*\)</version>.*|\1|p' | head -1; }
+cp "build/packages/$FORUM" "build/packages/$SWITCHER" app/build/packages/current/
+for step in stable next; do
+	for package in forum account-switcher; do
+		number="$(version < "$package/package.xml")"
+		number="${number%% *}"
+		if [ "$step" = next ]; then number="${number%.*}.$((${number##*.} + 1))"; fi
+		sed -i.bak "s|<version>.*</version>|<version>$number</version>|" "$package/package.xml"
+	done
+	./scripts/build-package.sh
+	mkdir "app/build/packages/$step"
+	cp "build/packages/$FORUM" "build/packages/$SWITCHER" "app/build/packages/$step/"
+done
+mv scripts app/
+
 network="$(docker network create --internal "${work##*/}")"
-db="$(docker create --network "$network" --network-alias db -e MARIADB_ROOT_PASSWORD=fixture mariadb:11.4)"
+db="$(docker create --network "$network" --network-alias db -e MYSQL_ROOT_PASSWORD=fixture "$DB_IMAGE")"
 web="$(docker create --network "$network" "$image")"
 docker cp app/. "$web:/app"
 docker start "$db" "$web" >/dev/null
-deadline=$((SECONDS + 60))
-until docker exec "$db" healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1; do
+deadline=$((SECONDS + 90))
+until docker exec "$web" php -r 'new PDO("mysql:host=db", "root", "fixture");' >/dev/null 2>&1; do
 	if (( SECONDS >= deadline )); then
 		docker logs "$db" >&2
 		exit 1
@@ -66,6 +108,38 @@ done
 for site in unreadcheck importcheck; do
 	docker exec "$web" python3 scripts/dev_install.py "http://localhost/$site/"
 done
+
+# Install the old packages, add data and update through the package upload.
+# This runs first: the unread checks change the fresh install, which is the
+# reference for the result.
+for update in $UPDATES; do
+	site="$(site_name "$update")"
+	install() { docker exec "$web" python3 scripts/install_package.py "build/packages/$1" "http://localhost/$site/"; }
+	check() { docker exec "$web" php scripts/check-update.php "dev/www/$site" "$@"; }
+	docker exec "$web" python3 scripts/dev_install.py "http://localhost/$site/"
+	check seed
+	install "$update/$SWITCHER"
+	check snapshot
+	previous="$update"
+	for step in current stable next; do
+		updated=''
+		for archive in "$FORUM" "$SWITCHER"; do
+			from="$(tar -xOf "app/build/packages/$previous/$archive" package.xml | version)"
+			to="$(tar -xOf "app/build/packages/$step/$archive" package.xml | version)"
+			if [ "$from" = "$to" ]; then
+				echo "$archive: $from is already installed"
+				continue
+			fi
+			echo "Updating $archive from $from to $to"
+			install "$step/$archive"
+			updated=1
+		done
+		if [ -z "$updated" ]; then continue; fi
+		check compare dev/www/unreadcheck "$step"
+		previous="$step"
+	done
+done
+
 docker exec "$web" php scripts/check-unread.php dev/www/unreadcheck
 docker exec "$web" php scripts/check-importer-labels.php dev/www/importcheck
 docker exec "$web" php scripts/check-import.php dev/www/importcheck /app/build/install-5.2.sql
