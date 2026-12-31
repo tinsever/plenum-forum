@@ -77,7 +77,7 @@ function prepareUnreadChecks(): void
     (new LanguageCache())->rebuild();
 
     // The overlap and link-limit tests commit their changes. All other cases run first.
-    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'actions', 'quick-reply', 'rss', 'mod-threads', 'mod-posts', 'mod-delete', 'permissions', 'hidden-boards', 'hidden-content', 'mod-endpoints', 'mod-dialogs', 'overlap', 'after', 'link-limit'] as $case) {
+    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'actions', 'quick-reply', 'rss', 'mod-threads', 'mod-posts', 'mod-delete', 'permissions', 'hidden-boards', 'hidden-content', 'mod-endpoints', 'mod-dialogs', 'untrusted', 'indirect', 'access-links', 'overlap', 'after', 'link-limit'] as $case) {
         runRequest($case);
     }
 }
@@ -185,6 +185,18 @@ function runUnreadChecks(string $scenario): void
             case 'mod-dialogs':
                 require __DIR__ . '/tests/permissions.php';
                 checkModerationDialogs();
+                break;
+            case 'untrusted':
+                require __DIR__ . '/tests/untrusted-content.php';
+                checkUntrustedContent();
+                break;
+            case 'indirect':
+                require __DIR__ . '/tests/untrusted-content.php';
+                checkIndirectPermissions();
+                break;
+            case 'access-links':
+                require __DIR__ . '/tests/untrusted-content.php';
+                checkLinkedAccountAccess();
                 break;
             default:
                 throw new RuntimeException("Unknown scenario: $scenario");

@@ -93,7 +93,7 @@ mv scripts app/
 
 network="$(docker network create --internal "${work##*/}")"
 db="$(docker create --network "$network" --network-alias db -e MYSQL_ROOT_PASSWORD=fixture "$DB_IMAGE")"
-web="$(docker create --network "$network" "$image")"
+web="$(docker create --network "$network" -e PHP_CLI_SERVER_WORKERS=6 "$image")"
 docker cp app/. "$web:/app"
 docker start "$db" "$web" >/dev/null
 deadline=$((SECONDS + 90))
@@ -105,18 +105,21 @@ until docker exec "$web" php -r 'new PDO("mysql:host=db", "root", "fixture");' >
 	sleep 1
 done
 
-for site in unreadcheck importcheck; do
-	docker exec "$web" python3 scripts/dev_install.py "http://localhost/$site/"
-done
+install_site() { docker exec "$web" python3 scripts/dev_install.py "http://localhost/$1/"; }
+
+check_import() {
+	install_site importcheck
+	docker exec "$web" php scripts/check-importer-labels.php dev/www/importcheck
+	docker exec "$web" php scripts/check-import.php dev/www/importcheck /app/build/install-5.2.sql
+}
 
 # Install the old packages, add data and update through the package upload.
-# This runs first: the unread checks change the fresh install, which is the
-# reference for the result.
-for update in $UPDATES; do
+check_updates() {
+	local update="$1" site previous step archive from to updated
 	site="$(site_name "$update")"
 	install() { docker exec "$web" python3 scripts/install_package.py "build/packages/$1" "http://localhost/$site/"; }
 	check() { docker exec "$web" php scripts/check-update.php "dev/www/$site" "$@"; }
-	docker exec "$web" python3 scripts/dev_install.py "http://localhost/$site/"
+	install_site "$site"
 	check seed
 	install "$update/$SWITCHER"
 	check snapshot
@@ -138,8 +141,36 @@ for update in $UPDATES; do
 		check compare dev/www/unreadcheck "$step"
 		previous="$step"
 	done
-done
+}
 
+# Each site has its own directory and database, so they can run at the same time.
+# The output of each job is printed as a whole once all of them have finished.
+pids=() names=()
+start() {
+	local name="$1"
+	shift
+	( set -e; trap - EXIT; "$@" ) > "$work/$name.log" 2>&1 &
+	pids+=($!)
+	names+=("$name")
+}
+finish() {
+	local failed='' i
+	for i in "${!pids[@]}"; do
+		if ! wait "${pids[$i]}"; then failed="$failed ${names[$i]}"; fi
+		echo "=== ${names[$i]}"
+		cat "$work/${names[$i]}.log"
+	done
+	pids=() names=()
+	if [ -n "$failed" ]; then
+		echo "Failed:$failed" >&2
+		exit 1
+	fi
+}
+
+install_site unreadcheck
+start import check_import
+for update in $UPDATES; do start "$(site_name "$update")" check_updates "$update"; done
+finish
+
+# The unread checks change the fresh install, which is the reference for the updates.
 docker exec "$web" php scripts/check-unread.php dev/www/unreadcheck
-docker exec "$web" php scripts/check-importer-labels.php dev/www/importcheck
-docker exec "$web" php scripts/check-import.php dev/www/importcheck /app/build/install-5.2.sql
