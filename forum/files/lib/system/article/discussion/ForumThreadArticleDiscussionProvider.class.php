@@ -13,6 +13,7 @@ use wcf\data\article\content\ViewableArticleContent;
 use wcf\data\user\UserProfile;
 use wcf\system\article\discussion\AbstractArticleDiscussionProvider;
 use wcf\system\cache\runtime\UserProfileRuntimeCache;
+use wcf\system\bbcode\BBCodeHandler;
 use wcf\system\html\input\HtmlInputProcessor;
 use wcf\system\language\LanguageFactory;
 use wcf\system\WCF;
@@ -202,6 +203,8 @@ final class ForumThreadArticleDiscussionProvider extends AbstractArticleDiscussi
         $message = $language->getDynamicVariable('forum.article.discussion.message', [
             'articleContent' => $articleContent,
         ]);
+        // Teasers are plain text, but could contain BBCodes that their author may not use.
+        BBCodeHandler::getInstance()->setDisallowedBBCodes(['html']);
         $htmlInputProcessor = new HtmlInputProcessor();
         $htmlInputProcessor->process($message, Post::OBJECT_TYPE);
 

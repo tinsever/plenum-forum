@@ -62,13 +62,22 @@ class Post extends CollectionDatabaseObject implements IMessage, IPopoverObject,
      */
     protected static $databaseTableIndexName = 'postID';
 
+    /**
+     * Returns the stored message as HTML. Imported posts can contain BBCode, in
+     * which HTML is plain text, until they have been rebuilt.
+     */
+    public function getHtmlMessage(): string
+    {
+        return $this->enableHtml ? $this->message : \nl2br(StringUtil::encodeHTML($this->message));
+    }
+
     #[\Override]
     public function getFormattedMessage(): string
     {
         $this->getCollection()->loadEmbeddedObjects();
 
         $processor = new HtmlOutputProcessor();
-        $processor->process($this->message, self::OBJECT_TYPE, $this->postID);
+        $processor->process($this->getHtmlMessage(), self::OBJECT_TYPE, $this->postID);
 
         return $processor->getHtml();
     }
@@ -82,7 +91,7 @@ class Post extends CollectionDatabaseObject implements IMessage, IPopoverObject,
 
         $processor = new HtmlOutputProcessor();
         $processor->setOutputType('text/simplified-html');
-        $processor->process($this->message, self::OBJECT_TYPE, $this->postID);
+        $processor->process($this->getHtmlMessage(), self::OBJECT_TYPE, $this->postID);
 
         return $processor->getHtml();
     }
@@ -96,7 +105,7 @@ class Post extends CollectionDatabaseObject implements IMessage, IPopoverObject,
 
         $processor = new HtmlOutputProcessor();
         $processor->setOutputType('text/plain');
-        $processor->process($this->message, self::OBJECT_TYPE, $this->postID);
+        $processor->process($this->getHtmlMessage(), self::OBJECT_TYPE, $this->postID);
 
         return $processor->getHtml();
     }

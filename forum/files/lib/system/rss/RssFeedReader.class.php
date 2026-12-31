@@ -4,6 +4,9 @@ namespace forum\system\rss;
 
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\RequestOptions;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\UriInterface;
 use wcf\system\exception\SystemException;
 use wcf\system\io\HttpFactory;
 use wcf\util\StringUtil;
@@ -16,6 +19,11 @@ use wcf\util\StringUtil;
 final class RssFeedReader
 {
     private const MAX_SIZE = 5 * 1024 * 1024;
+
+    /**
+     * Seconds until a download is aborted, the timeout of a stream only covers a single read.
+     */
+    private const MAX_DURATION = 20;
 
     /**
      * Upper bound for the elements of a document, they need far more memory than their markup.
@@ -44,8 +52,10 @@ final class RssFeedReader
         $client = HttpFactory::makeClient([
             RequestOptions::TIMEOUT => 10,
             RequestOptions::STREAM => true,
+            RequestOptions::ALLOW_REDIRECTS => ['on_redirect' => self::checkRedirect(...)],
         ]);
 
+        $deadline = \microtime(true) + self::MAX_DURATION;
         try {
             $response = $client->send(new Request('GET', $url, [
                 'accept' => 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.1',
@@ -61,9 +71,34 @@ final class RssFeedReader
             if (\strlen($body) > self::MAX_SIZE) {
                 throw new SystemException("The feed at '{$url}' exceeds the maximum size.");
             }
+            if (\microtime(true) > $deadline) {
+                throw new SystemException("The download of '{$url}' takes too long.");
+            }
         }
 
         return $this->parse($body);
+    }
+
+    /**
+     * The url is set by an administrator, but the operator of the feed must not
+     * be able to redirect to services in the network of this server.
+     */
+    private static function checkRedirect(RequestInterface $request, ResponseInterface $response, UriInterface $uri): void
+    {
+        if ($uri->getHost() === $request->getUri()->getHost() && $uri->getPort() === $request->getUri()->getPort()) {
+            return;
+        }
+
+        $host = \trim($uri->getHost(), '[]');
+        $addresses = \filter_var($host, \FILTER_VALIDATE_IP) !== false ? [$host] : \array_merge(
+            \gethostbynamel($host) ?: [],
+            \array_column(@\dns_get_record($host, \DNS_AAAA) ?: [], 'ipv6')
+        );
+        foreach ($addresses as $address) {
+            if (\filter_var($address, \FILTER_VALIDATE_IP, \FILTER_FLAG_NO_PRIV_RANGE | \FILTER_FLAG_NO_RES_RANGE) === false) {
+                throw new SystemException('The feed redirects to a private address.');
+            }
+        }
     }
 
     /**

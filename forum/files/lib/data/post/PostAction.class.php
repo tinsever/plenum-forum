@@ -292,7 +292,7 @@ class PostAction extends AbstractDatabaseObjectAction implements
     {
         $htmlInputProcessor = new HtmlInputProcessor();
         $htmlInputProcessor->processIntermediate(
-            $post->message . '<p><br></p>' . $this->parameters['htmlInputProcessor']->getHtml(),
+            $post->getHtmlMessage() . '<p><br></p>' . $this->parameters['htmlInputProcessor']->getHtml(),
             Post::OBJECT_TYPE,
             $post->postID
         );
@@ -385,6 +385,7 @@ class PostAction extends AbstractDatabaseObjectAction implements
 
         if (!empty($this->parameters['htmlInputProcessor'])) {
             $this->parameters['data']['message'] = $this->parameters['htmlInputProcessor']->getHtml();
+            $this->parameters['data']['enableHtml'] = 1;
         }
 
         if (empty($this->objects)) {
@@ -401,7 +402,7 @@ class PostAction extends AbstractDatabaseObjectAction implements
                 EditHistoryManager::getInstance()->add(
                     Post::OBJECT_TYPE,
                     $post->postID,
-                    $post->message,
+                    $post->getHtmlMessage(),
                     $post->lastEditTime ?: $post->time,
                     $post->editorID ?: $post->userID,
                     $post->editor ?: $post->username,
@@ -871,9 +872,10 @@ class PostAction extends AbstractDatabaseObjectAction implements
             $data['attachments'] = 0;
             $data['cumulativeLikes'] = 0;
             $data['hasEmbeddedObjects'] = 0;
+            $data['enableHtml'] = 1;
 
             $htmlInputProcessor = new HtmlInputProcessor();
-            $htmlInputProcessor->processIntermediate($post->message);
+            $htmlInputProcessor->processIntermediate($post->getHtmlMessage());
 
             $copy = new self([], 'create', [
                 'data' => $data,
@@ -901,7 +903,7 @@ class PostAction extends AbstractDatabaseObjectAction implements
         $posts = $this->getObjects();
         \uasort($posts, static fn($a, $b) => [$a->time, $a->postID] <=> [$b->time, $b->postID]);
 
-        $messages = \array_map(static fn($post) => $post->message, $posts);
+        $messages = \array_map(static fn($post) => $post->getHtmlMessage(), $posts);
 
         $target = null;
         foreach ($posts as $key => $post) {
@@ -1356,7 +1358,7 @@ class PostAction extends AbstractDatabaseObjectAction implements
     public function beginEdit()
     {
         $upcastProcessor = new HtmlUpcastProcessor();
-        $upcastProcessor->process($this->post->message, Post::OBJECT_TYPE, $this->post->postID);
+        $upcastProcessor->process($this->post->getHtmlMessage(), Post::OBJECT_TYPE, $this->post->postID);
 
         $tmpHash = StringUtil::getRandomID();
         $attachmentHandler = null;

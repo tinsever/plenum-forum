@@ -7,6 +7,7 @@ use forum\data\rss\feed\RssFeed;
 use forum\data\rss\feed\RssFeedEditor;
 use forum\data\thread\ThreadAction;
 use wcf\data\user\User;
+use wcf\system\bbcode\BBCodeHandler;
 use wcf\system\html\input\HtmlInputProcessor;
 use wcf\system\WCF;
 use wcf\util\StringUtil;
@@ -134,6 +135,8 @@ final class RssFeedImporter
             );
         }
 
+        // Feeds are untrusted, WSC allows all BBCodes unless told otherwise.
+        BBCodeHandler::getInstance()->setDisallowedBBCodes(['html']);
         $htmlInputProcessor = new HtmlInputProcessor();
         $htmlInputProcessor->process($message, Post::OBJECT_TYPE);
 
