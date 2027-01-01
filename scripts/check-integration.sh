@@ -174,3 +174,19 @@ finish
 
 # The unread checks change the fresh install, which is the reference for the updates.
 docker exec "$web" php scripts/check-unread.php dev/www/unreadcheck
+
+# The site has to work after both packages are gone.
+uninstall() {
+	local id
+	id="$(docker exec "$web" php -r 'require $argv[1];
+		$db = new PDO("mysql:host=$dbHost;dbname=$dbName", $dbUser, $dbPassword);
+		$statement = $db->prepare("SELECT packageID FROM wcf1_package WHERE package = ?");
+		$statement->execute([$argv[2]]);
+		echo $statement->fetchColumn();
+	' dev/www/unreadcheck/config.inc.php "$1")"
+	echo "Uninstalling $1"
+	docker exec "$web" python3 scripts/uninstall_package.py "$id" http://localhost/unreadcheck/
+	docker exec "$web" python3 -c 'import urllib.request; urllib.request.urlopen("http://localhost/unreadcheck/")'
+}
+uninstall com.tinsever.wcf.accountSwitcher
+uninstall com.tinsever.forum

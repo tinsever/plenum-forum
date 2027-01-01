@@ -40,6 +40,9 @@ network and publish no ports. The script removes the containers, databases,
 network and temporary files on exit. Your local `dev/`, `build/` and
 `vendor-ref/` directories stay untouched.
 
+At the end the script uninstalls both packages and checks that the site still
+opens.
+
 ### Updates
 
 For each release in `UPDATES`, the script installs the published archives, adds

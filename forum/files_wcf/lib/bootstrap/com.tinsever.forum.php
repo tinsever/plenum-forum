@@ -8,6 +8,8 @@
 
 use wcf\system\event\EventHandler;
 
+// Listeners are closures: `Class::method(...)` would load the class in every request,
+// also in the last one of an uninstallation when the files are gone.
 return static function (): void {
     $eventHandler = EventHandler::getInstance();
 
@@ -18,16 +20,16 @@ return static function (): void {
 
     $eventHandler->register(
         \wcf\event\user\profile\UserProfileStatItemCollecting::class,
-        \forum\system\event\listener\UserProfileListener::addStatItem(...)
+        static fn (\wcf\event\user\profile\UserProfileStatItemCollecting $event) => \forum\system\event\listener\UserProfileListener::addStatItem($event)
     );
     $eventHandler->register(
         \wcf\event\user\profile\UserProfileHeaderSearchContentLinkCollecting::class,
-        \forum\system\event\listener\UserProfileListener::addSearchContentLinks(...)
+        static fn (\wcf\event\user\profile\UserProfileHeaderSearchContentLinkCollecting $event) => \forum\system\event\listener\UserProfileListener::addSearchContentLinks($event)
     );
 
     $eventHandler->register(
         \wcf\event\listView\user\MembersListViewInitialized::class,
-        \forum\system\event\listener\UserListSortFieldListener::addMembersListSortField(...)
+        static fn (\wcf\event\listView\user\MembersListViewInitialized $event) => \forum\system\event\listener\UserListSortFieldListener::addMembersListSortField($event)
     );
 
     $eventHandler->register(
