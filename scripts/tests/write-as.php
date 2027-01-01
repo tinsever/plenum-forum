@@ -183,3 +183,44 @@ function checkWriteAs(): void
     WCF::getDB()->prepare('UPDATE wcf1_user SET multifactorActive = 0, banned = 1 WHERE userID = ?')->execute([$bob->userID]);
     expectSame(false, $attempt($bob->userID), 'Banned accounts are rejected');
 }
+
+/** All features are disabled, but the accounts stay linked and keep their settings. */
+function checkSwitches(): void
+{
+    $handler = LinkedAccountHandler::getInstance();
+    $alice = WCF::getUser();
+    $bob = User::getUserByUsername('bob');
+    $handler->link($alice, $bob);
+    $handler->setMainAccount($bob->userID);
+    UserNotificationEditor::create([
+        'packageID' => 1, 'eventID' => 1, 'objectID' => 1, 'userID' => $bob->userID, 'time' => TIME_NOW,
+    ]);
+
+    expectSame(true, $handler->isAvailable(), 'The account switcher itself stays available');
+    expectSame(null, $handler->getSwitchError($bob), 'Switching stays possible');
+    expectSame(0, $handler->getUnreadCountOfOtherAccounts(), 'Unread items are not counted');
+    expectSame(false, $handler->canCreateAccounts(), 'Accounts cannot be created');
+    expectSame(
+        [null, $bob->userID],
+        [$handler->getVisibleMainAccountID($alice->userID), $handler->getMainAccountID($alice->userID)],
+        'The main account is hidden but kept'
+    );
+    expectSame([], WriteAsHandler::getInstance()->getAccounts(static fn(): bool => true), 'No account can be selected');
+    expectSame('notPermitted', WriteAsHandler::getInstance()->start($bob->userID), 'Writing with another account is rejected');
+    expectSame($alice->userID, WCF::getUser()->userID, 'The active user stays the same');
+
+    $request = new \Laminas\Diactoros\ServerRequest();
+    foreach ([
+        'main account' => [new \wcf\system\endpoint\controller\accountSwitcher\SetMainAccount(), ['id' => $alice->userID]],
+        'order' => [new \wcf\system\endpoint\controller\accountSwitcher\GetShowOrder(), []],
+        'new order' => [new \wcf\system\endpoint\controller\accountSwitcher\ChangeShowOrder(), []],
+    ] as $name => [$controller, $variables]) {
+        $rejected = false;
+        try {
+            $controller($request, $variables);
+        } catch (\wcf\system\exception\PermissionDeniedException) {
+            $rejected = true;
+        }
+        expectSame(true, $rejected, "The endpoint is disabled: $name");
+    }
+}

@@ -50,8 +50,18 @@
 		<item name="wcf.acp.group.option.user.profile.canSwitchAccounts.description"><![CDATA[Erlaubt das Verknüpfen von Accounts und das Wechseln zwischen ihnen. Beide Accounts benötigen diese Berechtigung, um verknüpft zu werden.]]></item>
 	</category>
 	<category name="wcf.acp.option">
+		<item name="wcf.acp.option.account_switcher_enable_create"><![CDATA[Anlegen verknüpfter Accounts aktivieren]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_create.description"><![CDATA[Neue Accounts sind sofort verknüpft und aktiviert, ohne Bestätigung der E-Mail-Adresse. Benutzer benötigen zusätzlich die Berechtigung „Kann verknüpfte Accounts anlegen“.]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_main_account"><![CDATA[Hauptaccount aktivieren]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_main_account.description"><![CDATA[Benutzer können einen ihrer verknüpften Accounts als Hauptaccount festlegen.]]></item>
 		<item name="wcf.acp.option.account_switcher_enable_search"><![CDATA[Namenssuche aktivieren]]></item>
 		<item name="wcf.acp.option.account_switcher_enable_search.description"><![CDATA[Zeigt im Account-Wechsler ein Suchfeld über den verknüpften Accounts an.]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_sorting"><![CDATA[Sortieren verknüpfter Accounts aktivieren]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_sorting.description"><![CDATA[Benutzer können die Reihenfolge ihrer verknüpften Accounts ändern. Eine bestehende Reihenfolge bleibt beim Deaktivieren erhalten.]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_unread"><![CDATA[Ungelesenes verknüpfter Accounts anzeigen]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_unread.description"><![CDATA[Zeigt die Anzahl ungelesener Benachrichtigungen und Konversationen der anderen Accounts an.]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_write_as"><![CDATA[„Schreiben als“ aktivieren]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_write_as.description"><![CDATA[Benutzer können im Forum mit einem verknüpften Account antworten und Themen erstellen, ohne zu ihm zu wechseln.]]></item>
 		<item name="wcf.acp.option.account_switcher_max_accounts"><![CDATA[Maximale Anzahl verknüpfter Accounts]]></item>
 		<item name="wcf.acp.option.account_switcher_max_accounts.description"><![CDATA[Maximale Anzahl an Accounts, die miteinander verknüpft werden können, <kbd>0</kbd> hebt die Begrenzung auf.]]></item>
 		<item name="wcf.acp.option.category.user.accountSwitcher"><![CDATA[Account-Wechsler]]></item>

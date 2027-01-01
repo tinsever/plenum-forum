@@ -26,7 +26,7 @@ final class ChangeShowOrder implements IController
     public function __invoke(ServerRequestInterface $request, array $variables): ResponseInterface
     {
         $handler = LinkedAccountHandler::getInstance();
-        if (!$handler->isAvailable()) {
+        if (!$handler->canSort()) {
             throw new PermissionDeniedException();
         }
 

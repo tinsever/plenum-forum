@@ -31,7 +31,7 @@
 			{/if}
 		</li>
 	{/if}
-	{if $isAvailable && $accounts|count}
+	{if $canSort && $accounts|count}
 		<li>
 			<button type="button" class="button accountSwitcherSortButton">
 				{icon name='up-down'}

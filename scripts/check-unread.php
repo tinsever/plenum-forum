@@ -33,6 +33,11 @@ if (($argv[2] ?? '') === 'mod-delete') {
 if (str_starts_with($argv[2] ?? '', 'link-')) {
     define('ACCOUNT_SWITCHER_MAX_ACCOUNTS', 3);
 }
+if (($argv[2] ?? '') === 'switches') {
+    foreach (['UNREAD', 'WRITE_AS', 'CREATE', 'MAIN_ACCOUNT', 'SORTING'] as $option) {
+        define("ACCOUNT_SWITCHER_ENABLE_$option", 0);
+    }
+}
 require $core . '/global.php';
 require __DIR__ . '/tests/unread-state.php';
 
@@ -77,7 +82,7 @@ function prepareUnreadChecks(): void
     (new LanguageCache())->rebuild();
 
     // The overlap and link-limit tests commit their changes. All other cases run first.
-    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'account-order', 'unread-urls', 'write-as', 'actions', 'quick-reply', 'rss', 'mod-threads', 'mod-posts', 'mod-delete', 'permissions', 'hidden-boards', 'hidden-content', 'mod-endpoints', 'mod-dialogs', 'untrusted', 'indirect', 'access-links', 'meta-tags', 'structured-data', 'preview-image', 'overlap', 'after', 'link-limit'] as $case) {
+    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'account-order', 'unread-urls', 'write-as', 'switches', 'actions', 'quick-reply', 'rss', 'mod-threads', 'mod-posts', 'mod-delete', 'permissions', 'hidden-boards', 'hidden-content', 'mod-endpoints', 'mod-dialogs', 'untrusted', 'indirect', 'access-links', 'meta-tags', 'structured-data', 'preview-image', 'overlap', 'after', 'link-limit'] as $case) {
         runRequest($case);
     }
 }
@@ -153,6 +158,10 @@ function runUnreadChecks(string $scenario): void
             case 'write-as':
                 require __DIR__ . '/tests/write-as.php';
                 checkWriteAs();
+                break;
+            case 'switches':
+                require __DIR__ . '/tests/write-as.php';
+                checkSwitches();
                 break;
             case 'actions':
                 require __DIR__ . '/tests/post-actions.php';

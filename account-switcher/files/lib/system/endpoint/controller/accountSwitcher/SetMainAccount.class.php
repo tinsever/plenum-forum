@@ -24,7 +24,7 @@ final class SetMainAccount implements IController
     public function __invoke(ServerRequestInterface $request, array $variables): ResponseInterface
     {
         $handler = LinkedAccountHandler::getInstance();
-        if (!$handler->isAvailable()) {
+        if (!$handler->canSetMainAccount()) {
             throw new PermissionDeniedException();
         }
 

@@ -94,7 +94,9 @@ final class AccountSwitcherPage extends AbstractPage
 
         WCF::getTPL()->assign([
             'accounts' => $this->accounts,
-            'mainAccountID' => $handler->getMainAccountID($userID),
+            'mainAccountID' => $handler->getVisibleMainAccountID($userID),
+            'canSetMainAccount' => $handler->canSetMainAccount(),
+            'canSort' => $handler->canSort(),
             'linkTimes' => $this->linkTimes,
             'unreadCounts' => $this->unreadCounts,
             'isAvailable' => $isAvailable,

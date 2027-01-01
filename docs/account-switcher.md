@@ -18,7 +18,8 @@ With the forum installed, users can reply and start threads with a linked
 account without switching. The permissions, limits and spam checks of that
 account apply. Accounts with multi-factor authentication cannot be used.
 
-- Settings: Configuration > Options > Users > Account Switcher
+- Settings: Configuration > Options > Users > Account Switcher. Unread items,
+  "Write as", new accounts, the main account and sorting can each be turned off.
 - Permissions: "Can use the account switcher" and "Can create linked accounts" in the
   user group options
 

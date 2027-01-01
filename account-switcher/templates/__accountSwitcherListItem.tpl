@@ -34,7 +34,7 @@
 						</button>
 					</li>
 				{/if}
-				{if $isAvailable && $account->userID !== $mainAccountID}
+				{if $canSetMainAccount && $account->userID !== $mainAccountID}
 					<li>
 						<button type="button" class="button small accountSwitcherMainButton" data-user-id="{$account->userID}">
 							{icon name='star'}

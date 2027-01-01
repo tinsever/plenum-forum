@@ -25,6 +25,11 @@ final class WriteAsHandler extends SingletonFactory
 
     private ?User $originalUser = null;
 
+    private function isAvailable(): bool
+    {
+        return ACCOUNT_SWITCHER_ENABLE_WRITE_AS && LinkedAccountHandler::getInstance()->isAvailable();
+    }
+
     /**
      * Returns the accounts the active user can write with, including their own.
      * The list is empty if there is nothing to choose from.
@@ -34,7 +39,7 @@ final class WriteAsHandler extends SingletonFactory
      */
     public function getAccounts(\Closure $canWrite): array
     {
-        if (!LinkedAccountHandler::getInstance()->isAvailable()) {
+        if (!$this->isAvailable()) {
             return [];
         }
 
@@ -54,8 +59,8 @@ final class WriteAsHandler extends SingletonFactory
      */
     public function getError(User $target): ?string
     {
-        if (!LinkedAccountHandler::getInstance()->isAvailable()) {
-            return 'notLinked';
+        if (!$this->isAvailable()) {
+            return 'notPermitted';
         }
 
         $error = LinkedAccountHandler::getInstance()->getSwitchError($target);

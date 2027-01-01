@@ -50,8 +50,18 @@
 		<item name="wcf.acp.group.option.user.profile.canSwitchAccounts.description"><![CDATA[Allows linking accounts and switching between them. Both accounts need this permission to be linked.]]></item>
 	</category>
 	<category name="wcf.acp.option">
+		<item name="wcf.acp.option.account_switcher_enable_create"><![CDATA[Enable creation of linked accounts]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_create.description"><![CDATA[New accounts are linked and activated immediately, without confirming the email address. Users also need the permission “Can create linked accounts”.]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_main_account"><![CDATA[Enable main account]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_main_account.description"><![CDATA[Users can mark one of their linked accounts as the main account.]]></item>
 		<item name="wcf.acp.option.account_switcher_enable_search"><![CDATA[Enable name search]]></item>
 		<item name="wcf.acp.option.account_switcher_enable_search.description"><![CDATA[Shows a search field above the linked accounts in the account switcher.]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_sorting"><![CDATA[Enable sorting of linked accounts]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_sorting.description"><![CDATA[Users can change the order of their linked accounts. An existing order is kept if this is disabled.]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_unread"><![CDATA[Show unread items of linked accounts]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_unread.description"><![CDATA[Shows the number of unread notifications and conversations of the other accounts.]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_write_as"><![CDATA[Enable “Write as”]]></item>
+		<item name="wcf.acp.option.account_switcher_enable_write_as.description"><![CDATA[Users can reply and start threads in the forum with a linked account without switching to it.]]></item>
 		<item name="wcf.acp.option.account_switcher_max_accounts"><![CDATA[Maximum linked accounts]]></item>
 		<item name="wcf.acp.option.account_switcher_max_accounts.description"><![CDATA[Maximum number of accounts that can be linked with each other, <kbd>0</kbd> removes the limit.]]></item>
 		<item name="wcf.acp.option.category.user.accountSwitcher"><![CDATA[Account Switcher]]></item>

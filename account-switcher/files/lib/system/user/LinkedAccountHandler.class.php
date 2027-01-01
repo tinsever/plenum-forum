@@ -69,9 +69,26 @@ final class LinkedAccountHandler extends SingletonFactory
     public function canCreateAccounts(): bool
     {
         return $this->isAvailable()
+            && ACCOUNT_SWITCHER_ENABLE_CREATE
             && WCF::getSession()->getPermission('user.profile.canCreateLinkedAccounts')
             && UserAuthenticationConfigurationFactory::getInstance()->getConfigration()->canRegister
             && !((int)\REGISTER_ACTIVATION_METHOD & User::REGISTER_ACTIVATION_ADMIN);
+    }
+
+    /**
+     * Returns true if the active user may choose a main account.
+     */
+    public function canSetMainAccount(): bool
+    {
+        return $this->isAvailable() && ACCOUNT_SWITCHER_ENABLE_MAIN_ACCOUNT;
+    }
+
+    /**
+     * Returns true if the active user may change the order of their accounts.
+     */
+    public function canSort(): bool
+    {
+        return $this->isAvailable() && ACCOUNT_SWITCHER_ENABLE_SORTING;
     }
 
     /**
@@ -174,6 +191,15 @@ final class LinkedAccountHandler extends SingletonFactory
         }
 
         return null;
+    }
+
+    /**
+     * Returns the id of the main account that is shown to users. The choice is
+     * kept while the feature is disabled.
+     */
+    public function getVisibleMainAccountID(int $userID): ?int
+    {
+        return ACCOUNT_SWITCHER_ENABLE_MAIN_ACCOUNT ? $this->getMainAccountID($userID) : null;
     }
 
     /**
@@ -493,7 +519,8 @@ final class LinkedAccountHandler extends SingletonFactory
     }
 
     /**
-     * Returns the number of unread notifications and conversations of each account.
+     * Returns the number of unread notifications and conversations of each account,
+     * or zero if they should not be shown.
      *
      * @param int[] $userIDs
      * @return array<int, array{notifications: int, conversations: int}>
@@ -504,7 +531,7 @@ final class LinkedAccountHandler extends SingletonFactory
         foreach ($userIDs as $userID) {
             $counts[$userID] = ['notifications' => 0, 'conversations' => 0];
         }
-        if ($userIDs === []) {
+        if ($userIDs === [] || !ACCOUNT_SWITCHER_ENABLE_UNREAD) {
             return $counts;
         }
 

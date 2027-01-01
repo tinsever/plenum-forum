@@ -18,6 +18,31 @@
 				<optiontype>boolean</optiontype>
 				<defaultvalue>1</defaultvalue>
 			</option>
+			<option name="account_switcher_enable_unread">
+				<categoryname>user.accountSwitcher</categoryname>
+				<optiontype>boolean</optiontype>
+				<defaultvalue>1</defaultvalue>
+			</option>
+			<option name="account_switcher_enable_write_as">
+				<categoryname>user.accountSwitcher</categoryname>
+				<optiontype>boolean</optiontype>
+				<defaultvalue>1</defaultvalue>
+			</option>
+			<option name="account_switcher_enable_create">
+				<categoryname>user.accountSwitcher</categoryname>
+				<optiontype>boolean</optiontype>
+				<defaultvalue>1</defaultvalue>
+			</option>
+			<option name="account_switcher_enable_main_account">
+				<categoryname>user.accountSwitcher</categoryname>
+				<optiontype>boolean</optiontype>
+				<defaultvalue>1</defaultvalue>
+			</option>
+			<option name="account_switcher_enable_sorting">
+				<categoryname>user.accountSwitcher</categoryname>
+				<optiontype>boolean</optiontype>
+				<defaultvalue>1</defaultvalue>
+			</option>
 			<option name="account_switcher_max_accounts">
 				<categoryname>user.accountSwitcher</categoryname>
 				<optiontype>integer</optiontype>

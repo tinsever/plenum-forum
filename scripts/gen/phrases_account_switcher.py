@@ -105,6 +105,31 @@ PHRASES = {
         'Shows a search field above the linked accounts in the account switcher.',
         'Zeigt im Account-Wechsler ein Suchfeld über den verknüpften Accounts an.',
     ),
+    'wcf.acp.option.account_switcher_enable_unread': ('Show unread items of linked accounts', 'Ungelesenes verknüpfter Accounts anzeigen'),
+    'wcf.acp.option.account_switcher_enable_unread.description': (
+        'Shows the number of unread notifications and conversations of the other accounts.',
+        'Zeigt die Anzahl ungelesener Benachrichtigungen und Konversationen der anderen Accounts an.',
+    ),
+    'wcf.acp.option.account_switcher_enable_write_as': ('Enable “Write as”', '„Schreiben als“ aktivieren'),
+    'wcf.acp.option.account_switcher_enable_write_as.description': (
+        'Users can reply and start threads in the forum with a linked account without switching to it.',
+        'Benutzer können im Forum mit einem verknüpften Account antworten und Themen erstellen, ohne zu ihm zu wechseln.',
+    ),
+    'wcf.acp.option.account_switcher_enable_create': ('Enable creation of linked accounts', 'Anlegen verknüpfter Accounts aktivieren'),
+    'wcf.acp.option.account_switcher_enable_create.description': (
+        'New accounts are linked and activated immediately, without confirming the email address. Users also need the permission “Can create linked accounts”.',
+        'Neue Accounts sind sofort verknüpft und aktiviert, ohne Bestätigung der E-Mail-Adresse. Benutzer benötigen zusätzlich die Berechtigung „Kann verknüpfte Accounts anlegen“.',
+    ),
+    'wcf.acp.option.account_switcher_enable_main_account': ('Enable main account', 'Hauptaccount aktivieren'),
+    'wcf.acp.option.account_switcher_enable_main_account.description': (
+        'Users can mark one of their linked accounts as the main account.',
+        'Benutzer können einen ihrer verknüpften Accounts als Hauptaccount festlegen.',
+    ),
+    'wcf.acp.option.account_switcher_enable_sorting': ('Enable sorting of linked accounts', 'Sortieren verknüpfter Accounts aktivieren'),
+    'wcf.acp.option.account_switcher_enable_sorting.description': (
+        'Users can change the order of their linked accounts. An existing order is kept if this is disabled.',
+        'Benutzer können die Reihenfolge ihrer verknüpften Accounts ändern. Eine bestehende Reihenfolge bleibt beim Deaktivieren erhalten.',
+    ),
     'wcf.acp.option.account_switcher_max_accounts': ('Maximum linked accounts', 'Maximale Anzahl verknüpfter Accounts'),
     'wcf.acp.option.account_switcher_max_accounts.description': (
         'Maximum number of accounts that can be linked with each other, <kbd>0</kbd> removes the limit.',

@@ -24,7 +24,7 @@ final class GetShowOrder implements IController
     #[\Override]
     public function __invoke(ServerRequestInterface $request, array $variables): ResponseInterface
     {
-        if (!LinkedAccountHandler::getInstance()->isAvailable()) {
+        if (!LinkedAccountHandler::getInstance()->canSort()) {
             throw new PermissionDeniedException();
         }
 
