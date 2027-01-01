@@ -5,7 +5,6 @@ namespace wcf\page;
 use wcf\system\user\LinkedAccountHandler;
 use wcf\data\user\UserProfile;
 use wcf\page\AbstractPage;
-use wcf\system\cache\runtime\UserProfileRuntimeCache;
 use wcf\system\menu\user\UserMenu;
 use wcf\system\request\LinkHandler;
 use wcf\system\user\authentication\TReauthenticationCheck;
@@ -48,14 +47,22 @@ final class AccountSwitcherPage extends AbstractPage
      */
     private array $unreadCounts = [];
 
+    /**
+     * Name of the dialog that is opened with the page.
+     */
+    private string $openDialog = '';
+
     #[\Override]
     public function readParameters()
     {
         parent::readParameters();
 
-        // Linking an account requires the password of the active account.
-        if (isset($_GET['link']) && LinkedAccountHandler::getInstance()->isAvailable()) {
-            $this->requestReauthentication($this->getLinkDialogUrl());
+        // Adding an account requires the password of the active account.
+        foreach (['link', 'create'] as $dialog) {
+            if (isset($_GET[$dialog]) && LinkedAccountHandler::getInstance()->isAvailable()) {
+                $this->openDialog = $dialog;
+                $this->requestReauthentication($this->getDialogUrl($dialog));
+            }
         }
     }
 
@@ -67,9 +74,11 @@ final class AccountSwitcherPage extends AbstractPage
         $handler = LinkedAccountHandler::getInstance();
         $userID = WCF::getUser()->userID;
 
-        $this->accounts = $handler->getLinkedAccounts($userID);
+        if ($handler->getGroupUserIDs($userID) !== []) {
+            $this->accounts = $handler->getAccounts($userID);
+        }
         $userIDs = \array_map(static fn(UserProfile $account) => $account->userID, $this->accounts);
-        $this->linkTimes = $handler->getLinkTimes([$userID, ...$userIDs]);
+        $this->linkTimes = $handler->getLinkTimes($userIDs);
         $this->unreadCounts = $handler->getUnreadCounts($userIDs);
     }
 
@@ -79,30 +88,37 @@ final class AccountSwitcherPage extends AbstractPage
         parent::assignVariables();
 
         $handler = LinkedAccountHandler::getInstance();
-        $limit = ACCOUNT_SWITCHER_MAX_ACCOUNTS;
+        $userID = WCF::getUser()->userID;
         $isAvailable = $handler->isAvailable();
+        $isLimitReached = $handler->isLimitReached($userID);
 
         WCF::getTPL()->assign([
             'accounts' => $this->accounts,
-            'activeAccount' => UserProfileRuntimeCache::getInstance()->getObject(WCF::getUser()->userID),
+            'mainAccountID' => $handler->getMainAccountID($userID),
             'linkTimes' => $this->linkTimes,
             'unreadCounts' => $this->unreadCounts,
             'isAvailable' => $isAvailable,
-            'canLink' => $isAvailable && (!$limit || \count($this->accounts) + 1 < $limit),
+            'isLimitReached' => $isLimitReached,
+            'canLink' => $isAvailable && !$isLimitReached,
+            'canCreate' => $handler->canCreateAccounts() && !$isLimitReached,
             'needsReauthentication' => WCF::getSession()->needsReauthentication(),
-            'reauthenticationLink' => LinkHandler::getInstance()->getLink('Reauthentication', [
-                'url' => $this->getLinkDialogUrl(),
-            ]),
-            'openLinkDialog' => isset($_GET['link']),
+            'linkReauthenticationLink' => $this->getReauthenticationLink('link'),
+            'createReauthenticationLink' => $this->getReauthenticationLink('create'),
+            'openDialog' => $this->openDialog,
         ]);
     }
 
     /**
-     * Returns the url of this page that opens the link dialog.
+     * Returns the url of this page that opens the given dialog.
      */
-    private function getLinkDialogUrl(): string
+    private function getDialogUrl(string $dialog): string
     {
-        return LinkHandler::getInstance()->getControllerLink(static::class, [], 'link=1');
+        return LinkHandler::getInstance()->getControllerLink(static::class, [], $dialog . '=1');
+    }
+
+    private function getReauthenticationLink(string $dialog): string
+    {
+        return LinkHandler::getInstance()->getLink('Reauthentication', ['url' => $this->getDialogUrl($dialog)]);
     }
 
     #[\Override]

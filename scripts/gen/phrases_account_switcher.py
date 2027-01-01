@@ -3,6 +3,18 @@
 PHRASES = {
     'wcf.accountSwitcher.title': ('Switch Account', 'Account wechseln'),
     'wcf.accountSwitcher.link': ('Link Account', 'Account verknüpfen'),
+    'wcf.accountSwitcher.create': ('Create Account', 'Neuen Account anlegen'),
+    'wcf.accountSwitcher.create.success': (
+        'The account “{$target->username}” has been created and linked.',
+        'Der Account „{$target->username}“ wurde angelegt und verknüpft.',
+    ),
+    'wcf.accountSwitcher.create.error.dailyLimit': (
+        'Too many accounts have been created today, please try again tomorrow.',
+        'Heute wurden bereits zu viele Accounts angelegt, bitte versuchen Sie es morgen erneut.',
+    ),
+    'wcf.accountSwitcher.writeAs': ('Write as', 'Schreiben als'),
+    'wcf.accountSwitcher.mainAccount': ('Main Account', 'Hauptaccount'),
+    'wcf.accountSwitcher.setMainAccount': ('Set as Main Account', 'Als Hauptaccount festlegen'),
     'wcf.accountSwitcher.manage': ('Manage Linked Accounts', 'Verknüpfte Accounts verwalten'),
     'wcf.accountSwitcher.search.placeholder': ('Enter name', 'Name eingeben'),
     'wcf.accountSwitcher.search.noResults': ('No accounts found.', 'Keine Accounts gefunden.'),
@@ -65,6 +77,10 @@ PHRASES = {
     'wcf.accountSwitcher.switch.error.notLinked': ('This account is not linked with your account.', 'Dieser Account ist nicht mit Ihrem Account verknüpft.'),
     'wcf.accountSwitcher.switch.error.banned': ('This account is banned.', 'Dieser Account ist gesperrt.'),
     'wcf.accountSwitcher.switch.error.notPermitted': ('This account is not allowed to use the account switcher.', 'Dieser Account darf den Account-Wechsler nicht verwenden.'),
+    'wcf.accountSwitcher.switch.error.multifactor': (
+        'This account requires multi-factor authentication, please switch to it first.',
+        'Dieser Account erfordert eine Mehrfaktor-Authentifizierung, bitte wechseln Sie zuerst zu ihm.',
+    ),
     'wcf.accountSwitcher.multifactor.description': (
         'Confirm the switch to this account with its multi-factor authentication. You stay logged in with your current account until then.',
         'Bestätigen Sie den Wechsel zu diesem Account mit dessen Mehrfaktor-Authentifizierung. Bis dahin bleiben Sie mit Ihrem aktuellen Account angemeldet.',
@@ -98,6 +114,14 @@ PHRASES = {
     'wcf.acp.group.option.user.profile.canSwitchAccounts.description': (
         'Allows linking accounts and switching between them. Both accounts need this permission to be linked.',
         'Erlaubt das Verknüpfen von Accounts und das Wechseln zwischen ihnen. Beide Accounts benötigen diese Berechtigung, um verknüpft zu werden.',
+    ),
+    'wcf.acp.group.option.user.profile.canCreateLinkedAccounts': (
+        'Can create linked accounts',
+        'Kann verknüpfte Accounts anlegen',
+    ),
+    'wcf.acp.group.option.user.profile.canCreateLinkedAccounts.description': (
+        'New accounts are linked and activated immediately, without confirming the email address. Not available if the registration is disabled or requires the approval of an administrator.',
+        'Neue Accounts sind sofort verknüpft und aktiviert, ohne Bestätigung der E-Mail-Adresse. Nicht verfügbar, wenn die Registrierung deaktiviert ist oder von einem Administrator freigeschaltet werden muss.',
     ),
 }
 

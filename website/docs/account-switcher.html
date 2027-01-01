@@ -38,7 +38,7 @@
     <p>Mit dem Account Switcher verknüpfen Mitglieder mehrere Benutzerkonten und wechseln zwischen ihnen, ohne sich neu anzumelden. In der deutschen Oberfläche heißt er „Account-Wechsler“. Er ist ein eigenes Paket und läuft auch ohne Plenum.</p>
     <figure class="shot">
       <img class="hell" src="../img/konten-light.webp" alt="Menü mit drei verknüpften Benutzerkonten" loading="lazy" width="840" height="668">
-      <img class="dunkel" src="../img/konten-dark.webp" alt="Menü mit drei verknüpften Benutzerkonten im dunklen Farbschema" loading="lazy" width="840" height="668">
+      <img class="dunkel" src="../img/konten-dark.webp" alt="Menü mit drei verknüpften Benutzerkonten im dunklen Farbschema" loading="lazy" width="840" height="672">
     </figure>
 
     <h2 id="installation">Installieren</h2>
@@ -50,9 +50,30 @@
       <li>Wählen Sie „Account verknüpfen“. Eventuell müssen Sie zuerst Ihr eigenes Kennwort noch einmal eingeben.</li>
       <li>Geben Sie Benutzername oder E-Mail-Adresse und das Kennwort des anderen Kontos ein.</li>
     </ol>
-    <p>Danach wechseln Sie über dasselbe Symbol. Die Zahl daran zählt ungelesene Benachrichtigungen und Konversationen Ihrer anderen Konten.</p>
+    <p>Danach wechseln Sie über dasselbe Symbol. Die Zahl daran zählt ungelesene Benachrichtigungen und Konversationen Ihrer anderen Konten. Im Menü steht sie auch neben jedem Konto. Ein Klick darauf wechselt das Konto und öffnet die ungelesenen Einträge.</p>
     <p>Verknüpfungen gelten für die ganze Gruppe. Ist A mit B verknüpft und B mit C, erreicht A auch C. Verknüpfen Sie deshalb nur Konten, die alle Ihnen gehören. Ändern Sie das Kennwort eines Kontos, werden dessen Verknüpfungen entfernt.</p>
     <p>Eine Verknüpfung lösen Sie auf der Seite „Verknüpfte Accounts“ mit „Verknüpfung entfernen“. Die übrigen Konten bleiben miteinander verbunden.</p>
+
+    <h2 id="anlegen">Neues Konto anlegen</h2>
+    <p>Auf der Seite „Verknüpfte Accounts“ legen Sie mit „Neuen Account anlegen“ ein weiteres Konto an. Es ist sofort verknüpft und muss seine E-Mail-Adresse nicht bestätigen. Jedes Konto braucht eine eigene E-Mail-Adresse. Die Funktion fehlt, wenn die Registrierung abgeschaltet ist oder ein Administrator neue Konten freischalten muss.</p>
+    <figure class="shot">
+      <img class="hell" src="../img/konto-anlegen-light.webp" alt="Dialog „Neuen Account anlegen“ mit Benutzername, E-Mail-Adresse und Kennwort" loading="lazy" width="1064" height="806">
+      <img class="dunkel" src="../img/konto-anlegen-dark.webp" alt="Dialog „Neuen Account anlegen“ mit Benutzername, E-Mail-Adresse und Kennwort im dunklen Farbschema" loading="lazy" width="1064" height="810">
+    </figure>
+
+    <h2 id="reihenfolge">Hauptaccount und Reihenfolge</h2>
+    <p>Mit „Als Hauptaccount festlegen“ markieren Sie eines Ihrer Konten. Es rückt dabei an die erste Stelle. Die Reihenfolge ändern Sie mit „Reihenfolge bearbeiten“. Beides gilt für alle verknüpften Konten.</p>
+    <figure class="shot">
+      <img class="hell" src="../img/konten-verwalten-light.webp" alt="Seite „Verknüpfte Accounts“ mit Hauptaccount und zwei weiteren Konten" loading="lazy" width="1504" height="1412">
+      <img class="dunkel" src="../img/konten-verwalten-dark.webp" alt="Seite „Verknüpfte Accounts“ mit Hauptaccount und zwei weiteren Konten im dunklen Farbschema" loading="lazy" width="1504" height="1412">
+    </figure>
+
+    <h2 id="schreiben-als">Schreiben als</h2>
+    <p>Ist Plenum installiert, steht beim Antworten und beim Erstellen eines Themas die Auswahl „Schreiben als“. Der Beitrag erscheint unter dem gewählten Konto, Sie bleiben im bisherigen angemeldet. Es gelten die Rechte und Grenzen des gewählten Kontos. Konten ohne Schreibrecht im Forum und Konten mit Mehrfaktor-Authentifizierung stehen nicht zur Auswahl.</p>
+    <figure class="shot">
+      <img class="hell" src="../img/schreiben-als-light.webp" alt="Auswahl „Schreiben als“ mit drei Benutzerkonten über dem Editor" loading="lazy" width="2116" height="772">
+      <img class="dunkel" src="../img/schreiben-als-dark.webp" alt="Auswahl „Schreiben als“ mit drei Benutzerkonten über dem Editor im dunklen Farbschema" loading="lazy" width="2116" height="772">
+    </figure>
 
     <h2 id="sicherheit">Mehrfaktor-Authentifizierung und Sperren</h2>
     <p>Ist ein Konto mit Mehrfaktor-Authentifizierung geschützt, fragt der Account-Wechsler sie vor dem Verknüpfen und vor jedem Wechsel ab. Bis zur Bestätigung bleiben Sie im bisherigen Konto angemeldet. Gesperrte Konten lassen sich weder verknüpfen noch per Wechsel öffnen.</p>
@@ -60,6 +81,7 @@
     <h2 id="einstellungen">Einstellungen und Recht</h2>
     <p>Unter Konfiguration › Optionen › Benutzer › Account-Wechsler stehen zwei Optionen. „Namenssuche aktivieren“ blendet das Suchfeld im Menü ein und ist eingeschaltet. „Maximale Anzahl verknüpfter Accounts“ steht auf 20 und zählt alle Konten einer Gruppe. 0 hebt die Grenze auf.</p>
     <p>Wer den Account-Wechsler benutzen darf, legt das Recht „Kann den Account-Wechsler verwenden“ fest. Es steht in der Benutzergruppe unter Allgemeine Rechte › Benutzerprofile. Registrierte Benutzer haben es nach der Installation. Zum Verknüpfen brauchen es beide Konten. Verknüpfungen lösen kann man auch ohne das Recht.</p>
+    <p>Ein zweites Recht, „Kann verknüpfte Accounts anlegen“, erlaubt das Anlegen neuer Konten. Registrierte Benutzer haben auch dieses Recht nach der Installation.</p>
     <p>Ganz abschalten können Sie ihn unter Konfiguration › Optionen › Module › Benutzer.</p>
 
     <h2 id="beta2">Umstieg von Forum 1.0.0 Beta 2 oder älter</h2>

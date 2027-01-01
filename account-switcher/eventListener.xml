@@ -7,5 +7,29 @@
 			<listenerclassname>wcf\system\event\listener\AccountSwitcherPasswordListener</listenerclassname>
 			<environment>all</environment>
 		</eventlistener>
+		<eventlistener name="accountSwitcherThreadPage">
+			<eventclassname>forum\page\ThreadPage</eventclassname>
+			<eventname>assignVariables</eventname>
+			<listenerclassname>wcf\system\event\listener\AccountSwitcherThreadPageListener</listenerclassname>
+			<environment>user</environment>
+		</eventlistener>
+		<eventlistener name="accountSwitcherThreadAddForm">
+			<eventclassname>forum\form\ThreadAddForm</eventclassname>
+			<eventname>readParameters,createForm,save,readData</eventname>
+			<listenerclassname>wcf\system\event\listener\AccountSwitcherThreadAddFormListener</listenerclassname>
+			<environment>user</environment>
+		</eventlistener>
+		<eventlistener name="accountSwitcherQuickReply">
+			<eventclassname>forum\data\post\PostAction</eventclassname>
+			<eventname>initializeAction,afterQuickReply,finalizeAction</eventname>
+			<listenerclassname>wcf\system\event\listener\AccountSwitcherQuickReplyListener</listenerclassname>
+			<environment>user</environment>
+		</eventlistener>
+		<eventlistener name="accountSwitcherQuickReplyMessage">
+			<eventclassname>wcf\system\message\QuickReplyManager</eventclassname>
+			<eventname>createMessage</eventname>
+			<listenerclassname>wcf\system\event\listener\AccountSwitcherQuickReplyListener</listenerclassname>
+			<environment>user</environment>
+		</eventlistener>
 	</import>
 </data>

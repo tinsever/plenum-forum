@@ -12,6 +12,7 @@ use forum\system\thread\ThreadVisitHandler;
 use wcf\data\CollectionDatabaseObject;
 use wcf\data\IPopoverObject;
 use wcf\data\label\Label;
+use wcf\data\user\User;
 use wcf\data\user\UserProfile;
 use wcf\system\request\LinkHandler;
 use wcf\system\WCF;
@@ -191,35 +192,37 @@ class Thread extends CollectionDatabaseObject implements IPopoverObject
         return \intval(\ceil(($this->replies + 1) / $postsPerPage));
     }
 
-    public function getPermission(string $permission): bool
+    public function getPermission(string $permission, ?User $user = null): bool
     {
-        return $this->getBoard()->getPermission($permission);
+        return $this->getBoard()->getPermission($permission, $user);
     }
 
-    public function isOwner(): bool
+    public function isOwner(?User $user = null): bool
     {
-        return WCF::getUser()->userID && $this->userID == WCF::getUser()->userID;
+        $user ??= WCF::getUser();
+
+        return $user->userID && $this->userID == $user->userID;
     }
 
     /**
-     * Returns true if the active user may read this thread.
+     * Returns true if the active user or the given user may read this thread.
      */
-    public function canRead(): bool
+    public function canRead(?User $user = null): bool
     {
         $board = $this->getBoard();
-        if (!$board->canReadThreads()) {
+        if (!$board->canReadThreads($user)) {
             return false;
         }
 
-        if ($this->isDeleted && !$this->getPermission('canReadDeletedThread')) {
+        if ($this->isDeleted && !$this->getPermission('canReadDeletedThread', $user)) {
             return false;
         }
 
-        if ($this->isDisabled && !$this->getPermission('canEnableThread') && !$this->isOwner()) {
+        if ($this->isDisabled && !$this->getPermission('canEnableThread', $user) && !$this->isOwner($user)) {
             return false;
         }
 
-        if ($board->isPrivate && !$board->canReadPrivateThreads() && !$this->isOwner()) {
+        if ($board->isPrivate && !$board->canReadPrivateThreads($user) && !$this->isOwner($user)) {
             return false;
         }
 
@@ -227,34 +230,34 @@ class Thread extends CollectionDatabaseObject implements IPopoverObject
         if ($this->isLink()) {
             $target = ThreadRuntimeCache::getInstance()->getObject($this->movedThreadID);
 
-            return $target !== null && $target->canRead();
+            return $target !== null && $target->canRead($user);
         }
 
         return true;
     }
 
     /**
-     * Returns true if the active user may write a reply.
+     * Returns true if the active user or the given user may write a reply.
      */
-    public function canReply(): bool
+    public function canReply(?User $user = null): bool
     {
-        if (!$this->canRead() || $this->isDeleted || $this->isLink()) {
+        if (!$this->canRead($user) || $this->isDeleted || $this->isLink()) {
             return false;
         }
 
-        if ($this->isDisabled && !$this->getPermission('canEnableThread')) {
+        if ($this->isDisabled && !$this->getPermission('canEnableThread', $user)) {
             return false;
         }
 
-        if (($this->isClosed || $this->getBoard()->isClosed) && !$this->getPermission('canReplyClosedThread')) {
+        if (($this->isClosed || $this->getBoard()->isClosed) && !$this->getPermission('canReplyClosedThread', $user)) {
             return false;
         }
 
-        if ($this->getPermission('canReplyThread')) {
+        if ($this->getPermission('canReplyThread', $user)) {
             return true;
         }
 
-        return $this->isOwner() && $this->getPermission('canReplyOwnThread');
+        return $this->isOwner($user) && $this->getPermission('canReplyOwnThread', $user);
     }
 
     /**

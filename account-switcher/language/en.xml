@@ -3,6 +3,9 @@
 	<category name="wcf.accountSwitcher">
 		<item name="wcf.accountSwitcher.active"><![CDATA[Current Account]]></item>
 		<item name="wcf.accountSwitcher.banned"><![CDATA[Banned]]></item>
+		<item name="wcf.accountSwitcher.create"><![CDATA[Create Account]]></item>
+		<item name="wcf.accountSwitcher.create.error.dailyLimit"><![CDATA[Too many accounts have been created today, please try again tomorrow.]]></item>
+		<item name="wcf.accountSwitcher.create.success"><![CDATA[The account “{$target->username}” has been created and linked.]]></item>
 		<item name="wcf.accountSwitcher.description"><![CDATA[Linked accounts let you switch between your accounts without logging in again.]]></item>
 		<item name="wcf.accountSwitcher.link"><![CDATA[Link Account]]></item>
 		<item name="wcf.accountSwitcher.link.error.alreadyLinked"><![CDATA[This account is already linked.]]></item>
@@ -15,6 +18,7 @@
 		<item name="wcf.accountSwitcher.link.success"><![CDATA[The account “{$target->username}” has been linked.]]></item>
 		<item name="wcf.accountSwitcher.link.username.description"><![CDATA[Username or email address of the account you want to link with this account.]]></item>
 		<item name="wcf.accountSwitcher.linkedSince"><![CDATA[Linked: {time time=$time}]]></item>
+		<item name="wcf.accountSwitcher.mainAccount"><![CDATA[Main Account]]></item>
 		<item name="wcf.accountSwitcher.manage"><![CDATA[Manage Linked Accounts]]></item>
 		<item name="wcf.accountSwitcher.multifactor.description"><![CDATA[Confirm the switch to this account with its multi-factor authentication. You stay logged in with your current account until then.]]></item>
 		<item name="wcf.accountSwitcher.multifactor.description.link"><![CDATA[Confirm the link with this account with its multi-factor authentication.]]></item>
@@ -24,8 +28,10 @@
 		<item name="wcf.accountSwitcher.notAvailable"><![CDATA[You are not allowed to use the account switcher, but you can still remove existing links.]]></item>
 		<item name="wcf.accountSwitcher.search.noResults"><![CDATA[No accounts found.]]></item>
 		<item name="wcf.accountSwitcher.search.placeholder"><![CDATA[Enter name]]></item>
+		<item name="wcf.accountSwitcher.setMainAccount"><![CDATA[Set as Main Account]]></item>
 		<item name="wcf.accountSwitcher.switch"><![CDATA[Switch]]></item>
 		<item name="wcf.accountSwitcher.switch.error.banned"><![CDATA[This account is banned.]]></item>
+		<item name="wcf.accountSwitcher.switch.error.multifactor"><![CDATA[This account requires multi-factor authentication, please switch to it first.]]></item>
 		<item name="wcf.accountSwitcher.switch.error.notLinked"><![CDATA[This account is not linked with your account.]]></item>
 		<item name="wcf.accountSwitcher.switch.error.notPermitted"><![CDATA[This account is not allowed to use the account switcher.]]></item>
 		<item name="wcf.accountSwitcher.title"><![CDATA[Switch Account]]></item>
@@ -35,8 +41,11 @@
 		<item name="wcf.accountSwitcher.unlink.self.confirm"><![CDATA[Do you really want to remove this account from your linked accounts? The other accounts stay linked with each other.]]></item>
 		<item name="wcf.accountSwitcher.unreadConversations"><![CDATA[{#$count} unread conversation{if $count != 1}s{/if}]]></item>
 		<item name="wcf.accountSwitcher.unreadNotifications"><![CDATA[{#$count} unread notification{if $count != 1}s{/if}]]></item>
+		<item name="wcf.accountSwitcher.writeAs"><![CDATA[Write as]]></item>
 	</category>
 	<category name="wcf.acp.group">
+		<item name="wcf.acp.group.option.user.profile.canCreateLinkedAccounts"><![CDATA[Can create linked accounts]]></item>
+		<item name="wcf.acp.group.option.user.profile.canCreateLinkedAccounts.description"><![CDATA[New accounts are linked and activated immediately, without confirming the email address. Not available if the registration is disabled or requires the approval of an administrator.]]></item>
 		<item name="wcf.acp.group.option.user.profile.canSwitchAccounts"><![CDATA[Can use the account switcher]]></item>
 		<item name="wcf.acp.group.option.user.profile.canSwitchAccounts.description"><![CDATA[Allows linking accounts and switching between them. Both accounts need this permission to be linked.]]></item>
 	</category>

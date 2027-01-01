@@ -1156,8 +1156,11 @@ class PostAction extends AbstractDatabaseObjectAction implements
         FloodControl::getInstance()->registerContent('com.tinsever.forum.post');
 
         // A checked box closes the thread, an unchecked one is not submitted and opens it.
+        // The reply form only shows the box to users who can close the thread.
         $closeThread = !empty($this->parameters['closeThread']);
-        $closeStateChanged = $this->thread->canClose() && $closeThread !== (bool)$this->thread->isClosed;
+        $closeStateChanged = !empty($this->parameters['hasCloseThread'])
+            && $this->thread->canClose()
+            && $closeThread !== (bool)$this->thread->isClosed;
         if ($closeStateChanged) {
             (new ThreadAction([$this->thread], $closeThread ? 'close' : 'open'))->executeAction();
         }

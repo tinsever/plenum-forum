@@ -3,6 +3,9 @@
 	<category name="wcf.accountSwitcher">
 		<item name="wcf.accountSwitcher.active"><![CDATA[Aktueller Account]]></item>
 		<item name="wcf.accountSwitcher.banned"><![CDATA[Gesperrt]]></item>
+		<item name="wcf.accountSwitcher.create"><![CDATA[Neuen Account anlegen]]></item>
+		<item name="wcf.accountSwitcher.create.error.dailyLimit"><![CDATA[Heute wurden bereits zu viele Accounts angelegt, bitte versuchen Sie es morgen erneut.]]></item>
+		<item name="wcf.accountSwitcher.create.success"><![CDATA[Der Account „{$target->username}“ wurde angelegt und verknüpft.]]></item>
 		<item name="wcf.accountSwitcher.description"><![CDATA[Mit verknüpften Accounts können Sie zwischen Ihren Accounts wechseln, ohne sich erneut anzumelden.]]></item>
 		<item name="wcf.accountSwitcher.link"><![CDATA[Account verknüpfen]]></item>
 		<item name="wcf.accountSwitcher.link.error.alreadyLinked"><![CDATA[Dieser Account ist bereits verknüpft.]]></item>
@@ -15,6 +18,7 @@
 		<item name="wcf.accountSwitcher.link.success"><![CDATA[Der Account „{$target->username}“ wurde verknüpft.]]></item>
 		<item name="wcf.accountSwitcher.link.username.description"><![CDATA[Benutzername oder E-Mail-Adresse des Accounts, den Sie mit diesem Account verknüpfen möchten.]]></item>
 		<item name="wcf.accountSwitcher.linkedSince"><![CDATA[Verknüpft: {time time=$time}]]></item>
+		<item name="wcf.accountSwitcher.mainAccount"><![CDATA[Hauptaccount]]></item>
 		<item name="wcf.accountSwitcher.manage"><![CDATA[Verknüpfte Accounts verwalten]]></item>
 		<item name="wcf.accountSwitcher.multifactor.description"><![CDATA[Bestätigen Sie den Wechsel zu diesem Account mit dessen Mehrfaktor-Authentifizierung. Bis dahin bleiben Sie mit Ihrem aktuellen Account angemeldet.]]></item>
 		<item name="wcf.accountSwitcher.multifactor.description.link"><![CDATA[Bestätigen Sie die Verknüpfung mit diesem Account mit dessen Mehrfaktor-Authentifizierung.]]></item>
@@ -24,8 +28,10 @@
 		<item name="wcf.accountSwitcher.notAvailable"><![CDATA[Sie dürfen den Account-Wechsler nicht verwenden, können bestehende Verknüpfungen aber weiterhin entfernen.]]></item>
 		<item name="wcf.accountSwitcher.search.noResults"><![CDATA[Keine Accounts gefunden.]]></item>
 		<item name="wcf.accountSwitcher.search.placeholder"><![CDATA[Name eingeben]]></item>
+		<item name="wcf.accountSwitcher.setMainAccount"><![CDATA[Als Hauptaccount festlegen]]></item>
 		<item name="wcf.accountSwitcher.switch"><![CDATA[Wechseln]]></item>
 		<item name="wcf.accountSwitcher.switch.error.banned"><![CDATA[Dieser Account ist gesperrt.]]></item>
+		<item name="wcf.accountSwitcher.switch.error.multifactor"><![CDATA[Dieser Account erfordert eine Mehrfaktor-Authentifizierung, bitte wechseln Sie zuerst zu ihm.]]></item>
 		<item name="wcf.accountSwitcher.switch.error.notLinked"><![CDATA[Dieser Account ist nicht mit Ihrem Account verknüpft.]]></item>
 		<item name="wcf.accountSwitcher.switch.error.notPermitted"><![CDATA[Dieser Account darf den Account-Wechsler nicht verwenden.]]></item>
 		<item name="wcf.accountSwitcher.title"><![CDATA[Account wechseln]]></item>
@@ -35,8 +41,11 @@
 		<item name="wcf.accountSwitcher.unlink.self.confirm"><![CDATA[Möchten Sie diesen Account wirklich aus Ihren verknüpften Accounts entfernen? Die übrigen Accounts bleiben miteinander verknüpft.]]></item>
 		<item name="wcf.accountSwitcher.unreadConversations"><![CDATA[{#$count} ungelesene Konversation{if $count != 1}en{/if}]]></item>
 		<item name="wcf.accountSwitcher.unreadNotifications"><![CDATA[{#$count} ungelesene Benachrichtigung{if $count != 1}en{/if}]]></item>
+		<item name="wcf.accountSwitcher.writeAs"><![CDATA[Schreiben als]]></item>
 	</category>
 	<category name="wcf.acp.group">
+		<item name="wcf.acp.group.option.user.profile.canCreateLinkedAccounts"><![CDATA[Kann verknüpfte Accounts anlegen]]></item>
+		<item name="wcf.acp.group.option.user.profile.canCreateLinkedAccounts.description"><![CDATA[Neue Accounts sind sofort verknüpft und aktiviert, ohne Bestätigung der E-Mail-Adresse. Nicht verfügbar, wenn die Registrierung deaktiviert ist oder von einem Administrator freigeschaltet werden muss.]]></item>
 		<item name="wcf.acp.group.option.user.profile.canSwitchAccounts"><![CDATA[Kann den Account-Wechsler verwenden]]></item>
 		<item name="wcf.acp.group.option.user.profile.canSwitchAccounts.description"><![CDATA[Erlaubt das Verknüpfen von Accounts und das Wechseln zwischen ihnen. Beide Accounts benötigen diese Berechtigung, um verknüpft zu werden.]]></item>
 	</category>

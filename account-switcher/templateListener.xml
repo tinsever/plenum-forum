@@ -7,5 +7,11 @@
 			<eventname>menuItems</eventname>
 			<templatecode><![CDATA[{include file='__userPanelAccountSwitcher'}]]></templatecode>
 		</templatelistener>
+		<templatelistener name="accountSwitcherQuickReply">
+			<environment>user</environment>
+			<templatename>threadQuickReply</templatename>
+			<eventname>beforeWysiwyg</eventname>
+			<templatecode><![CDATA[{if $accountSwitcherWriteAsAccounts|isset}{include file='__accountSwitcherWriteAs' application='wcf' accounts=$accountSwitcherWriteAsAccounts selectedUserID=$__wcf->user->userID}{/if}]]></templatecode>
+		</templatelistener>
 	</import>
 </data>

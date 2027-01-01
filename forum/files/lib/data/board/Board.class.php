@@ -240,19 +240,19 @@ class Board extends DatabaseObject implements ITitledLinkObject
     }
 
     /**
-     * Returns true if the active user may start a new thread in this board.
+     * Returns true if the active user or the given user may start a new thread in this board.
      */
-    public function canStartThread(): bool
+    public function canStartThread(?User $user = null): bool
     {
-        if (!$this->isBoard() || !$this->canEnter()) {
+        if (!$this->isBoard() || !$this->canEnter($user)) {
             return false;
         }
 
-        if ($this->isClosed && !$this->getPermission('canReplyClosedThread')) {
+        if ($this->isClosed && !$this->getPermission('canReplyClosedThread', $user)) {
             return false;
         }
 
-        return $this->getPermission('canStartThread');
+        return $this->getPermission('canStartThread', $user);
     }
 
     /**
@@ -266,9 +266,9 @@ class Board extends DatabaseObject implements ITitledLinkObject
     /**
      * Returns true if the active user may see threads of other users in a private board.
      */
-    public function canReadPrivateThreads(): bool
+    public function canReadPrivateThreads(?User $user = null): bool
     {
-        return !$this->isPrivate || $this->getPermission('canReadPrivateThread');
+        return !$this->isPrivate || $this->getPermission('canReadPrivateThread', $user);
     }
 
     public function isIgnored(): bool

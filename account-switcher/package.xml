@@ -5,8 +5,8 @@
 		<packagename language="de">Account-Wechsler</packagename>
 		<packagedescription>Link user accounts and switch between them without logging in again.</packagedescription>
 		<packagedescription language="de">Verknüpft Benutzerkonten und wechselt zwischen ihnen, ohne sich neu anzumelden.</packagedescription>
-		<version>1.0.0 Beta 4</version>
-		<date>2026-12-31</date>
+		<version>1.0.0 Beta 5</version>
+		<date>2027-01-01</date>
 		<license><![CDATA[LGPL-2.1 <https://opensource.org/licenses/lgpl-license.php>]]></license>
 	</packageinformation>
 
@@ -29,6 +29,7 @@
 		<instruction type="template">templates.tar</instruction>
 		<instruction type="language" />
 		<instruction type="coreObject" />
+		<instruction type="objectType" />
 		<instruction type="option" />
 		<instruction type="userGroupOption" />
 		<instruction type="page" />
@@ -44,6 +45,7 @@
 		<instruction type="template">templates.tar</instruction>
 		<instruction type="language" />
 		<instruction type="coreObject" />
+		<instruction type="objectType" />
 		<instruction type="option" />
 		<instruction type="userGroupOption" />
 		<instruction type="page" />

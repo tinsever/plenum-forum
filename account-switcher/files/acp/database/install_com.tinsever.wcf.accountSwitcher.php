@@ -4,11 +4,13 @@
  * Database tables of the account switcher.
  *
  * Linked accounts form a group: every account belongs to at most one group,
- * all members of a group can switch to each other.
+ * all members of a group can switch to each other. The order and the main
+ * account are shared by the whole group.
  *
  * @license GNU Lesser General Public License <http://opensource.org/licenses/lgpl-license.php>
  */
 
+use wcf\system\database\table\column\DefaultFalseBooleanDatabaseTableColumn;
 use wcf\system\database\table\column\NotNullInt10DatabaseTableColumn;
 use wcf\system\database\table\column\ObjectIdDatabaseTableColumn;
 use wcf\system\database\table\DatabaseTable;
@@ -32,6 +34,9 @@ return [
             NotNullInt10DatabaseTableColumn::create('userID'),
             NotNullInt10DatabaseTableColumn::create('groupID'),
             NotNullInt10DatabaseTableColumn::create('time'),
+            NotNullInt10DatabaseTableColumn::create('showOrder')
+                ->defaultValue(0),
+            DefaultFalseBooleanDatabaseTableColumn::create('isMainAccount'),
         ])
         ->indices([
             DatabaseTablePrimaryIndex::create()

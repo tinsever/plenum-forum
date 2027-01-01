@@ -18,17 +18,27 @@
 	padding: 5px 0;
 }
 
+.accountSwitcher__item {
+	align-items: center;
+	display: flex;
+	transition: background-color 0.12s linear;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
 .accountSwitcher__switch {
 	align-items: center;
 	color: inherit;
 	column-gap: 12px;
 	display: grid;
-	grid-template-areas: "avatar details meta";
-	grid-template-columns: 48px minmax(0, 1fr) auto;
+	flex: 1 1 auto;
+	grid-template-areas: "avatar details";
+	grid-template-columns: 48px minmax(0, 1fr);
+	min-width: 0;
 	padding: 8px 10px;
 	text-align: start;
-	transition: background-color 0.12s linear;
-	width: 100%;
 
 	&:not(:disabled) {
 		cursor: pointer;
@@ -48,8 +58,8 @@
 	opacity: 1;
 }
 
-html:not(.touch) .accountSwitcher__switch:not(:disabled):hover,
-.accountSwitcher__switch:not(:disabled):focus-visible {
+html:not(.touch) .accountSwitcher__item:hover:has(.accountSwitcher__switch:not(:disabled)),
+.accountSwitcher__item:has(.accountSwitcher__switch:not(:disabled):focus-visible) {
 	background-color: var(--wcfUserMenuBackgroundActive);
 	color: var(--wcfUserMenuTextActive);
 }
@@ -92,18 +102,37 @@ html:not(.touch) .accountSwitcher__switch:not(:disabled):hover,
 	align-items: center;
 	color: var(--wcfUserMenuTextDimmed);
 	display: flex;
-	gap: 10px;
-	grid-area: meta;
+	flex: 0 0 auto;
+	gap: 5px;
+
+	&:not(:empty) {
+		padding-inline-end: 10px;
+	}
 
 	@include wcfFontSmall;
 }
 
 .accountSwitcher__counter {
 	align-items: center;
+	border-radius: var(--wcfBorderRadius);
 	color: var(--wcfUserMenuIndicator);
 	display: inline-flex;
 	gap: 4px;
+	min-height: 32px;
+	padding: 0 6px;
 	white-space: nowrap;
+
+	&:not(:disabled) {
+		cursor: pointer;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wcfUserMenuIndicator);
+	}
+}
+
+html:not(.touch) .accountSwitcher__counter:not(:disabled):hover {
+	text-decoration: underline;
 }
 
 .accountSwitcher__empty {
@@ -139,4 +168,32 @@ html:not(.touch) .accountSwitcher__switch:not(:disabled):hover,
 
 .accountSwitcherList__buttons {
 	margin-top: 10px;
+}
+
+.accountSwitcherWriteAs {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px 10px;
+}
+
+.messageQuickReplyContent .accountSwitcherWriteAs {
+	margin-bottom: 10px;
+}
+
+form > .accountSwitcherWriteAs {
+	margin-top: 20px;
+}
+
+.accountSwitcherWriteAs__account,
+.dropdownMenu > li > span.accountSwitcherWriteAs__account {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	min-width: 0;
+
+	img {
+		display: block;
+		flex: 0 0 auto;
+	}
 }

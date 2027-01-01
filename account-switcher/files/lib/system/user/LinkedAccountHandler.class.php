@@ -2,10 +2,14 @@
 
 namespace wcf\system\user;
 
+use wcf\action\NotificationConfirmAction;
 use wcf\form\AccountSwitcherMultifactorForm;
 use wcf\data\user\User;
 use wcf\data\user\UserProfile;
 use wcf\event\user\authentication\UserLoggedIn;
+use wcf\page\ConversationListPage;
+use wcf\page\ConversationPage;
+use wcf\page\NotificationListPage;
 use wcf\system\cache\runtime\UserProfileRuntimeCache;
 use wcf\system\conversation\ConversationHandler;
 use wcf\system\database\util\PreparedStatementConditionBuilder;
@@ -13,6 +17,7 @@ use wcf\system\event\EventHandler;
 use wcf\system\exception\NamedUserException;
 use wcf\system\request\LinkHandler;
 use wcf\system\SingletonFactory;
+use wcf\system\user\authentication\configuration\UserAuthenticationConfigurationFactory;
 use wcf\system\user\storage\UserStorageHandler;
 use wcf\system\WCF;
 use wcf\util\HtmlString;
@@ -41,7 +46,9 @@ final class LinkedAccountHandler extends SingletonFactory
     private const PENDING_AUTHENTICATION_LIFETIME = 10 * 60;
 
     /**
-     * @var array<int, int[]>
+     * Group members of each account, including the account itself.
+     *
+     * @var array<int, array<int, array{showOrder: int, isMainAccount: bool}>>
      */
     private array $groupMembers = [];
 
@@ -56,6 +63,27 @@ final class LinkedAccountHandler extends SingletonFactory
     }
 
     /**
+     * Returns true if the active user may create new accounts. They skip the
+     * confirmation of the email address, but never the approval by an admin.
+     */
+    public function canCreateAccounts(): bool
+    {
+        return $this->isAvailable()
+            && WCF::getSession()->getPermission('user.profile.canCreateLinkedAccounts')
+            && UserAuthenticationConfigurationFactory::getInstance()->getConfigration()->canRegister
+            && !((int)\REGISTER_ACTIVATION_METHOD & User::REGISTER_ACTIVATION_ADMIN);
+    }
+
+    /**
+     * Returns true if no further account can be linked with the given user.
+     */
+    public function isLimitReached(int $userID): bool
+    {
+        return ACCOUNT_SWITCHER_MAX_ACCOUNTS
+            && (\count($this->getGroupUserIDs($userID)) ?: 1) >= ACCOUNT_SWITCHER_MAX_ACCOUNTS;
+    }
+
+    /**
      * Returns the ids of all accounts linked with the given user, including
      * the user themselves. Returns an empty list for unlinked accounts.
      *
@@ -63,23 +91,37 @@ final class LinkedAccountHandler extends SingletonFactory
      */
     public function getGroupUserIDs(int $userID): array
     {
+        return \array_keys($this->getGroupMembers($userID));
+    }
+
+    /**
+     * @return array<int, array{showOrder: int, isMainAccount: bool}>
+     */
+    private function getGroupMembers(int $userID): array
+    {
         if (!isset($this->groupMembers[$userID])) {
-            $sql = "SELECT      other.userID
+            $sql = "SELECT      other.userID, other.showOrder, other.isMainAccount
                     FROM        wcf1_account_switcher_member self
                     INNER JOIN  wcf1_account_switcher_member other
                     ON          other.groupID = self.groupID
                     WHERE       self.userID = ?";
             $statement = WCF::getDB()->prepare($sql);
             $statement->execute([$userID]);
-            $userIDs = \array_map('intval', $statement->fetchAll(\PDO::FETCH_COLUMN));
-
-            // A group with a single member is a leftover of deleted accounts.
-            if (\count($userIDs) < 2) {
-                $userIDs = [];
+            $members = [];
+            while ($row = $statement->fetchArray()) {
+                $members[(int)$row['userID']] = [
+                    'showOrder' => (int)$row['showOrder'],
+                    'isMainAccount' => (bool)$row['isMainAccount'],
+                ];
             }
 
-            foreach ($userIDs ?: [$userID] as $memberID) {
-                $this->groupMembers[$memberID] = $userIDs;
+            // A group with a single member is a leftover of deleted accounts.
+            if (\count($members) < 2) {
+                $members = [];
+            }
+
+            foreach (\array_keys($members) ?: [$userID] as $memberID) {
+                $this->groupMembers[$memberID] = $members;
             }
         }
 
@@ -87,24 +129,112 @@ final class LinkedAccountHandler extends SingletonFactory
     }
 
     /**
-     * Returns the accounts the given user can switch to, sorted by name.
+     * Returns the given account and all accounts linked with it in the order
+     * chosen by the user. Accounts that were never sorted are sorted by name.
+     *
+     * @return UserProfile[]
+     */
+    public function getAccounts(int $userID): array
+    {
+        $members = $this->getGroupMembers($userID);
+        $accounts = \array_filter(
+            UserProfileRuntimeCache::getInstance()->getObjects(\array_keys($members) ?: [$userID])
+        );
+        \usort(
+            $accounts,
+            static fn(UserProfile $a, UserProfile $b) => ($members[$a->userID]['showOrder'] ?? 0) <=> ($members[$b->userID]['showOrder'] ?? 0)
+                ?: \strnatcasecmp($a->username, $b->username)
+        );
+
+        return $accounts;
+    }
+
+    /**
+     * Returns the accounts the given user can switch to.
      *
      * @return UserProfile[]
      */
     public function getLinkedAccounts(int $userID): array
     {
-        $userIDs = \array_values(\array_diff($this->getGroupUserIDs($userID), [$userID]));
-        if ($userIDs === []) {
-            return [];
+        return \array_values(\array_filter(
+            $this->getAccounts($userID),
+            static fn(UserProfile $account) => $account->userID !== $userID
+        ));
+    }
+
+    /**
+     * Returns the id of the main account of the group of the given user.
+     */
+    public function getMainAccountID(int $userID): ?int
+    {
+        foreach ($this->getGroupMembers($userID) as $memberID => $member) {
+            if ($member['isMainAccount']) {
+                return $memberID;
+            }
         }
 
-        $accounts = \array_filter(UserProfileRuntimeCache::getInstance()->getObjects($userIDs));
-        \usort(
-            $accounts,
-            static fn(UserProfile $a, UserProfile $b) => \strnatcasecmp($a->username, $b->username)
-        );
+        return null;
+    }
 
-        return $accounts;
+    /**
+     * Makes an account the main account of its group and moves it to the top.
+     */
+    public function setMainAccount(int $userID): void
+    {
+        WCF::getDB()->beginTransaction();
+        $this->lockGroups();
+        $userIDs = $this->getSortedUserIDs($userID);
+        if (\count($userIDs) > 1) {
+            $this->saveGroupSettings([$userID, ...\array_diff($userIDs, [$userID])], $userID);
+        }
+        WCF::getDB()->commitTransaction();
+
+        $this->groupMembers = [];
+    }
+
+    /**
+     * Saves the order of the accounts linked with the given user. Other accounts
+     * are ignored, missing ones are moved to the end.
+     *
+     * @param int[] $sortedUserIDs
+     */
+    public function setShowOrder(int $userID, array $sortedUserIDs): void
+    {
+        WCF::getDB()->beginTransaction();
+        $this->lockGroups();
+        $userIDs = $this->getSortedUserIDs($userID);
+        if (\count($userIDs) > 1) {
+            $this->saveGroupSettings(
+                \array_unique([...\array_intersect($sortedUserIDs, $userIDs), ...$userIDs]),
+                $this->getMainAccountID($userID)
+            );
+        }
+        WCF::getDB()->commitTransaction();
+
+        $this->groupMembers = [];
+    }
+
+    /**
+     * @return int[]
+     */
+    private function getSortedUserIDs(int $userID): array
+    {
+        return \array_map(static fn(UserProfile $account) => $account->userID, $this->getAccounts($userID));
+    }
+
+    /**
+     * @param int[] $sortedUserIDs
+     */
+    private function saveGroupSettings(array $sortedUserIDs, ?int $mainUserID): void
+    {
+        $sql = "UPDATE  wcf1_account_switcher_member
+                SET     showOrder = ?,
+                        isMainAccount = ?
+                WHERE   userID = ?";
+        $statement = WCF::getDB()->prepare($sql);
+        foreach (\array_values($sortedUserIDs) as $index => $userID) {
+            $statement->execute([$index + 1, $userID === $mainUserID ? 1 : 0, $userID]);
+        }
     }
 
     /**
@@ -189,6 +319,13 @@ final class LinkedAccountHandler extends SingletonFactory
                 ));
             }
 
+            // New accounts are appended, the main account of the active user takes precedence.
+            $sortedUserIDs = [
+                ...$this->getSortedUserIDs($user->userID),
+                ...$this->getSortedUserIDs($target->userID),
+            ];
+            $mainUserID = $this->getMainAccountID($user->userID) ?? $this->getMainAccountID($target->userID);
+
             $groupIDs = $this->getGroupIDs([$user->userID, $target->userID]);
             $groupID = $groupIDs[$user->userID] ?? $groupIDs[$target->userID] ?? null;
             if ($groupID === null) {
@@ -219,6 +356,7 @@ final class LinkedAccountHandler extends SingletonFactory
                 }
             }
 
+            $this->saveGroupSettings($sortedUserIDs, $mainUserID);
             $this->deleteEmptyGroups();
 
             WCF::getDB()->commitTransaction();
@@ -391,6 +529,48 @@ final class LinkedAccountHandler extends SingletonFactory
         }
 
         return $counts;
+    }
+
+    /**
+     * Returns the url that shows the unread notifications or conversations of
+     * the given account. A single unread item is opened directly.
+     *
+     * @param 'notifications'|'conversations' $type
+     */
+    public function getUnreadUrl(int $userID, string $type): string
+    {
+        if ($type === 'conversations') {
+            if (!$this->hasConversations()) {
+                return LinkHandler::getInstance()->getLink();
+            }
+
+            $sql = "SELECT      conversation.conversationID
+                    FROM        wcf1_conversation_to_user conversation_to_user
+                    INNER JOIN  wcf1_conversation conversation
+                    ON          conversation.conversationID = conversation_to_user.conversationID
+                    WHERE       conversation_to_user.participantID = ?
+                            AND conversation_to_user.hideConversation = 0
+                            AND conversation_to_user.lastVisitTime < conversation.lastPostTime
+                            AND conversation_to_user.leftAt = 0";
+            [$controller, $listController] = [ConversationPage::class, ConversationListPage::class];
+            $parameters = ['action' => 'firstNew'];
+        } else {
+            $sql = "SELECT  notificationID
+                    FROM    wcf1_user_notification
+                    WHERE   userID = ?
+                        AND confirmTime = 0";
+            [$controller, $listController] = [NotificationConfirmAction::class, NotificationListPage::class];
+            $parameters = [];
+        }
+
+        $statement = WCF::getDB()->prepare($sql, 2);
+        $statement->execute([$userID]);
+        $objectIDs = $statement->fetchAll(\PDO::FETCH_COLUMN);
+        if (\count($objectIDs) === 1) {
+            return LinkHandler::getInstance()->getControllerLink($controller, ['id' => $objectIDs[0], ...$parameters]);
+        }
+
+        return LinkHandler::getInstance()->getControllerLink($listController);
     }
 
     /**

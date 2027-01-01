@@ -228,8 +228,18 @@ function registered(string $database): array
         $rows = query("SELECT package.package AS _package, entry.* FROM $database.$table entry
             INNER JOIN $database.wcf1_package package ON package.packageID = entry.packageID
             WHERE package.package IN (?, ?)", PACKAGES);
+        // Updates log the columns they add to a table of the package, a new table is logged as a whole.
+        $ownTables = [];
+        foreach ($rows as $row) {
+            if (isset($row['sqlTable']) && $row['sqlColumn'] === '' && $row['sqlIndex'] === '') {
+                $ownTables[$row['_package']][] = $row['sqlTable'];
+            }
+        }
         foreach ($rows as $row) {
             if (in_array($row['sqlTable'] ?? '', LEGACY_TABLES, true)) {
+                continue;
+            }
+            if (($row['sqlColumn'] ?? '') !== '' && in_array($row['sqlTable'], $ownTables[$row['_package']] ?? [], true)) {
                 continue;
             }
             $row = array_filter($row, static fn ($name) => !str_ends_with($name, 'ID') && !in_array($name, $site, true), ARRAY_FILTER_USE_KEY);

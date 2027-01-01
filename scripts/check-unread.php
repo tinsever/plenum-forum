@@ -77,7 +77,7 @@ function prepareUnreadChecks(): void
     (new LanguageCache())->rebuild();
 
     // The overlap and link-limit tests commit their changes. All other cases run first.
-    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'actions', 'quick-reply', 'rss', 'mod-threads', 'mod-posts', 'mod-delete', 'permissions', 'hidden-boards', 'hidden-content', 'mod-endpoints', 'mod-dialogs', 'untrusted', 'indirect', 'access-links', 'meta-tags', 'structured-data', 'preview-image', 'overlap', 'after', 'link-limit'] as $case) {
+    foreach (['guest', 'visibility', 'visits', 'expiry', 'menu', 'boards', 'posts', 'merge', 'notifications', 'linked', 'account-order', 'unread-urls', 'write-as', 'actions', 'quick-reply', 'rss', 'mod-threads', 'mod-posts', 'mod-delete', 'permissions', 'hidden-boards', 'hidden-content', 'mod-endpoints', 'mod-dialogs', 'untrusted', 'indirect', 'access-links', 'meta-tags', 'structured-data', 'preview-image', 'overlap', 'after', 'link-limit'] as $case) {
         runRequest($case);
     }
 }
@@ -141,6 +141,18 @@ function runUnreadChecks(string $scenario): void
             case 'linked':
                 require __DIR__ . '/tests/linked-notifications.php';
                 checkLinkedNotifications();
+                break;
+            case 'account-order':
+                require __DIR__ . '/tests/write-as.php';
+                checkAccountOrder();
+                break;
+            case 'unread-urls':
+                require __DIR__ . '/tests/write-as.php';
+                checkUnreadUrls();
+                break;
+            case 'write-as':
+                require __DIR__ . '/tests/write-as.php';
+                checkWriteAs();
                 break;
             case 'actions':
                 require __DIR__ . '/tests/post-actions.php';

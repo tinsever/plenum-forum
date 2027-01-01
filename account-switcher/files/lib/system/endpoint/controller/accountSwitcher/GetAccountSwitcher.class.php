@@ -43,6 +43,7 @@ final class GetAccountSwitcher implements IController
             'template' => WCF::getTPL()->render('wcf', 'accountSwitcherMenu', [
                 'accounts' => $accounts,
                 'unreadCounts' => $unreadCounts,
+                'mainAccountID' => $handler->getMainAccountID($user->userID),
             ]),
             'unreadCount' => $unreadCount,
             'hasUnreadNotifications' => \array_sum(\array_column($unreadCounts, 'notifications')) > 0,

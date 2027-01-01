@@ -34,6 +34,14 @@
 						</button>
 					</li>
 				{/if}
+				{if $isAvailable && $account->userID !== $mainAccountID}
+					<li>
+						<button type="button" class="button small accountSwitcherMainButton" data-user-id="{$account->userID}">
+							{icon name='star'}
+							<span>{lang}wcf.accountSwitcher.setMainAccount{/lang}</span>
+						</button>
+					</li>
+				{/if}
 				<li>
 					<button
 						type="button"

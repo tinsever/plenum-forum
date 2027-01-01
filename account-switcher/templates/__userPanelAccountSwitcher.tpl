@@ -20,11 +20,13 @@
 			require(["TinSever/AccountSwitcher/Menu"], ({ setup }) => {
 				WoltLabLanguage.registerPhrase('wcf.accountSwitcher.title', '{jslang}wcf.accountSwitcher.title{/jslang}');
 				WoltLabLanguage.registerPhrase('wcf.accountSwitcher.link', '{jslang}wcf.accountSwitcher.link{/jslang}');
+				WoltLabLanguage.registerPhrase('wcf.accountSwitcher.create', '{jslang}wcf.accountSwitcher.create{/jslang}');
 				WoltLabLanguage.registerPhrase('wcf.accountSwitcher.manage', '{jslang}wcf.accountSwitcher.manage{/jslang}');
 				WoltLabLanguage.registerPhrase('wcf.accountSwitcher.search.placeholder', '{jslang}wcf.accountSwitcher.search.placeholder{/jslang}');
 				setup({
 					manageLink: '{link controller='AccountSwitcher' encode=false}{/link}',
 					linkLink: '{link controller='AccountSwitcher' encode=false}link=1{/link}',
+					createLink: '{if $__wcf->getLinkedAccountHandler()->canCreateAccounts()}{link controller='AccountSwitcher' encode=false}create=1{/link}{/if}',
 					enableSearch: {if ACCOUNT_SWITCHER_ENABLE_SEARCH}true{else}false{/if},
 				});
 			});

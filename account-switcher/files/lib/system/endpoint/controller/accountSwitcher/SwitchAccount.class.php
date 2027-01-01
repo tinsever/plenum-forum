@@ -50,8 +50,13 @@ final class SwitchAccount implements IController
             $returnUrl = '';
         }
 
+        $unreadUrl = null;
+        if ($parameters->open !== '') {
+            $unreadUrl = $returnUrl = $handler->getUnreadUrl($target->userID, $parameters->open);
+        }
+
         return new JsonResponse([
-            'redirectUrl' => $handler->switchTo($target, $returnUrl),
+            'redirectUrl' => $handler->switchTo($target, $returnUrl) ?? $unreadUrl,
         ]);
     }
 }
@@ -59,7 +64,11 @@ final class SwitchAccount implements IController
 /** @internal */
 final class SwitchAccountParameters
 {
+    /**
+     * @param ''|'notifications'|'conversations' $open
+     */
     public function __construct(
         public readonly string $returnUrl = '',
+        public readonly string $open = '',
     ) {}
 }

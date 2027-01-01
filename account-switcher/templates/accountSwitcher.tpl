@@ -4,7 +4,7 @@
 	{if $canLink}
 		<li>
 			{if $needsReauthentication}
-				<a href="{$reauthenticationLink}" class="button buttonPrimary">
+				<a href="{$linkReauthenticationLink}" class="button buttonPrimary">
 					{icon name='link'}
 					<span>{lang}wcf.accountSwitcher.link{/lang}</span>
 				</a>
@@ -16,6 +16,29 @@
 			{/if}
 		</li>
 	{/if}
+	{if $canCreate}
+		<li>
+			{if $needsReauthentication}
+				<a href="{$createReauthenticationLink}" class="button">
+					{icon name='user-plus'}
+					<span>{lang}wcf.accountSwitcher.create{/lang}</span>
+				</a>
+			{else}
+				<button type="button" class="button accountSwitcherCreateButton" data-endpoint="{link controller='AccountSwitcherCreateDialog'}{/link}">
+					{icon name='user-plus'}
+					<span>{lang}wcf.accountSwitcher.create{/lang}</span>
+				</button>
+			{/if}
+		</li>
+	{/if}
+	{if $isAvailable && $accounts|count}
+		<li>
+			<button type="button" class="button accountSwitcherSortButton">
+				{icon name='up-down'}
+				<span>{lang}wcf.global.changeShowOrder{/lang}</span>
+			</button>
+		</li>
+	{/if}
 {/capture}
 
 {include file='header' __sidebarLeftHasMenu=true}
@@ -24,7 +47,7 @@
 	<p>{lang}wcf.accountSwitcher.description{/lang}</p>
 	{if !$isAvailable}
 		<woltlab-core-notice type="warning">{lang}wcf.accountSwitcher.notAvailable{/lang}</woltlab-core-notice>
-	{elseif !$canLink && ACCOUNT_SWITCHER_MAX_ACCOUNTS}
+	{elseif $isLimitReached}
 		<woltlab-core-notice type="info">{lang limit=ACCOUNT_SWITCHER_MAX_ACCOUNTS}wcf.accountSwitcher.link.error.limit{/lang}</woltlab-core-notice>
 	{/if}
 </section>
@@ -32,13 +55,16 @@
 {if $accounts|count}
 	<section class="section sectionContainerList">
 		<ol class="containerList accountSwitcherList">
-			<li class="accountSwitcherList__item accountSwitcherList__item--active">
-				{include file='__accountSwitcherListItem' account=$activeAccount isActive=true}
-			</li>
 			{foreach from=$accounts item=account}
-				<li class="accountSwitcherList__item" data-user-id="{$account->userID}">
-					{include file='__accountSwitcherListItem' isActive=false}
-				</li>
+				{if $account->userID === $__wcf->user->userID}
+					<li class="accountSwitcherList__item accountSwitcherList__item--active" data-user-id="{$account->userID}">
+						{include file='__accountSwitcherListItem' isActive=true}
+					</li>
+				{else}
+					<li class="accountSwitcherList__item" data-user-id="{$account->userID}">
+						{include file='__accountSwitcherListItem' isActive=false}
+					</li>
+				{/if}
 			{/foreach}
 		</ol>
 	</section>
@@ -48,7 +74,9 @@
 
 <script data-relocate="true">
 	require(["TinSever/AccountSwitcher/Page"], ({ setup }) => {
-		setup({if $openLinkDialog && $canLink && !$needsReauthentication}true{else}false{/if});
+		{jsphrase name='wcf.global.changeShowOrder'}
+
+		setup('{if !$needsReauthentication}{$openDialog}{/if}');
 	});
 </script>
 

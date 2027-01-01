@@ -7,6 +7,7 @@
 {if $__forumQuickReplyThread->canClose()}
 	<dt></dt>
 	<dd>
+		<input type="hidden" name="hasCloseThread" value="1">
 		<label><input type="checkbox" name="closeThread" value="1"{if $__forumQuickReplyThread->isClosed} checked{/if}> {lang}forum.thread.close{/lang}</label>
 	</dd>
 {/if}

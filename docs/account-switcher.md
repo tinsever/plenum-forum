@@ -7,10 +7,20 @@ Users link their accounts and switch between them from the user panel without
 logging in again. Links are transitive: linking A with B and B with C lets A
 reach C. Changing the password of an account removes its links. Accounts with
 multi-factor authentication ask for it before the switch. The check mark in the
-menu marks the notifications of all other linked accounts as read.
+menu marks the notifications of all other linked accounts as read. The counters
+next to an account switch to it and open its unread items.
+
+Users can sort their accounts and mark one as the main account. They can also
+create a new account that is linked immediately, without confirming its email
+address. This is not available if registration is disabled or needs approval.
+
+With the forum installed, users can reply and start threads with a linked
+account without switching. The permissions, limits and spam checks of that
+account apply. Accounts with multi-factor authentication cannot be used.
 
 - Settings: Configuration > Options > Users > Account Switcher
-- Permission: "Can switch between linked accounts" in the user group options
+- Permissions: "Can use the account switcher" and "Can create linked accounts" in the
+  user group options
 
 Install `com.tinsever.wcf.accountSwitcher.tar` from the package server or the
 [releases](https://github.com/tinsever/plenum-forum/releases).

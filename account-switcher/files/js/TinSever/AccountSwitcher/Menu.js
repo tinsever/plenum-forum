@@ -50,7 +50,7 @@ define(["require", "exports", "tslib", "WoltLabSuite/Core/Ajax/Backend", "WoltLa
             this.searchInput.addEventListener("keydown", (event) => this.searchKeydown(event));
             this.content.addEventListener("keydown", (event) => this.listKeydown(event));
             this.content.addEventListener("click", (event) => {
-                const button = event.target.closest(".accountSwitcher__switch");
+                const button = event.target.closest(".accountSwitcher__switch, .accountSwitcher__counter");
                 if (button && !button.disabled) {
                     void this.switchTo(button);
                 }
@@ -181,18 +181,19 @@ define(["require", "exports", "tslib", "WoltLabSuite/Core/Ajax/Backend", "WoltLa
             }
 
             this.element.classList.add("accountSwitcherMenu--switching");
-            this.content.querySelectorAll(".accountSwitcher__switch").forEach((otherButton) => {
+            this.content.querySelectorAll(".accountSwitcher__switch, .accountSwitcher__counter").forEach((otherButton) => {
                 otherButton.disabled = true;
             });
 
             const indicator = document.createElement("woltlab-core-loading-indicator");
             indicator.setAttribute("size", "24");
             indicator.setAttribute("hide-text", "");
-            button.querySelector(".accountSwitcher__meta").replaceChildren(indicator);
+            const item = button.closest(".accountSwitcher__item");
+            item.querySelector(".accountSwitcher__meta").replaceChildren(indicator);
 
             try {
-                const response = await (0, Backend_1.prepareRequest)(`${window.WSC_RPC_API_URL}account-switcher/accounts/${button.dataset.userId}/switch`)
-                    .post({ returnUrl: window.location.href })
+                const response = await (0, Backend_1.prepareRequest)(`${window.WSC_RPC_API_URL}account-switcher/accounts/${item.dataset.userId}/switch`)
+                    .post({ returnUrl: window.location.href, open: button.dataset.open ?? "" })
                     .fetchAsJson();
 
                 window.location.assign(response.redirectUrl ?? window.location.href.split("#")[0]);
@@ -268,6 +269,15 @@ define(["require", "exports", "tslib", "WoltLabSuite/Core/Ajax/Backend", "WoltLa
           <a href="${this.options.manageLink}" class="userMenuFooterLink">${Language.get("wcf.accountSwitcher.manage")}</a>
         </div>
       `;
+
+            if (this.options.createLink) {
+                const link = document.createElement("a");
+                link.href = this.options.createLink;
+                link.classList.add("userMenuButton", "jsTooltip");
+                link.title = Language.get("wcf.accountSwitcher.create");
+                link.innerHTML = '<fa-icon size="24" name="user-plus"></fa-icon>';
+                element.querySelector(".userMenuButtons").append(link);
+            }
 
             const input = element.querySelector("input");
             input.placeholder = Language.get("wcf.accountSwitcher.search.placeholder");
